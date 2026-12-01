@@ -33,6 +33,9 @@ jobs:
       AWS_S3_BUCKET_NAME : 'it.bz.opendatahub.test'
       MAIL_CLIENT: 'https://mailclient.opendatahub.bz.it/contact'
       HUGO_BASEURL: 'https://opendatahub.testingmachine.eu/'
+      # The search element in the test webcomponent store; unset, the home page keeps its mission section.
+      HUGO_SEARCH_ELEMENT_URL: ${{ vars.SEARCH_ELEMENT_URL_TEST }}
+      HUGO_SEARCH_ELEMENT_INTEGRITY: ${{ vars.SEARCH_ELEMENT_INTEGRITY_TEST }}
     steps:
       - name: Checkout source code
         uses: actions/checkout@v2
