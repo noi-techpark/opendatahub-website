@@ -37,6 +37,6 @@ web_components:
       - key: api-url
         value: https://catalog.opendatahub.testingmachine.eu
       - key: links
-        value: '[{"label":"Datasets","href":"https://discovery-v2.opendatahub.testingmachine.eu/"}]'
+        value: '[{"label":"Datasets","href":"https://discovery-v2.opendatahub.testingmachine.eu/","variant":"secondary"},{"label":"Share data","href":"https://opendatahub.testingmachine.eu/services/data-sharing/","variant":"secondary"},{"label":"Sign up","href":"https://discovery-v2.opendatahub.testingmachine.eu/register","variant":"primary"}]'
 
 noindex: true
