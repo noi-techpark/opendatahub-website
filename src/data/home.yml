@@ -114,6 +114,7 @@ sections:
           - btn_label: Open Data Browser
             host: databrowser
             path: /
+            target_blank: true
       - eyebrow: Ready-made
         title: Web components.
         description: "Pre-built widgets enriched with Open Data Hub data — maps, charts, lists for tourism, weather, mobility and beyond. Filter by category, configure with a few attributes, drop into any website or app. No backend, no API key."
