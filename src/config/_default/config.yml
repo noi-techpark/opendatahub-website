@@ -128,12 +128,15 @@ params:
           - text: Data Browser
             host: databrowser
             path: /
+            target_blank: true
           - text: Analytics Tool
             host: analytics
             path: /
+            target_blank: true
           - text: Web Components
             host: webcomponents
             path: /
+            target_blank: true
           - text: Access Open Data Hub data from R
             URL: https://github.com/noi-techpark/it.bz.opendatahub.analytics.libs/tree/main/api/R
             target_blank: true

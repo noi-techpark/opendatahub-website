@@ -107,6 +107,7 @@ sections:
           - btn_label: Data Browser
             host: databrowser
             path: /
+            target_blank: true
           - btn_label: Data Access
             btn_link: /services/data-access
           - btn_label: Resources
