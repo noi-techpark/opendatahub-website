@@ -3271,7 +3271,10 @@ nav:has(> .odh-pager) {
     padding: 3rem 0 1.75rem;
   }
 
+  /* Without a fixed height there is nothing to centre in, and a flex row would put the next-event
+     strip beside the text. */
   .odh-hero.odh-dark:not(.odh-hero--image) {
+    display: block;
     min-height: 0;
   }
 
