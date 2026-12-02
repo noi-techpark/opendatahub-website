@@ -6,6 +6,7 @@
 # see src/themes/odh-fbe/layouts/partials/sections and the component reference in docs/components.md.
 sections:
   - partial: hero.html
+    opener: search_box
     image: "/img/home/noi-techpark.jpg"
     title: "Develop digital solutions based on real data."
     subtitle: "Open Data Hub is a European digital platform designed to support start-ups, companies and research institutions in developing innovative digital solutions powered by real data. By aggregating data from multiple providers, it makes this information available through a unique access point, providing data consumers - including developers, data analysts and service providers - with high-quality, up-to-date data that is easy to access and use."

@@ -5,12 +5,6 @@
 */}}
 {{/* Embeds one of the Open Data Hub web components configured in `params.web_components`. Fields: component (its key), script (extra script in /js). */}}
 {{ with index site.Params.web_components .component }}
-  {{ print "<" .tag_name | safeHTML }}
-    {{ range .attributes }}
-      {{ .key }}{{ with .value }}="{{ . }}"{{ end }}
-    {{ end }}
-  {{ ">" | safeHTML }}
-  {{ print "</" .tag_name ">" | safeHTML }}
-  <script src="{{ site.Params.wcs_cdn_base }}/dist/{{ .uuid }}/{{ .script_name }}"></script>
+  {{ partial "components/web-component.html" (dict "component" .) }}
 {{ end }}
 {{ with .script }}<script src="{{ printf "js/%s" . | relURL }}" defer></script>{{ end }}

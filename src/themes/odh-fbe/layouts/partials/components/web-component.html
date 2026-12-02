@@ -1,0 +1,27 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  One of the Open Data Hub web components. Fields: component (an entry of `params.web_components`:
+  tag_name, attributes, the script as functions/web-component-script.html finds it, module, and
+  `integrity` or the environment variable named by `integrity_env`), attributes (more key/value pairs).
+  Nothing is drawn while the script address is unknown.
+*/}}
+{{ $src := partial "functions/web-component-script.html" .component }}
+{{ $extra := .attributes }}
+{{ with .component }}{{ if $src }}
+  {{ $integrity := .integrity }}
+  {{ if not $integrity }}{{ with .integrity_env }}{{ $integrity = getenv . }}{{ end }}{{ end }}
+  {{ print "<" .tag_name | safeHTML }}
+    {{ range .attributes }}
+      {{ .key }}{{ with .value }}="{{ . }}"{{ end }}
+    {{ end }}
+    {{ range $extra }}
+      {{ .key }}{{ with .value }}="{{ . }}"{{ end }}
+    {{ end }}
+  {{ ">" | safeHTML }}
+  {{ print "</" .tag_name ">" | safeHTML }}
+  <script {{ if .module }}type="module" {{ end }}src="{{ $src }}"{{ with $integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+{{ end }}{{ end }}

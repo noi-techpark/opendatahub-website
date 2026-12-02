@@ -1,0 +1,13 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Address of the script of an entry of `params.web_components`: its `script_url`, else the environment
+  variable named by `script_url_env`, else `<wcs_cdn_base>/dist/<uuid>/<script_name>`; empty when none is known.
+*/}}
+{{ $src := .script_url }}
+{{ if not $src }}{{ with .script_url_env }}{{ $src = getenv . }}{{ end }}{{ end }}
+{{ if and (not $src) .uuid }}{{ $src = printf "%s/dist/%s/%s" site.Params.wcs_cdn_base .uuid .script_name }}{{ end }}
+{{ return $src }}

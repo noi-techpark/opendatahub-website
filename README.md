@@ -178,6 +178,30 @@ Open Data Hub logo is used.
   component: example_web_component
 ```
 
+An entry may also set `module: true`, which loads the script with `type="module"`; `script_url`, the full
+address of the script, in place of `<wcs_cdn_base>/dist/<uuid>/<script_name>`, or `script_url_env`, the
+`HUGO_`-prefixed environment variable that holds it; and `integrity`, or `integrity_env`, its `sha384-…`
+hash, which also sets `crossorigin="anonymous"`. While no address is known the component is not drawn.
+
+### Catalog search on the home page
+
+The hero of the home page names `opener: search_box`: when the entry `search_box` (the catalog search
+element `<odh-search>`) has a script address, the element opens the page with the hero's image as its
+background (its `background-image`) and the hero follows it without the image, on black. The `local` and
+`testing` environments set the entry, with its address in `HUGO_SEARCH_ELEMENT_URL` and its hash in
+`HUGO_SEARCH_ELEMENT_INTEGRITY`; production has none and opens with the hero. The testing entry sends
+visitors to the new discovery, `https://discovery-v2.opendatahub.testingmachine.eu`, counts the datasets of
+`https://catalog.opendatahub.testingmachine.eu` and shows the buttons Datasets and Share data (secondary)
+and Sign up (primary, discovery's `/register`). The `deploy-test` job, which also runs for the branch
+`feat/search-element`, passes the repository variables `SEARCH_ELEMENT_URL_TEST` and
+`SEARCH_ELEMENT_INTEGRITY_TEST` as those two variables; they name the file the release workflow of
+[opendatahub-platform](https://github.com/noi-techpark/opendatahub-platform) (`search-element.yml`) pushed
+to the test webcomponent store, `https://cdn.webcomponents.opendatahub.testingmachine.eu/dist/<widget id>/<commit>/odh-search.js`,
+and its hash, as the store's descriptor lists them. The `local` environment is the one of the
+[local ecosystem](https://github.com/noi-techpark/opendatahub-platform/tree/main/deploy/local), which builds
+this site, publishes the element to its webcomponent store and serves the result at
+`http://website.localhost:8800`; elsewhere, run `HUGO_SEARCH_ELEMENT_URL=<address> hugo server -s src --environment local`.
+
 ## Information
 
 ### Support
