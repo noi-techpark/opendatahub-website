@@ -1,0 +1,36 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Key figures, optionally next to an introduction.
+  Fields: lead ({ eyebrow, title, description, buttons, video }), items ([{ value, suffix, label, count_of }]).
+  `count_of` takes a key of data/community.yml and shows how many items it lists.
+*/}}
+{{ $lead := .lead }}
+{{ if $lead }}<div class="row gy-5 align-items-center justify-content-between"><div class="col-lg-6 odh-stats-lead">
+  {{ with $lead.eyebrow }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+  <h2 class="odh-title-md">{{ $lead.title | markdownify }}</h2>
+  {{ with $lead.description }}<p class="mt-4">{{ . | markdownify }}</p>{{ end }}
+  <div class="odh-buttons">
+    {{ range $lead.buttons }}{{ partial "components/button.html" . }}{{ end }}
+    {{ with $lead.video }}{{ partial "components/video-link.html" . }}{{ end }}
+  </div>
+</div><div class="col-lg-6">{{ end }}
+<div
+  class="odh-stats{{ if $lead }} odh-stats--boxed{{ end }}"
+  style="{{ printf "--odh-cols:%d" (cond (not $lead) (len .items) 2) | safeCSS }}"
+>
+  {{ range .items }}
+  <div class="odh-stat">
+    <span class="odh-stat__value">
+      {{- with .count_of }}{{ len (index site.Data.community .).items }}{{ end -}}
+      {{- .value -}}
+      {{- with .suffix }}<span class="odh-stat__suffix">{{ . }}</span>{{ end -}}
+    </span>
+    <span class="odh-stat__label">{{ .label }}</span>
+  </div>
+  {{ end }}
+</div>
+{{ if $lead }}</div></div>{{ end }}

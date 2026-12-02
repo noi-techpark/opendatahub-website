@@ -1,0 +1,33 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  One or more testimonials; several become a carousel.
+  Fields: items ([{ description, title, subtitle }]), or source (key of data/quotes.yml),
+  or a single quote given directly as description, title, subtitle; style (outline);
+  buttons (max 2, below the quote).
+*/}}
+{{ $items := .items }}
+{{ with .source }}{{ $items = index site.Data.quotes . }}{{ end }}
+{{ if .description }}{{ $items = slice . }}{{ end }}
+{{ $style := .style }}
+<div class="odh-carousel{{ if eq $style "outline" }} odh-narrow{{ end }}" data-carousel>
+  <button type="button" class="odh-carousel__control odh-carousel__control--prev" data-carousel-prev aria-label="{{ site.Params.labels.previous }}">&lsaquo;</button>
+  <div class="odh-carousel__track" data-carousel-track>
+    {{ range $items }}
+    <figure class="odh-quote{{ with $style }} odh-quote--{{ . }}{{ end }}">
+      <blockquote class="mb-0">
+        <div class="odh-quote__text">{{ .description | markdownify }}</div>
+        <figcaption>
+          <span class="odh-quote__author">{{ .title | markdownify }}</span>
+          <span class="odh-quote__role">{{ .subtitle | markdownify }}</span>
+        </figcaption>
+      </blockquote>
+    </figure>
+    {{ end }}
+  </div>
+  <button type="button" class="odh-carousel__control odh-carousel__control--next" data-carousel-next aria-label="{{ site.Params.labels.next }}">&rsaquo;</button>
+</div>
+{{ with .buttons }}<div class="odh-quote__actions{{ if eq $style "outline" }} odh-narrow{{ end }}">{{ partial "components/buttons.html" (dict "buttons" .) }}</div>{{ end }}

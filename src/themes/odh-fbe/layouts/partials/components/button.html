@@ -1,0 +1,15 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A call to action. Fields: btn_label, btn_link, target_blank, style (outline|accent), size (sm), block, arrow, on_click. */}}
+<a
+  class="odh-btn{{ with .style }} odh-btn--{{ . }}{{ end }}{{ with .size }} odh-btn--{{ . }}{{ end }}{{ if .block }} odh-btn--block{{ end }}"
+  href="{{ .btn_link }}"
+  {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}
+  {{ with .on_click }}onclick="{{ . | safeJS }}"{{ end }}
+>
+  {{ .btn_label | markdownify }}
+  {{ if or .arrow .block }}<span aria-hidden="true">&rarr;</span>{{ end }}
+</a>

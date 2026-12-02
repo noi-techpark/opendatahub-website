@@ -1,0 +1,26 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Every event of data/events.yml as cards, with type filter, a toggle for past events and pagination.
+  All events are shown at first, upcoming ones on top; the toggle hides the past ones. Fields: page_size (default 9),
+  heading_upcoming and heading_all ({ eyebrow, title }),
+  labels ({ count, range, toggle_past: { show, hide } }).
+*/}}
+<div data-filter-list data-page-size="{{ .page_size | default 9 }}">
+  <div class="odh-filter--bar">
+    {{ $tags := slice }}
+    {{ range $key, $type := site.Data.events.types }}{{ $tags = $tags | append $key }}{{ end }}
+    {{ partial "components/filter-bar.html" (dict "tags" $tags "labels" .labels "total" (len site.Data.events.events)) }}
+  </div>
+  <div class="odh-filter__heading" data-filter-when="upcoming" hidden>{{ partial "components/section-header.html" .heading_upcoming }}</div>
+  <div class="odh-filter__heading" data-filter-when="all">{{ partial "components/section-header.html" .heading_all }}</div>
+  <div class="odh-grid odh-grid--plain odh-grid--list" style="{{ "--odh-cols:3" | safeCSS }}">
+    {{ range sort site.Data.events.events "day" "desc" }}
+      {{ partial "components/event-card.html" . }}
+    {{ end }}
+  </div>
+  {{ partial "components/pagination.html" .labels }}
+</div>

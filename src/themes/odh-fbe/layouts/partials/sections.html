@@ -1,0 +1,37 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Renders a list of page sections. Takes a dict with `sections` and `page`.
+  Each section names its partial (from partials/sections) and may set:
+  identifier, theme (dark), divider, spacing (tight|flush), header.
+  On an event page `header.title_from: event_date` replaces the title with the date of the event.
+  Partials listed in $bare draw their own full-width wrapper.
+*/}}
+{{ $page := .page }}
+{{ $bare := slice "hero" "event-hero" "article-header" "subnav" "pager" }}
+{{ range .sections }}
+  {{ $name := strings.TrimSuffix ".html" .partial }}
+  {{ $data := merge . (dict "page" $page) }}
+  {{ if in $bare $name }}
+    {{ partial (printf "sections/%s.html" $name) $data }}
+  {{ else }}
+    <section
+      {{ with .identifier }}id="{{ . }}"{{ end }}
+      class="odh-section odh-section--{{ $name }}{{ if eq .theme "dark" }} odh-dark{{ end }}{{ if .divider }} odh-section--divider{{ end }}{{ with .spacing }} odh-section--{{ . }}{{ end }}"
+    >
+      <div class="container">
+        {{ with .header }}
+          {{ $header := . }}
+          {{ if eq .title_from "event_date" }}
+            {{ with (partial "functions/event-for-page.html" $page).day }}{{ $header = merge $header (dict "title" (dateFormat "Monday, 2 January 2006" .)) }}{{ end }}
+          {{ end }}
+          {{ partial "components/section-header.html" $header }}
+        {{ end }}
+        {{ partial (printf "sections/%s.html" $name) $data }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

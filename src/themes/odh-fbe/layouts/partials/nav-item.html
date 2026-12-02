@@ -1,0 +1,29 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* One entry of the navigation, with its dropdown when it has children. Takes a dict with `item`, `current` and optional `end`. */}}
+{{ $current := .current }}
+{{ $urls := slice .item.URL }}
+{{ range .item.Children }}{{ $urls = $urls | append .URL }}{{ end }}
+{{ $active := false }}
+{{ range $urls }}
+  {{ $path := printf "%s/" (strings.TrimSuffix "/" (index (split . "#") 0)) }}
+  {{ if and (hasPrefix . "/") (hasPrefix (lower $current) (lower $path)) }}{{ $active = true }}{{ end }}
+{{ end }}
+<li class="nav-item{{ if .item.HasChildren }} dropdown{{ end }}">
+  <a
+    class="nav-link{{ if $active }} active{{ end }}{{ if .item.HasChildren }} dropdown-toggle{{ end }}"
+    href="{{ .item.URL }}"
+    {{ if $active }}aria-current="true"{{ end }}
+    {{ if .item.HasChildren }}role="button" data-bs-toggle="dropdown" aria-expanded="false"{{ end }}
+  >{{ .item.Name }}</a>
+  {{ if .item.HasChildren }}
+  <ul class="dropdown-menu{{ if .end }} dropdown-menu-end{{ end }}">
+    {{ range .item.Children }}
+      <li><a class="dropdown-item" href="{{ .URL }}">{{ .Name }}</a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</li>

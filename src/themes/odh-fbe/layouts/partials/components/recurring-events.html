@@ -1,0 +1,25 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Box listing the recurring events from `recurring` in data/events.yml: title and groups ([{ when, items: [{ type, accent, title, link }] }]). */}}
+{{ $types := site.Data.events.types }}
+{{ with site.Data.events.recurring }}
+<div class="odh-recurring odh-light">
+  <h2 class="odh-eyebrow fs-6">{{ .title }}</h2>
+  <div class="odh-recurring__grid">
+    {{ range .groups }}
+    <div class="odh-recurring__group">
+      <span class="odh-recurring__when">{{ .when }}</span>
+      {{ range .items }}
+      <a class="odh-recurring__item odh-type-{{ .accent | default .type }}" href="{{ .link }}" target="_blank" rel="noopener">
+        {{ with index $types .type }}<span class="odh-tag odh-tag--type">{{ .label }}</span>{{ end }}
+        {{ .title }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,24 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Tag filter of a `data-filter-list`. Takes a dict with `tags` (map or list of tag names),
+  `labels` ({ all, count }) and `total`. `labels.count` is a printf pattern such as "%d use cases".
+*/}}
+<div class="odh-filter">
+  <div class="odh-tags" role="group">
+    {{ with .labels.all }}<button type="button" class="odh-tag" data-filter-tag="" aria-pressed="true">{{ . }}</button>{{ end }}
+    {{ range $key, $value := .tags }}
+      {{ $tag := cond (reflect.IsMap $.tags) $key $value }}
+      <button type="button" class="odh-tag" data-filter-tag="{{ $tag }}" aria-pressed="false">{{ $tag | humanize }}</button>
+    {{ end }}
+  </div>
+  <div class="odh-filter__meta">
+    {{ with .labels.count }}<span data-filter-count data-pattern="{{ . }}">{{ printf . $.total }}</span>{{ end }}
+    {{ with .labels.toggle_past }}
+      <button type="button" class="odh-btn odh-btn--sm" data-filter-past data-label-show="{{ .show }}" data-label-hide="{{ .hide }}">{{ .show }}</button>
+    {{ end }}
+  </div>
+</div>

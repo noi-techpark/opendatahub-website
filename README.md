@@ -16,13 +16,6 @@ Repository for the [Open Data Hub](https://opendatahub.com/) website created wit
 - [Gettings started](#getting-started)
 - [Deployment](#deployment)
 - [Add content](#add-content)
-  - [Use Cases](#use-cases)
-  - [Events](#events)
-    - [Simple events](#simple-events-that-link-outside)
-    - [Complex events](#complex-events-with-programm-page)
-  - [Videos](#videos)
-    - [Video sections](#add-new-sections)
-    - [Individual videos](#add-new-videos)
 - [Add Web Components](#add-web-components)
 - [Docker environment](#docker-environment)
 - [Information](#information)
@@ -96,257 +89,94 @@ To deploy the website, simply run the command `hugo -s src -d ../target` from th
 
 ## Add content
 
-**NOTE:** To add new content for the page like new use cases, events or videos **it is not necessary** to edit anything other than the `src/content` and the `src/data` directories. Even new routes like `opendatahub.com/events/some-new-event` are generated automatically when adding to the content directory.
+Content never requires touching a template. Every page is a list of **sections** written in YAML;
+each section names the partial that renders it. The full reference of sections, their fields and
+their limits is in [docs/components.md](docs/components.md).
 
-### **Use cases:**
+- Page content: `src/content/<page>/_index.md` (front matter `sections:`), or `src/data/<name>.yml`
+  when the front matter sets `data: <name>` (home, about, lifecycle management).
+- Navigation, footer and interface labels: `src/config/_default/config.yml`.
 
-To create a new use case listed under /use-cases create a new .md file in the the `/src/content/use-cases` folder.
-The file needs the following information in its yaml header:
+### Use cases
 
-```yml
----
-position: "Use Cases" # Should always be "Use Cases"
-use_case_tags: # The categories this use case belongs to (for filtering)
-  - "mobility"
-  - "traffic"
-
-short: # Information for the list entry under /use-cases
-  bg_darker: false # If the background for this list entry should be darker
-  weight: 2 # Position of the entry in the list (higher number -> higher on list)
-  partial: text-imgs-icon.html # The partial this entry will be rendered with
-  # Here the necessary fields for the partial like:
-  # title:
-  # subtitle:
-  # ...
-
-start: # The title of the individual use-case page
-  partial: title-cta.html # The partial this entry will be rendered with
-  # Here the necessary fields for the partial like:
-  # title:
-  # subtitle:
-  # ...
-
-paragraphs: # The paragraphs of the individual use-case page
-  # The first paragraph
-  - partial: imgs-text.html # The partial this entry will be rendered with
-    # Here the necessary fields for the partial like:
-    # description:
-    # img_back:
-
-    # The second paragraph
-  - partial: imgs-icon-text.html # The partial this entry will be rendered with
-    # Here the necessary fields for the partial like:
-    # description:
-    # img_front:
-    # img_back:
----
-```
-
-### **Events:**
-
-#### **Simple Events that link outside:**
-
-To add an event box in the Event section of the website you have to add an entry to the `boxes` array in the [events.yml](src/data/events.yml) file.
-The entry contain the following information:
+Create a `.md` file in `src/content/use-cases`:
 
 ```yml
 ---
-title: Title of the event
-subtitle: The description of the event
-img: /img/events/eventImage.jpg
-day: "yyyy-mm-dd"
-time: "hh:mm"
-location: "Location name"
-btn_link: link to the event website
-btn_label: label of the button
----
-Short description of the event with markdown syntax
-```
-
-#### **Complex events with Programm page:**
-
-To add a new event page that includes more info you have to do the following steps:
-
-- Create the event box as explained in [Simple Events that link outside](#simple-events-that-link-outside)
-- Create a folder with the name of the event in the folder `/src/content/events` (you can use existing event pages such as odhday23 or mentorfinalevent as reference)
-- Create a `_index.md` file within the folder
-- Fill the yaml header of the `_index.md` file with the necessary information for the event:
-
-```yml
----
-type: events/single # This has to be "events/single"
-content_partial: table-program-press-release # The partial which the table will be rendered with
-position: "Events" # This always has to be "Events"
-aliases: # Optional aliases for the url, following are examples for redirects to "/events/odhday23"
-  - "/events/odhday"
-  - "/odhday"
-  - "/odhday23"
-
-title: "Title" # Title of the event
-subtitle: "Subtitle" # Subtitle of the event
-
-program:
-  title: "Title" # Title of the table
-  subtitle: "Subtitle" # Subtitle of the table
-
-content: # Data for the table (look at existing events for refrence)
+use_case_tags: ["mobility"]   # used by the filter of the list
+short:                        # teaser shown in lists
+  subtitle: "Organisation"
+  title: "Title"
+  description: "Two or three sentences."
+  img_back: "/img/use-cases/example.jpg"
+  img_back_alt: "Alternative text"
+  weight: 30                  # higher = shown first
+start:                        # opener of the page
+  description: "Organisation"
+  title: "Title"
+  subtitle: "Introduction"
+  img_back: "/img/use-cases/example.jpg"   # or video: "https://player.vimeo.com/video/..."
+paragraphs:                   # sections of the page, see docs/components.md
+  - partial: media-text.html
+    title: "..."
+    description: "..."
+    img_back: "..."
+  - partial: quote.html
+    description: "..."
+    title: "Name"
+    subtitle: "Role"
 ---
 ```
 
-#### Multiple speakers & organizations
+### Events
 
-Event pages with a table of presentations now also support lists of multiple speakers and organizations, while allowing also the simple single-speaker/org fields.
-
-- **Single speeker:**
-  ```yaml
-  - cols:
-    - time: "HH:MM"
-    - speaker: "Speaker A"
-    - speakerURL: "https://…"
-    - org: "Org A"
-    - orgURL: "https://…"
-    # …
-  ```
-- **Multiple speeker / Organisation:**
-  ```yaml
-  - cols:
-  - time: "HH:MM"
-  - speakers:
-      - name: "Speaker A"
-        url: "https://…"
-      - name: "Speaker B"
-        url: "https://…"
-  - organizations:
-      - name: "Org A"
-        url: "https://…"
-      - name: "Org B"
-        url: "https://…"
-  # …
-  ```
-
-## Social cards
-
-Social cards define how links to the Open Data Hub website are displayed when shared on social platforms such as LinkedIn, Twitter (X), or Facebook.
-
-A fallback to an optimized Open Data Hub logo is implemented, so every shared link has an image.  
-Example from LinkedIn:  
-
-<img width="406" height="310" alt="Social card example" src="https://github.com/user-attachments/assets/d905ab21-7e7e-44eb-a71c-6e8f98fd87db" />
-
-For each page, you can set an individual image in the front matter. Example:
-
-```yaml
-images:
-- post-cover.png
-```
-
-Images must be placed in the `static` folder of the project.  
-The recommended size is `1200x630`, as this is the format most platforms use for social cards.
-The recommended size for whatsapp is atleast '300x200' pixel and the maximum file size is 300Kb.
-
-
-### **Videos:**
-
-The video library is structured as an array with each entry being one of the sections like "Open Data Hub Interviews" or "Open Data Hub Day 2023", each section entry holds another array with the individual videos for that section.
-
-#### **Add new sections:**
-
-In the [videos.yml](src/data/videos.yml) file:
+Every event is one entry of `events` in [events.yml](src/data/events.yml):
 
 ```yml
-sections:
-  # The following is your new section
-  - title: "**Section title**"
-    initially_expanded: false # Control if the section is initially expanded or collapsed
-    videos: # List of the section videos
+- title: Open Data Hub Day 2027
+  type: conference            # conference | hackathon | meetup | workshop (see `types`)
+  subtitle: One sentence.
+  img: /img/events/example.jpg
+  day: "2027-05-13"
+  end_day: "2027-05-14"       # optional
+  time: "08:30 - 17:00"
+  location: "NOI Techpark"
+  buttons:                    # max 2
+    - btn_label: More info
+      btn_link: /events/day27
 ```
 
-#### **Add new videos:**
+The events page lists upcoming events first; past ones appear with "Show past events".
+The home page shows the next event only while it is upcoming or taking place today: nothing
+has to be changed by hand when an event is over.
 
-In the [videos.yml](src/data/videos.yml) file:
+For an event with its own page, create `src/content/events/<name>/_index.md` whose `url`
+matches the first button of the event, and describe it with sections (`event-hero.html`,
+`program.html`, `link-list.html`, …). Use `odhday26` as a reference. Pages that share
+`event_series` are linked to each other as editions.
 
-```yml
-sections:
-  # Find the section you want to add the video to
-  - title: "**Section title**"
-    initially_expanded: false
-    videos: # List of the section videos
-      # The following is your new video entry
-      - subtitle: "Institution or company name"
-        title: "**Video title**"
-        description: "Video participant names"
-        btn_link: "Link to video script or slides"
-        btn_label: Label for button to video script or slides
-        video: "Embedded video link"
-        target_blank: true # Whether or not the link to the video script or slides is external or not (almost always true)
-```
+### Videos
+
+The video library is built from [videos.yml](src/data/videos.yml): `sections` is a list of groups
+(`title`, `initially_expanded`, `videos`), each video has `title`, `subtitle`, `description`,
+`video` and optionally `btn_label`, `btn_link`, `target_blank`.
+
+### Social cards
+
+Set `images: ["/img/..."]` in the front matter of a page (recommended 1200x630). Without it the
+Open Data Hub logo is used.
 
 ## Add Web Components
 
-Adding Web Components **from the Web Component store** to the layout of a page is simple.
-
-1. Add the Web Component data to the project configuration under `/src/config`. The `_default/config.yml` file contians general information about the project. It is used during local development. Locate the `web_components` array and add your Web Component:
+1. Add the component under `params.web_components` in `src/config/_default/config.yml`
+   (`tag_name`, `uuid`, `script_name`, `attributes`), and again in `src/config/testing/params.yml`
+   and `src/config/production/params.yml` (the uuid differs between testing and production).
+2. Add a section to the page:
 
 ```yml
-web_components:
-  # This is the new Web Component
-  example_web_component:
-    tag_name: example-web-component # Name of the html tag
-    uuid: 8c81bdea-17d9-4b0a-8d0b-7c760c53169e # uuid generated by the Web Component store
-    script_name: example-web-component.min.js # Name of the script provided by the Web Component store
-    attributes: # The attributes passed to the Web Component, add them as key value pairs to this array.
-      - key: example-attribute
-        value: "example attribute value"
-      - key: boolean-attribute # Add only the key for boolean attributes
+- partial: web-component.html
+  component: example_web_component
 ```
-
-2. Now add the same information to `/src/config/testing/params.yml`. Fields specified in this file overwrite fields of the same name of the `params` object in `_default.yml` on testingmachine deploys.
-
-3. Now add information for the **production version** of the Web Component to `/src/config/production/params.yml`. Fields specified in this file overwrite fields of the same name of the `params` object in `_default.yml` on production deploys. **NOTE: the uuid for a Web Component on the store is different for testingmachine and production deploys.**
-
-4. Locate the html file you want to place your Web Component in and call the web-component.html partial:
-
-```html
-{{ partial "web-component.html" site.Params.web_components.example_web_component
-}}
-```
-
-5. If you want automatic spacing around the Web Component:
-
-```html
-<section>
-  <div class="container">
-    {{ partial "web-component.html"
-    site.Params.web_components.example_web_component }}
-  </div>
-</section>
-```
-
-On local development and on testingmachine deploys this Web Component would render like so:
-
-```html
-<section>
-  <div class="container">
-    <example-web-component
-      example-attribute="example attribute value"
-      boolean-attribute
-    ></example-web-component>
-    <script src="https://webcomponents.opendatahub.testingmachine.eu/dist/8c81bdea-17d9-4b0a-8d0b-7c760c53169e/example-web-component.min.js"></script>
-  </div>
-</section>
-```
-
-On production deploys the url will point to the production script of the Web Component.
-
-## Hiding Pages in Hugo
-
-To hide a page from being published, set the following in the page frontmatter:
-
-```yaml
-draft: true
-```
-For more details, refer to the official Hugo documentation:
-[Hugo draft documentation](https://gohugo.io/methods/page/draft/)
 
 ## Information
 

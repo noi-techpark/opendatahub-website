@@ -1,0 +1,53 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Page opener. Fields: theme (dark by default, light), eyebrow, title, subtitle, tags,
+  subtitle_width (narrow: keeps a short subtitle on a 36rem column), buttons, video ({ btn_label, video }),
+  image (background), visual (image on the right), stack (3 images shown as an overlapping pile on the right, large screens only),
+  stack_source + stack_titles (the same pile made of 3 cards read from src/data/<stack_source>.yml, chosen by title),
+  aside (name of a partial in components, e.g. next-event or recurring-events; on small screens next-event becomes a strip under the hero), aside_wide (gives the aside more than half of the row).
+*/}}
+{{ $has_side := or .aside .visual .stack .stack_source }}
+<section
+  {{ with .identifier }}id="{{ . }}"{{ end }}
+  class="odh-hero{{ if eq .theme "light" }} odh-hero--light{{ else }} odh-dark{{ end }}{{ if .image }} odh-hero--image{{ end }}"
+  {{ with .image }}style="{{ printf "background-image:url('%s')" . | safeCSS }}"{{ end }}
+>
+  <div class="container">
+    <div class="row gy-5 align-items-center justify-content-between">
+      <div class="{{ if .aside_wide }}col-lg-5 odh-hero__text--narrow{{ else if $has_side }}col-lg-6 col-xl-7{{ else }}col-12{{ end }}">
+        {{ with .eyebrow }}<span class="odh-eyebrow mb-4">{{ . }}</span>{{ end }}
+        <h1 class="odh-title-xl">{{ .title | markdownify }}</h1>
+        {{ with .subtitle }}<p class="odh-hero__subtitle{{ with $.subtitle_width }} odh-hero__subtitle--{{ . }}{{ end }} odh-lead">{{ . | markdownify }}</p>{{ end }}
+        {{ with .tags }}<div class="odh-hero__tags">{{ partial "components/tags.html" (dict "tags" .) }}</div>{{ end }}
+        {{ with .video }}<div class="odh-hero__video">{{ partial "components/video-link.html" . }}</div>{{ end }}
+        {{ partial "components/buttons.html" . }}
+      </div>
+      {{ with .aside }}
+        <div class="odh-hero__aside {{ if $.aside_wide }}col-lg-7{{ else }}col-lg-6 col-xl-5 col-xxl-4{{ end }}">{{ partial (printf "components/%s.html" .) (dict "variant" "card") }}</div>
+      {{ end }}
+      {{ with .stack }}
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="odh-hero__stack">{{ range first 3 . }}<img src="{{ . }}" alt="" />{{ end }}</div>
+        </div>
+      {{ end }}
+      {{ with .stack_source }}
+        {{ $cards := where (index site.Data .).items "title" "in" $.stack_titles }}
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="odh-hero__stack odh-hero__stack--cards" aria-hidden="true">
+            {{ range first 3 $cards }}{{ partial "components/card.html" (dict "tag" .tag "status" .status "title" .title "chips" .chips) }}{{ end }}
+          </div>
+        </div>
+      {{ end }}
+      {{ with .visual }}
+        <div class="col-lg-4 odh-hero__visual"><img src="{{ . }}" alt="" /></div>
+      {{ end }}
+    </div>
+  </div>
+  {{ if eq .aside "next-event" }}
+    <div class="odh-hero__band">{{ partial "components/next-event.html" (dict "variant" "band") }}</div>
+  {{ end }}
+</section>

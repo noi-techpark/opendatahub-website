@@ -2,84 +2,168 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-################################# Project #########################
-mission:
-  title: "Develop digital solutions based on real data."
-  subtitle: "Open Data Hub is a European digital platform designed to support start-ups, companies and research institutions in developing innovative digital solutions powered by real data. By aggregating data from multiple providers, it makes this information available through a unique access point, providing data consumers - including developers, data analysts and service providers - with high-quality, up-to-date data that is easy to access and use."  
-  video: "https://player.vimeo.com/video/731281297?h=97566158a0"
+# Home page. Each entry of `sections` is rendered by the partial it names:
+# see src/themes/odh-fbe/layouts/partials/sections and the component reference in docs/components.md.
+sections:
+  - partial: hero.html
+    image: "/img/home/noi-techpark.jpg"
+    title: "Develop digital solutions based on real data."
+    subtitle: "Open Data Hub is a European digital platform designed to support start-ups, companies and research institutions in developing innovative digital solutions powered by real data. By aggregating data from multiple providers, it makes this information available through a unique access point, providing data consumers - including developers, data analysts and service providers - with high-quality, up-to-date data that is easy to access and use."
+    video:
+      btn_label: Watch the video
+      video: "https://player.vimeo.com/video/731281297?h=97566158a0"
+    buttons:
+      - btn_label: Explore datasets
+        btn_link: /datasets
+      - btn_label: Browse web components
+        btn_link: /web-components
+    aside: next-event
 
-offset_images:
-  image_two_title: "Data Access"
-  image_two_subtitle: "Discover how to access data from the Open Data Hub as a Data Consumer, to build your own apps and services"
-  image_two_img: "/img/home-data-consumer.jpg"
-  image_two_link: "/services/data-access"
-  image_two_btn_label: "Access Data"
-  
-  image_one_title: "Data Sharing"
-  image_one_subtitle: "Discover the benefits of sharing your data and how to become a Data Provider for the Open Data Hub"
-  image_one_img: "/img/home-data-provider.jpg"
-  image_one_link: "/services/data-sharing"
-  image_one_btn_label: "Share Data"
+  - partial: card-grid.html
+    identifier: services
+    header:
+      eyebrow: Services
+      title: "Four ways to work with <br>real territorial data."
+      link:
+        btn_label: All services
+        btn_link: /services
+    columns: 4
+    size: large
+    items:
+      - icon: /icon/home/01_Data-Access.svg
+        eyebrow: Data Access
+        title: Build on open data.
+        description: "Discover datasets, APIs and tools to start building digital solutions on top of high-quality, up-to-date open data."
+        links:
+          - btn_label: Access data
+            btn_link: /services/data-access/
+      - icon: /icon/home/02_Data-Sharing.svg
+        eyebrow: Data Sharing
+        title: Share your data online.
+        description: "Become a data provider. We help institutions, companies and researchers publish their data with the right licensing and metadata."
+        links:
+          - btn_label: Share data
+            btn_link: /services/data-sharing/
+      - icon: /icon/home/03_Data-Visualisation.svg
+        eyebrow: Data Visualization
+        title: Visualise the potential of data.
+        description: "Build dashboards, maps and embeddable web components on top of Open Data Hub. Start from a template or a real use case."
+        links:
+          - btn_label: Create visualisations
+            btn_link: /services/data-visualization/
+      - icon: /icon/home/04_Certification.svg
+        eyebrow: Certification
+        title: Certify your dataset quality.
+        description: "Get your data assessed against shared quality and openness criteria — a trust signal for institutions, companies and the open community."
+        links:
+          - btn_label: Get certified
+            btn_link: /services/certification/
 
-community:
-  title: "Join the **community**"
-  btn_link: "/community"
-  btn_label: "Join now"
+  - partial: stats.html
+    theme: dark
+    lead:
+      eyebrow: About Open Data Hub · NOI Techpark
+      title: "The **european digital platform** that aggregates real territorial data and makes it available through a <u>single access point</u>."
+      description: "Built to support start-ups, companies and research institutions in developing innovative digital solutions, powered by real data from mobility, tourism, environment, energy and culture."
+      buttons:
+        - btn_label: Learn more about us
+          btn_link: /about-us
+      video:
+        btn_label: Watch more about us
+        video: "https://player.vimeo.com/video/731281297?h=97566158a0"
+    items:
+      - value: "240"
+        suffix: "+"
+        label: Open datasets
+      - value: "7"
+        label: Verticals covered
+      - value: "85"
+        suffix: M
+        label: API calls / month
+      - count_of: providers
+        suffix: "+"
+        label: Data providers
 
-certified:
-  title: "Open Data Hub API Certified Technology Provider"
-  btn_link: "/services/certification"
-  btn_label: "Get Certified Now"
+  - partial: use-cases.html
+    header:
+      eyebrow: Use cases
+      title: "What gets built <br>on Open Data Hub."
+      link:
+        btn_label: All use cases
+        btn_link: /use-cases
+    limit: 3
+    link_label: Read case study
 
-community_event:
-  title: "Discover Open Data Hub Day"
-  description: "An event designed to explore best practices, insights and projects related to Open Data. Learn from real-world examples and expert presentations."
-  buttons:
-    - btn_link: "/day"
-      btn_label: "View event details"
-    - btn_link: "/events/video-library"
-      btn_label: "Watch full videos"
-  img_back: "/img/home/latest_open_data_hub_day.jpg"
-  img_front: "/img/home/latest_open_data_hub_day.jpg"
+  - partial: card-grid.html
+    theme: dark
+    header:
+      eyebrow: Datasets & Web Components
+      title: "Raw data, <br>or ready-made."
+      link:
+        btn_label: Quickstart guide
+        btn_link: /resources
+    columns: 2
+    size: wide
+    items:
+      - eyebrow: Raw data
+        title: Datasets & APIs.
+        description: "A growing catalogue of mobility, tourism, environment and culture data — real-time and historical, in standardised, machine-readable formats. Most datasets are openly accessible; selected ones on request, to meet specific technical or organisational requirements."
+        chips: [REST, GraphQL, SPARQL]
+        links:
+          - btn_label: Open Data Browser
+            btn_link: https://databrowser.opendatahub.com/
+            target_blank: true
+      - eyebrow: Ready-made
+        title: Web components.
+        description: "Pre-built widgets enriched with Open Data Hub data — maps, charts, lists for tourism, weather, mobility and beyond. Filter by category, configure with a few attributes, drop into any website or app. No backend, no API key."
+        chips: [HTML, Framework agnostic, Open source]
+        links:
+          - btn_label: Browse the collection
+            btn_link: /web-components
 
-dataset_example:
-  title: "Real-time **e-charging** stations"
-  description: "This dataset provides data about existing **e-charging stations**, about their plugs and **availability status**, including historical usage data. It includes hydrogen station data as well."
-  buttons:
-    - btn_link: "/use-cases/green-mobility/"
-      btn_label: "More about e-charging"
-  img_back: "/img/services/data_access/ODH-home-data-access-use-case-e-charging.webp"
-  img_front: "/img/datasets/andrew-roberts-2JvEjF0tf50-unsplash.png"
-  img_back_alt: "Interactive map displaying real-time electric vehicle charging stations integrated via Open Data Hub."
-  img_back_title: "Open Data Hub – Real-Time E-Charging Station Data Access"
+  - partial: community-hub.html
+    header:
+      eyebrow: Community & Events
+      title: "The data community <br>lives here too."
+      link:
+        btn_label: Join the community
+        btn_link: /community
+    image: "/img/home/latest_open_data_hub_day.jpg"
+    image_alt: "Speaker presenting to the audience at Open Data Hub Day"
+    items:
+      - eyebrow: Newsletter
+        title: "Monthly digest of new datasets & community work."
+        links:
+          - btn_label: Subscribe
+            btn_link: /community/get-involved
+      - eyebrow: GitHub
+        title: "Contribute to Open Data Hub core."
+        links:
+          - btn_label: Open on GitHub
+            btn_link: https://github.com/noi-techpark
+            target_blank: true
+      - eyebrow: Telegram
+        title: "Live channel for Q&A with the Open Data Hub team."
+        links:
+          - btn_label: Join channel
+            btn_link: https://t.me/OpenDataHub
+            target_blank: true
+      - eyebrow: Video library
+        title: "Watch past Open Data Hub Day sessions & workshops."
+        links:
+          - btn_label: Watch videos
+            btn_link: /events/video-library
 
-services:
-  title: "Get ready with **our services**"
-  description: "We offer way more than datasets, we're here to help you to share your data or access other datasets, even if you're not a tech expert."
-  box_item:
-    - name: "Data Access"
-      image: "/img/home/01_Data-Access.jpg"
-      icon: "/icon/home/01_Data-Access.svg"
-      description: "Understand how to build on open data"
-      box_link: "/services/data-access/"
-      btn_label: "Access data"
-      img_alt: ""
-      img_title: ""
-
-    - name: "Data Sharing"
-      image: "/img/home/02_Data-Sharing.jpg"
-      icon: "/icon/home/02_Data-Sharing.svg"
-      description: "Share your data online"
-      box_link: "/services/data-sharing/"
-      btn_label: "Share data"
-      img_alt: ""
-      img_title: ""
-
-    - name: "Data Visualization"
-      image: "/img/home/03_Data-Visualisation.jpg"
-      icon: "/icon/home/03_Data-Visualisation.svg"
-      description: "Understand the potential of data"
-      box_link: "/services/data-visualization/"
-      btn_label: "Create data visualisations"
-      img_alt: ""
-      img_title: ""
+  - partial: logos.html
+    divider: true
+    header:
+      eyebrow: Partners
+      title: "Built together with the institutions <br>that produce the data."
+      link:
+        btn_label: All partners
+        btn_link: /community
+    source: providers
+    limit: 12
+    more_link: /community
+    mobile_limit: 8
+    mobile_more_label: "\\+ %d more partners"

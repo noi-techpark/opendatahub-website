@@ -1,0 +1,32 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  A grid of organisation logos. Fields: source (key of data/community.yml) or items ([{ name, img, link }]),
+  columns (default 6), limit, more_label (printf pattern, e.g. "+ %d more organisations"), more_link.
+  On small screens: mobile_limit (logos shown) and mobile_more_label (same pattern, replaces more_label).
+*/}}
+{{ $items := .items }}
+{{ with .source }}{{ $items = (index site.Data.community .).items }}{{ end }}
+{{ $total := len $items }}
+{{ with .limit }}{{ $items = first . $items }}{{ end }}
+<div class="odh-logos" style="{{ printf "--odh-cols:%d" (int (.columns | default 6)) | safeCSS }}">
+  {{ $mobile_limit := .mobile_limit }}
+  {{ range $index, $item := $items }}
+    <a {{ if and $mobile_limit (ge $index $mobile_limit) }}class="d-none d-md-flex"{{ end }} href="{{ .link }}" target="_blank" rel="noopener" title="{{ .name }}">
+      <img src="{{ .img }}" alt="{{ .name }}" loading="lazy" />
+    </a>
+  {{ end }}
+</div>
+{{ if and .more_label (gt $total (len $items)) }}
+<div class="odh-logos__more{{ if .mobile_more_label }} d-none d-md-block{{ end }}">
+  {{ partial "components/link.html" (dict "btn_label" (printf .more_label (sub $total (len $items))) "btn_link" .more_link) }}
+</div>
+{{ end }}
+{{ if and .mobile_more_label .mobile_limit (gt $total .mobile_limit) }}
+<div class="odh-logos__more d-md-none">
+  {{ partial "components/link.html" (dict "btn_label" (printf .mobile_more_label (sub $total .mobile_limit)) "btn_link" .more_link) }}
+</div>
+{{ end }}

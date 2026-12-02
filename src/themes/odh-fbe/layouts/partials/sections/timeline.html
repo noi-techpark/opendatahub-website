@@ -1,0 +1,30 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  A vertical timeline of periods, each with a short text and its milestones.
+  Fields: jump_label, milestone_label and milestones_label (singular/plural, e.g. "milestone"),
+  periods ([{ year, label, description, items }]) where items are cards (see components/card.html).
+*/}}
+{{ $root := . }}
+<div class="odh-timeline">
+  <div class="odh-timeline__jump">
+    <span class="odh-card__meta fw-bold me-2">{{ .jump_label }}</span>
+    {{ range .periods }}<a class="odh-tag" href="#period-{{ .year }}">{{ .year }}</a>{{ end }}
+  </div>
+  {{ range .periods }}
+  <div class="odh-timeline__period" id="period-{{ .year }}">
+    <div class="odh-timeline__marker">
+      <span class="odh-timeline__year">{{ .year }}</span>
+      <span class="odh-card__meta fw-bold d-block mt-3">{{ .label }}</span>
+      <span class="odh-small">{{ len .items }} {{ cond (eq (len .items) 1) $root.milestone_label $root.milestones_label }}</span>
+    </div>
+    <div class="odh-timeline__body">
+      <p>{{ .description | markdownify }}</p>
+      {{ partial "sections/card-grid.html" (dict "columns" 2 "style" "boxed" "items" .items) }}
+    </div>
+  </div>
+  {{ end }}
+</div>

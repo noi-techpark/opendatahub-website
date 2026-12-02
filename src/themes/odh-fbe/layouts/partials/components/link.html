@@ -1,0 +1,11 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A text link with arrow. Fields: btn_label, btn_link, target_blank, style (underline|play|back). */}}
+<a
+  class="odh-link{{ with .style }} odh-link--{{ . }}{{ end }}"
+  href="{{ .btn_link }}"
+  {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}
+>{{ .btn_label | markdownify }}</a>

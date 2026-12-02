@@ -1,0 +1,10 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Pager of a `data-filter-list`. Takes the labels dict: `range` is a pattern such as "{from}–{to} of {total} use cases". */}}
+<nav class="odh-pagination" data-filter-pagination hidden>
+  <span data-filter-range data-pattern="{{ .range }}"></span>
+  <div class="odh-pagination__pages" data-filter-pages></div>
+</nav>

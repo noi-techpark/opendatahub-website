@@ -1,0 +1,14 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A row of tags. Takes a dict with `tags` (list of strings) and optional `style` (solid). */}}
+{{ $style := .style }}
+{{ with .tags }}
+<div class="odh-tags">
+  {{ range . }}
+    <span class="odh-tag{{ with $style }} odh-tag--{{ . }}{{ end }}">{{ . }}</span>
+  {{ end }}
+</div>
+{{ end }}

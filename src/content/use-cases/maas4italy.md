@@ -18,13 +18,10 @@ short:
   buttons:
     - btn_link: "/use-cases/maas4italy"
       btn_label: Read more
-  img_link: "/use-cases/maas4italy"
   img_back: "/img/use-cases/maas4italy/01-Open-Data-Hub-MaaS4italy.jpg"
   img_credit: "© sta - Südtiroler Transportstrukturen AG"
   img_back_alt: ""
   img_back_title: ""
-  bg_darker: true
-  partial: imgs-text.html
   weight: 15
 
 start:
@@ -35,7 +32,6 @@ start:
   img_credit: "© sta - Südtiroler Transportstrukturen AG"
   img_back_alt: "Visual map of multimodal mobility services in MaaS4Italy, featuring bike sharing, car sharing, parking, taxis, buses, and cable cars."
   img_back_title: "MaaS4Italy | Multimodal Mobility Services Map"
-  partial: title-cta.html
 
 paragraphs:
   - description: "**The challenge:**<br> Urban mobility in Italy is characterised by a wide variety of public and private transport services that often operate in isolation from one another. Users have to use different platforms to plan, book and pay for their journeys, making the process fragmented and inefficient. Furthermore, integration of data between local and national operators hampers the adoption of complex standards, which hinders the development of integrated multimodal mobility solutions."
@@ -43,7 +39,7 @@ paragraphs:
     img_credit: " © Pixabay"
     img_back_alt: "Heavy urban traffic on a rainy day, illustrating mobility challenges addressed by MaaS4Italy’s multimodal transport solutions."
     img_back_title: "MaaS4Italy | Reducing Urban Traffic Congestion with Mobility Services"
-    partial: imgs-text.html
+    partial: media-text.html
 
   - description: "**The solution**:
   <br> The MaaS4Italy initiative, promoted by the Italian government, aims to transform the country’s mobility system by embracing the concept of 'Mobility as a Service' (MaaS). This model integrates various transport services, including public transport, car and bike sharing, and taxis, into a single platform. This allows users to easily and efficiently plan and manage their journeys.<br>
@@ -53,7 +49,8 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "Public bus and bike parking in an urban mobility hub, illustrating MaaS4Italy’s goal of seamless multimodal transport integration."
     img_back_title: "MaaS4Italy | Connecting Public Transport and Bike Sharing"
-    partial: text-imgs.html
+    partial: media-text.html
+    media_position: right
 
   - description: "**The role of the Open Data Hub:**
   <br>The Open Data Hub acts as an intermediary between local mobility service providers and the national DSRM platform. It converts data into the required NeTEx and SIRI formats before providing it to the platform. This eliminates the need for operators to implement these complex protocols themselves, thus facilitating the integration of their mobility data into the MaaS platform.
@@ -63,7 +60,8 @@ paragraphs:
     img_credit: "Architettura digitale del sistema di trasporto pubblico integrato della Provincia di Bolzano ed integrazione con l’architettura nazionale MaaS4Italy"
     img_back_alt: "Architecture diagram showing data and sales flow between MaaS4SouthTyrol components, including Open Data Hub and national platforms."
     img_back_title: "MaaS4Italy | Architecture Diagram of MaaS4SouthTyrol Platform"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "
   **Benefits:**
@@ -83,7 +81,8 @@ paragraphs:
     img_credit: "Architettura digitale del sistema di trasporto pubblico integrato della Provincia di Bolzano ed integrazione con l’architettura nazionale MaaS4Italy"
     img_back_alt: "Fleet of regional public transport buses supporting multimodal mobility services within the MaaS4Italy project."
     img_back_title: "MaaS4Italy | Public Transport Fleet for Regional Mobility"
-    partial: text-imgs.html
+    partial: media-text.html
+    media_position: right
 
   - description: "Thanks to the Open Data Hub we were the first territory in Italy to provide mobility services data in the standardized formats requested and we could support other regions in this work."
     title: "Alexander Alber"

@@ -1,0 +1,18 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{ with site.Params.not_found }}
+<section class="title">
+  <div id="page-not-found" class="container">
+    <h1>{{ .title }}</h1>
+    <br />
+    <p>
+      {{ .text }}
+      <a href="mailto:{{ .email }}">{{ .email }}</a>
+    </p>
+    <a class="btn btn-primary" href="{{ .btn_link }}">{{ .btn_label }}</a>
+  </div>
+</section>
+{{ end }}

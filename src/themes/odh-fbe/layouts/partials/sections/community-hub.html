@@ -1,0 +1,13 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* The next event next to a 2x2 grid of community channels. Fields: image, image_alt, items (4 cards, see components/card.html). */}}
+<div class="odh-hub">
+  <div class="odh-hub__event">
+    <img src="{{ .image }}" alt="{{ .image_alt }}" loading="lazy" />
+    {{ partial "components/next-event.html" (dict "variant" "teaser") }}
+  </div>
+  {{ partial "sections/card-grid.html" (dict "columns" 2 "items" .items) }}
+</div>

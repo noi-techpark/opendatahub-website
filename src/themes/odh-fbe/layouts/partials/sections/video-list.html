@@ -1,0 +1,36 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Collapsible groups of videos from data/videos.yml (sections: [{ title, initially_expanded, videos }]).
+  Each video: title, subtitle, description, video, btn_label, btn_link, target_blank.
+*/}}
+{{ range site.Data.videos.sections }}
+{{ $id := printf "video-list-%s" (sha1 .title) }}
+<div class="odh-video-group">
+  <h2 class="odh-title-sm" id="{{ .title | anchorize }}">
+    <button
+      type="button"
+      class="odh-video-group__toggle"
+      data-bs-toggle="collapse"
+      data-bs-target="#{{ $id }}"
+      aria-expanded="{{ if .initially_expanded }}true{{ else }}false{{ end }}"
+      aria-controls="{{ $id }}"
+    >{{ .title | markdownify }}</button>
+  </h2>
+  <div class="collapse{{ if .initially_expanded }} show{{ end }}" id="{{ $id }}">
+    {{ range .videos }}
+      <div class="odh-video-group__item" id="{{ sha1 .video }}">
+        {{ $data := dict "video" .video "eyebrow" .subtitle "title" .title "description" .description }}
+        {{ if and .btn_link .btn_label }}
+          {{ $data = merge $data (dict "buttons" (slice (dict "btn_label" .btn_label "btn_link" .btn_link "target_blank" .target_blank))) }}
+        {{ end }}
+        {{ partial "sections/media-text.html" $data }}
+      </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+<script src="{{ "js/show-hidden-anchor.js" | relURL }}" defer></script>

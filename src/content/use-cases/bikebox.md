@@ -19,13 +19,10 @@ short:
   buttons:
     - btn_link: "/use-cases/bikebox"
       btn_label: Read more
-  img_link: "/use-cases/bikebox"
   img_back: "/img/use-cases/bikebox/OpenDataHub-BikeBox-Tania-Marcadella-2024-8402.jpg"
   img_back_alt: "Image showcasing the BikeBox project, providing secure bicycle storage to promote sustainable mobility."
   img_back_title: "BikeBox Initiative – Secure Bicycle Storage Solutions"
   img_credit: "© Open Data Hub / Tania Marcadella"
-  bg_darker: true
-  partial:  text-imgs.html
   weight: 12
 
 start:
@@ -36,7 +33,6 @@ start:
   img_back_alt: "Photograph of BikeBox facilities offering secure bicycle storage integrated with Südtirolmobil services"
   img_back_title: "BikeBox – Secure Bicycle Storage Solutions"
   img_credit: "© Open Data Hub / Tania Marcadella"
-  partial:   title-cta.html
 
 paragraphs:
   - description: "**The challenge:**
@@ -50,7 +46,8 @@ paragraphs:
     img_back_alt: "Image of a cyclist storing their bicycle in a BikeBox, showcasing the convenience of secure storage options."
     img_back_title: "Cyclist Utilizing BikeBox Storage Facility"
     img_credit: "© Open Data Hub / Tania Marcadella"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     buttons:
     - btn_link: "https://databrowser.opendatahub.com/dataset-overview/7507cf75-3311-4440-8ac3-8980dfddcecc"
       btn_label: Discover the Bike Parking Dataset  
@@ -65,5 +62,7 @@ paragraphs:
     img_back_alt: "Visual representation of the seamless integration between BikeBox facilities and Südtirolmobil's Mobility as a Service offerings."
     img_back_title: "Integration of BikeBox with Südtirolmobil Services"
     img_credit: "© Open Data Hub / Tania Marcadella"
-    partial:   text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 ---

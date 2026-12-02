@@ -1,0 +1,32 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  A data table. Fields: style (comparison|plain), headers ([text] or [{ title, note }]), rows (list of lists of cells, HTML allowed).
+*/}}
+<div class="odh-table-wrapper">
+  <table class="odh-table{{ with .style }} odh-table--{{ . }}{{ end }}">
+    {{ with .headers }}
+    <thead>
+      <tr>
+        {{ range . }}
+          {{ if reflect.IsMap . }}
+            <th scope="col">{{ .title }}{{ with .note }}<small>{{ . }}</small>{{ end }}</th>
+          {{ else }}
+            <th scope="col">{{ . | safeHTML }}</th>
+          {{ end }}
+        {{ end }}
+      </tr>
+    </thead>
+    {{ end }}
+    <tbody>
+      {{ range .rows }}
+      <tr>
+        {{ range . }}<td>{{ . | safeHTML }}</td>{{ end }}
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>

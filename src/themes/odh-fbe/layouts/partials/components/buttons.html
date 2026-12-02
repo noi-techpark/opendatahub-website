@@ -1,0 +1,17 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A row of buttons. Takes the `buttons` list (max 2, extra entries are ignored): the first one is solid, the second outlined unless it sets `style`. */}}
+{{ with .buttons }}
+<div class="odh-buttons">
+  {{ range $index, $button := first 2 . }}
+    {{ if and (gt $index 0) (not $button.style) }}
+      {{ partial "components/button.html" (merge $button (dict "style" "outline")) }}
+    {{ else }}
+      {{ partial "components/button.html" $button }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

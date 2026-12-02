@@ -1,0 +1,14 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Returns the entry of data/events.yml whose first button links to the given page, or an empty dict. */}}
+{{ $path := strings.TrimSuffix "/" .RelPermalink }}
+{{ $event := dict }}
+{{ range $candidate := site.Data.events.events }}
+  {{ range first 1 $candidate.buttons }}
+    {{ if eq (strings.TrimSuffix "/" .btn_link) $path }}{{ $event = $candidate }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $event }}

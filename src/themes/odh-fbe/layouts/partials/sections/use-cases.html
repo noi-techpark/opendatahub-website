@@ -1,0 +1,44 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Use case teasers, newest first (highest `short.weight`).
+  Fields: layout (grid|carousel|list, default grid), limit, tag (only use cases with this tag),
+  exclude_current (leave out the page being viewed), link_label, and for `list`: page_size, labels ({ all, count, range }).
+*/}}
+{{ $pages := sort (site.GetPage "/use-cases").Pages "Params.short.weight" "desc" }}
+{{ with .tag }}{{ $pages = where $pages "Params.use_case_tags" "intersect" (slice .) }}{{ end }}
+{{ if .exclude_current }}{{ $pages = where $pages "RelPermalink" "ne" .page.RelPermalink }}{{ end }}
+{{ with .limit }}{{ $pages = first . $pages }}{{ end }}
+{{ $link_label := .link_label }}
+{{ if eq .layout "carousel" }}
+  <div class="odh-carousel" data-carousel>
+    <button type="button" class="odh-carousel__control odh-carousel__control--prev" data-carousel-prev aria-label="{{ site.Params.labels.previous }}">&lsaquo;</button>
+    <div class="odh-carousel__track" style="{{ "--odh-cols:2;--odh-carousel-gap:2.75rem" | safeCSS }}" data-carousel-track>
+      {{ range $pages }}
+        {{ partial "components/use-case-card.html" (dict "page" . "link_label" $link_label "compact" true) }}
+      {{ end }}
+    </div>
+    <button type="button" class="odh-carousel__control odh-carousel__control--next" data-carousel-next aria-label="{{ site.Params.labels.next }}">&rsaquo;</button>
+  </div>
+{{ else if eq .layout "list" }}
+  <div data-filter-list data-page-size="{{ .page_size | default 9 }}">
+    <div class="odh-filter--bar">
+      {{ partial "components/filter-bar.html" (dict "tags" site.Taxonomies.use_case_tags "labels" .labels "total" (len $pages)) }}
+    </div>
+    <div class="odh-grid odh-grid--plain odh-grid--list" style="{{ "--odh-cols:3" | safeCSS }}">
+      {{ range $pages }}
+        {{ partial "components/use-case-card.html" (dict "page" . "link_label" $link_label) }}
+      {{ end }}
+    </div>
+    {{ partial "components/pagination.html" .labels }}
+  </div>
+{{ else }}
+  <div class="odh-grid odh-grid--plain" style="{{ "--odh-cols:3" | safeCSS }}">
+    {{ range $pages }}
+      {{ partial "components/use-case-card.html" (dict "page" . "link_label" $link_label) }}
+    {{ end }}
+  </div>
+{{ end }}

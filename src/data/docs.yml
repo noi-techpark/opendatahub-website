@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Documentation shown on the resources page and on /resources/documentation (card-grid.html with `source: docs`).
+# Each item is a card: see components/card.html.
+items:
+  - tag: Docs
+    title: Documentation
+    description: Explore the collection of the technical documentation about the Open Data Hub project.
+    links:
+    - btn_label: View docs
+      btn_link: https://docs.opendatahub.com
+      target_blank: true
+  - tag: Howtos
+    title: OpenTripPlanner (OTP)
+    description: Explore OpenTripPlanner, its use cases, APIs and documentation.
+    links:
+    - btn_label: View docs
+      btn_link: /quickstart/opentripplanner/
+  - tag: Docs
+    title: Lifecycle Management
+    description: Understand the development status, support level and future evolution of APIs, tools and datasets.
+    links:
+    - btn_label: View docs
+      btn_link: /lifecycle-management

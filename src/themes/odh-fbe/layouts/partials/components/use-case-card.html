@@ -1,0 +1,27 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Teaser of a use case page. Takes a dict with `page`, `link_label` and optional `compact`. */}}
+{{ $short := .page.Params.short }}
+<article
+  class="odh-use-case{{ if .compact }} odh-use-case--compact{{ end }}"
+  data-filter-item
+  data-tags="{{ delimit .page.Params.use_case_tags " " }}"
+>
+  <a class="odh-use-case__image" href="{{ .page.RelPermalink }}" tabindex="-1">
+    <img src="{{ $short.img_back }}" alt="{{ $short.img_back_alt }}" title="{{ $short.img_back_title }}" loading="lazy" />
+  </a>
+  <div class="odh-use-case__body">
+    <div class="odh-use-case__tags">
+      {{ if not .compact }}{{ range first 1 .page.Params.use_case_tags }}<span class="odh-tag odh-use-case__category">{{ . }}</span>{{ end }}{{ end }}
+      {{ with $short.subtitle }}<span class="odh-tag">{{ . }}</span>{{ end }}
+    </div>
+    <h3 class="odh-title-sm fw-bold">{{ $short.title | markdownify }}</h3>
+    {{ if not .compact }}<div class="flex-grow-1"><div class="odh-use-case__text">{{ $short.description | markdownify }}</div></div>{{ end }}
+    <div class="odh-use-case__footer">
+      {{ partial "components/link.html" (dict "btn_label" .link_label "btn_link" .page.RelPermalink) }}
+    </div>
+  </div>
+</article>

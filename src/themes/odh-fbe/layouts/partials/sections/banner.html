@@ -1,0 +1,29 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  A highlighted strip with one message and one action.
+  Fields: style (outline), eyebrow, title, description, link or buttons (one), note ({ btn_label, btn_link }),
+  countdown ({ deadline (YYYY-MM-DDTHH:MM:SS), days, hours, minutes (labels) }), hidden once the deadline has passed.
+*/}}
+<div class="odh-banner{{ with .style }} odh-banner--{{ . }}{{ else }} odh-dark{{ end }}">
+  <div class="odh-banner__text">
+    {{ with .eyebrow }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+    {{ with .title }}<h2 class="odh-title-sm">{{ . | markdownify }}</h2>{{ end }}
+    {{ with .description }}<p class="mt-3 mb-0">{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{ with .countdown }}
+  <div class="odh-countdown" data-countdown="{{ .deadline }}">
+    <div><span class="odh-countdown__value" data-countdown-days></span><span class="odh-countdown__label">{{ .days }}</span></div>
+    <div><span class="odh-countdown__value" data-countdown-hours></span><span class="odh-countdown__label">{{ .hours }}</span></div>
+    <div><span class="odh-countdown__value" data-countdown-minutes></span><span class="odh-countdown__label">{{ .minutes }}</span></div>
+  </div>
+  {{ end }}
+  <div class="odh-banner__actions">
+    {{ with .link }}{{ partial "components/link.html" . }}{{ end }}
+    {{ range .buttons }}{{ partial "components/button.html" (merge . (dict "arrow" true)) }}{{ end }}
+    {{ with .note }}<a class="text-decoration-underline" href="{{ .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .btn_label }}</a>{{ end }}
+  </div>
+</div>

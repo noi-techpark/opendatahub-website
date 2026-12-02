@@ -1,0 +1,43 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  An image or video next to a text block.
+  Fields: media_position (left by default, right), img_back (+ img_back_alt, img_back_title, img_link, img_credit, enlargeable)
+  or video (without either the text takes the whole row), crop (true: crops the image to 4:3), icon, eyebrow, title, tags, description, buttons, links, cards (small boxed cards under the text),
+  details_title and details ([{ label, value }]) with an optional details_link.
+*/}}
+<div class="odh-media-text{{ if eq .media_position "right" }} odh-media-text--reverse{{ end }}{{ if .crop }} odh-media-text--ratio{{ end }}">
+  {{ if or .video .img_back }}
+  <div class="odh-media-text__media">
+    {{ if .video }}
+      {{ partial "components/video.html" . }}
+    {{ else }}
+      {{ partial "components/image.html" . }}
+    {{ end }}
+  </div>
+  {{ end }}
+  <div>
+    {{ with .icon }}<img class="odh-media-text__icon" src="{{ . }}" alt="" />{{ end }}
+    {{ with .eyebrow }}<span class="odh-eyebrow">{{ . | markdownify }}</span>{{ end }}
+    {{ with .title }}<h2 class="odh-title-md">{{ . | markdownify }}</h2>{{ end }}
+    {{ partial "components/tags.html" (dict "tags" .tags) }}
+    {{ with .description }}<div class="odh-media-text__description odh-prose">{{ . | markdownify }}</div>{{ end }}
+    {{ with .cards }}{{ partial "sections/card-grid.html" (dict "columns" 2 "style" "boxed" "items" .) }}{{ end }}
+    {{ partial "components/buttons.html" . }}
+    {{ with .links }}
+      <div class="odh-buttons">
+        {{ range . }}{{ partial "components/link.html" (merge . (dict "style" "underline")) }}{{ end }}
+      </div>
+    {{ end }}
+    {{ if .details }}
+      <div class="odh-media-text__details">
+        {{ with .details_title }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+        {{ partial "components/details.html" . }}
+        {{ with .details_link }}<div class="mt-3">{{ partial "components/link.html" . }}</div>{{ end }}
+      </div>
+    {{ end }}
+  </div>
+</div>

@@ -1,0 +1,25 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  A grid of cards. Fields: columns (1-4, default 3), style (joined|boxed|columns|plain, default joined),
+  size (large: bigger titles and taller cards; wide: for two columns, roomy padding and body-size text),
+  items (see components/card.html) or source (src/data/<source>.yml, read from its `items` list or from the list named by source_list), links_style applied to every card.
+*/}}
+{{ $items := .items }}
+{{ with .source }}{{ $items = index (index site.Data .) ($.source_list | default "items") }}{{ end }}
+{{ $links_style := .links_style }}
+<div
+  class="odh-grid odh-grid--{{ .style | default "joined" }} odh-grid--{{ .size | default "compact" }}"
+  style="{{ printf "--odh-cols:%d" (int (.columns | default 3)) | safeCSS }}"
+>
+  {{ range $items }}
+    {{ if and $links_style (not .links_style) }}
+      {{ partial "components/card.html" (merge . (dict "links_style" $links_style)) }}
+    {{ else }}
+      {{ partial "components/card.html" . }}
+    {{ end }}
+  {{ end }}
+</div>

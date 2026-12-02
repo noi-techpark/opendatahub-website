@@ -24,11 +24,8 @@ short:
     - btn_link: "/use-cases/dexdot-ai"
       btn_label: Read more
   img_back: "/img/use-cases/dexdot_ai/open-data-hub-stratgeic-partner-dexdot-web.jpg"
-  img_link: "/use-cases/dexdot-ai"
   img_credit: 
   img_back_alt: "Dexdot AI website illustrating how tourism datasets from Open Data Hub can support practical AI solutions for businesses."
-  bg_darker: false
-  partial: imgs-text.html
   weight: 24
 
 start:
@@ -39,7 +36,6 @@ start:
   img_credit:
   img_back_title: "Dexdot AI – Tourism Data for AI Solutions"
   img_back_alt: "Dexdot AI website illustrating how tourism datasets from Open Data Hub can support practical AI solutions for businesses"
-  partial: title-cta.html
 
 paragraphs:
 
@@ -52,7 +48,8 @@ paragraphs:
     img_credit: 
     img_back_title: "Open Data Hub – Tourism Datasets for AI"
     img_back_alt: "Open Data Hub dataset catalogue showing tourism datasets that can provide structured data for AI applications and digital services"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
 
   - description: <p>Through the <b><a href="https://opendatahub.com/services/data-access/">Data Access</a></b> service of the Open Data Hub, Dexdot AI uses tourism datasets provided by Open Data Hub via its Data Access service. These datasets form the foundation for AI-powered analytics, automation, and business intelligence applications developed for tourism-related businesses in South Tyrol.<p>By relying on <b>Open Data Hub's continuously maintained data infrastructure</b>, Dexdot AI can focus on creating value for its clients rather than managing data collection processes. The data supports a wide range of applications, including tourist information chatbots, demand forecasting, personalised guest experiences, review analysis and seasonal workforce planning.</p>
@@ -64,7 +61,9 @@ paragraphs:
     img_credit: 
     img_back_title: "Open Data Hub Data Access for AI Applications"
     img_back_alt: "Open Data Hub Data Access service providing reliable tourism datasets for AI analytics, automation and business applications."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "<p>The collaboration with Open Data Hub enables Dexdot AI to <b>develop and deploy solutions more quickly</b> while reducing technical complexity and operational costs. <b>Ready-to-use datasets</b> eliminate the need for custom data infrastructures and provide a reliable basis for data-driven decision-making.<p>As a result, businesses gain access to AI-powered tools that <b>improve efficiency, support better decisions</b>, and enhance customer experiences without having to invest in their own data management systems.<p>"
     title: "**Faster innovation, lower complexity**"
@@ -72,7 +71,8 @@ paragraphs:
     img_credit: 
     img_back_title: "AI Tourism Chatbot Powered by Reliable Data"
     img_back_alt: "AI tourism chatbot on a smartphone, illustrating how reliable Open Data Hub datasets can support digital guest services."
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     
 
   - description: "<p>If you are looking to develop data-driven services, automate processes, or build new digital solutions, explore the <b>possibilities offered by Open Data Hub</b>. Access reliable datasets, reduce development effort and turn data into meaningful applications for your organisation.</p>"
@@ -83,6 +83,8 @@ paragraphs:
     img_credit: "©Open Data Hub"
     img_back_title: "Open Data Hub – Data for Digital AI Solutions"
     img_back_alt: "Open Data Hub branding representing reliable data infrastructure for developing AI-powered and data-driven digital solutions."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
 ---

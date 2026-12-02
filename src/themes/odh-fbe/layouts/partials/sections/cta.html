@@ -1,0 +1,10 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Closing call to action. Fields: title, title_width (narrow: wraps a short title earlier), buttons (one). */}}
+<div class="odh-cta">
+  <h2 class="odh-cta__title{{ with .title_width }} odh-cta__title--{{ . }}{{ end }} odh-title-lg fw-semibold">{{ .title | markdownify }}</h2>
+  {{ range .buttons }}{{ partial "components/button.html" . }}{{ end }}
+</div>

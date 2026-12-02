@@ -1,0 +1,107 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Programme of an event, grouped by start time across all rooms.
+  Fields: rooms ([{ name, description, sessions }]); each session: time (HH:MM), title, track,
+  speakers ([{ name, url, org, org_url }]), slides, video, repository, break (a pause shown as a full-width row).
+  The length of a session is worked out from the start of the next one in its room or of the next break.
+  The bar with the date of the event opens the list and folds it; search, filters and the count of rooms and sessions
+  appear when there is more than one room.
+*/}}
+{{ $labels := site.Data.events.labels }}
+{{ $event := partial "functions/event-for-page.html" .page }}
+{{ $sessions := slice }}
+{{ $times := slice }}
+{{ $tracks := slice }}
+{{/* A session lasts until the next one in its room or the next break, whichever comes first. */}}
+{{ $breaks := slice }}
+{{ range .rooms }}{{ range where .sessions "break" true }}{{ $breaks = $breaks | append (partial "functions/minutes.html" .time) }}{{ end }}{{ end }}
+{{ range $room := .rooms }}
+  {{ $ends := $breaks }}
+  {{ range $room.sessions }}{{ $ends = $ends | append (partial "functions/minutes.html" .time) }}{{ end }}
+  {{ range $room.sessions }}
+    {{ $start := partial "functions/minutes.html" .time }}
+    {{ $end := 0 }}
+    {{ range $ends }}{{ if and (gt . $start) (or (eq $end 0) (lt . $end)) }}{{ $end = . }}{{ end }}{{ end }}
+    {{ $duration := cond (and (ge $start 0) (gt $end 0) (le (sub $end $start) 180)) (sub $end $start) 0 }}
+    {{ $sessions = $sessions | append (merge . (dict "room" ($room.name | default "") "duration" $duration)) }}
+    {{ $times = $times | append .time }}
+    {{ if and .track (not .break) }}{{ $tracks = $tracks | append .track }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $multi := gt (len .rooms) 1 }}
+<div class="odh-program odh-type-{{ $event.accent | default $event.type }}" data-program>
+  {{ if $multi }}
+  <div class="odh-program__filters">
+    <input type="search" placeholder="{{ $labels.search }}" aria-label="{{ $labels.search }}" data-program-search />
+    <select aria-label="{{ $labels.all_tracks }}" data-program-track>
+      <option value="">{{ $labels.all_tracks }}</option>
+      {{ range sort ($tracks | uniq) }}<option>{{ . }}</option>{{ end }}
+    </select>
+    <select aria-label="{{ $labels.all_rooms }}" data-program-room>
+      <option value="">{{ $labels.all_rooms }}</option>
+      {{ range .rooms }}<option>{{ .name }}</option>{{ end }}
+    </select>
+  </div>
+  {{ end }}
+  {{ with $event.day }}
+  <button type="button" class="odh-program__day" aria-expanded="true" data-program-toggle>
+    <span>{{ printf $labels.day 1 (dateFormat "Monday, 2 January 2006" .) }}</span>
+    {{ if $multi }}<span>{{ printf $labels.rooms_sessions (len $.rooms) (len (where $sessions "break" "ne" true)) }}</span>{{ end }}
+  </button>
+  {{ end }}
+  <div data-program-body>
+  {{ range $time := sort ($times | uniq) }}
+    {{ $slot := where $sessions "time" $time }}
+    {{ range where $slot "break" true }}
+      <div class="odh-program__break">{{ $time }} &middot; {{ .title }}</div>
+    {{ end }}
+    {{ with where $slot "break" "ne" true }}
+    <div class="odh-program__slot" data-program-slot>
+      <div class="odh-program__time">{{ $time }}</div>
+      <div>
+        {{ range . }}
+        <div class="odh-program__session" data-program-session data-track="{{ .track }}" data-room="{{ .room }}">
+          <div>
+            {{ with .track }}<span class="odh-tag">{{ . }}</span>{{ end }}
+            <h3 class="odh-program__title">{{ .title | markdownify }}</h3>
+            {{ if or .room .duration }}
+            <span class="odh-program__meta">
+              {{- .room }}{{ if and .room .duration }} &middot; {{ end }}{{ with .duration }}{{ printf $labels.duration . }}{{ end -}}
+            </span>
+            {{ end }}
+            {{ if or .slides .video .repository }}
+            <div class="odh-program__links">
+              {{ with .slides }}{{ partial "components/button.html" (dict "btn_label" $labels.slides "btn_link" . "target_blank" true "style" "outline" "size" "sm" "arrow" true) }}{{ end }}
+              {{ with .video }}{{ partial "components/button.html" (dict "btn_label" $labels.video "btn_link" . "target_blank" true "style" "outline" "size" "sm" "arrow" true) }}{{ end }}
+              {{ with .repository }}{{ partial "components/button.html" (dict "btn_label" $labels.repository "btn_link" . "target_blank" true "style" "outline" "size" "sm" "arrow" true) }}{{ end }}
+            </div>
+            {{ end }}
+          </div>
+          <div>
+            {{ range .speakers }}
+            {{ $parts := split .name " " }}
+            <div class="odh-program__speaker">
+              {{ if .name }}<span class="odh-program__avatar" aria-hidden="true">{{ substr (index $parts 0) 0 1 }}{{ if gt (len $parts) 1 }}{{ substr (index (last 1 $parts) 0) 0 1 }}{{ end }}</span>{{ end }}
+              <div>
+                {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
+                {{ if .org }}
+                <span class="odh-program__org">
+                  {{ if .org_url }}<a href="{{ .org_url }}" target="_blank" rel="noopener">{{ .org }}</a>{{ else }}{{ .org }}{{ end }}
+                </span>
+                {{ end }}
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  {{ end }}
+  </div>
+</div>

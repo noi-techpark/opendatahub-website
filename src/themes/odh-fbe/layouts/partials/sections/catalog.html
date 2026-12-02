@@ -1,0 +1,39 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Cards read from a data file, as a grid or a carousel, optionally filterable.
+  Fields: source (src/data/<source>.yml, which holds `items`: cards as in components/card.html
+  plus `filters` (list of keys) and `featured`), layout (grid by default, carousel), columns (default 4),
+  featured (only featured items), limit, page_size (cards shown at once in a grid),
+  filter_values (keys shown as filter buttons), labels ({ all, count }), buttons (max 2, below the cards).
+*/}}
+{{ $items := (index site.Data .source).items }}
+{{ if .featured }}{{ $items = where $items "featured" true }}{{ end }}
+{{ with .limit }}{{ $items = first . $items }}{{ end }}
+{{ $columns := printf "--odh-cols:%d" (int (.columns | default 4)) | safeCSS }}
+<div data-filter-list {{ with .page_size }}data-page-size="{{ . }}"{{ end }}>
+  {{ if .filter_values }}
+    <div class="mb-5">{{ partial "components/filter-bar.html" (dict "tags" .filter_values "labels" .labels "total" (len $items)) }}</div>
+  {{ end }}
+  {{ if eq .layout "carousel" }}
+  <div class="odh-carousel" data-carousel>
+    <button type="button" class="odh-carousel__control odh-carousel__control--prev" data-carousel-prev aria-label="{{ site.Params.labels.previous }}">&lsaquo;</button>
+    <div class="odh-carousel__track" style="{{ $columns }}" data-carousel-track>
+      {{ range $items }}
+        <div class="odh-catalog__item" data-filter-item data-tags="{{ delimit (.filters | default slice) " " }}">{{ partial "components/card.html" (merge . (dict "links_style" "ruled")) }}</div>
+      {{ end }}
+    </div>
+    <button type="button" class="odh-carousel__control odh-carousel__control--next" data-carousel-next aria-label="{{ site.Params.labels.next }}">&rsaquo;</button>
+  </div>
+  {{ else }}
+  <div class="odh-grid odh-grid--plain" style="{{ $columns }}">
+    {{ range $items }}
+      <div class="odh-catalog__item" data-filter-item data-tags="{{ delimit (.filters | default slice) " " }}">{{ partial "components/card.html" (merge . (dict "links_style" "ruled")) }}</div>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ with .buttons }}<div class="d-flex justify-content-center">{{ partial "components/buttons.html" (dict "buttons" .) }}</div>{{ end }}
+</div>

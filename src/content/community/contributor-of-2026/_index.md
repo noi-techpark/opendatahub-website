@@ -1,15 +1,13 @@
 ---
-type: community/single
-position: "Community"
 aliases: /contributor-of-2026
-title: "Open Data Hub Contributor of the Year 2026"
-subtitle: "Eduardo Martins Guerra"
-# show_table: true
 
-rows:
+sections:
+  - partial: hero.html
+    eyebrow: Community
+    title: "Open Data Hub Contributor of the Year 2026"
+    subtitle: "Eduardo Martins Guerra"
   - img_back: "/img/contributor-of-2026.jpg"
-    bg_darker: false
-    partial: img-full.html
+    partial: image.html
 
   - title: "Laudatio for the Open Data Hub Contributor of the Year 2026"
     description: "It is with great pride that we gather here today to present the “Open Data Hub Contributor of the Year” Award 2026. <br>
@@ -40,11 +38,9 @@ Congratulations Eduardo! Your commitment is shaping the next generation of devel
     btn_link: "/datasets"
     btn_label: "Browse the datasets list"
     img_back: "/img/ODH-data-acess-datasets.jpg"
-    img_front: "/img/access-data-4.jpg"
-    bg_darker: false
     partial: text.html
 
   - video: "https://player.vimeo.com/video/1194319253"
-    partial: video-full.html
+    partial: video.html
 
 ---

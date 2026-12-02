@@ -25,11 +25,8 @@ short:
     - btn_link: "/use-cases/padovia"
       btn_label: Read more
   img_back: "/img/use-cases/padovia/Open-Data-Hub-Padovia-Screen-title.jpg"
-  img_link: "/use-cases/padovia"
   img_credit: 
   img_back_alt: "PadoVia app showing real-time bus information powered by GTFS and GTFS-RT public transport data from Open Data Hub."
-  bg_darker: false
-  partial: text-imgs.html
   weight: 25
 
 start:
@@ -37,7 +34,6 @@ start:
   title: "**Making public transport easier to navigate**"
   subtitle: "Public transport users need more than just a timetable. They want to know quickly whether their bus is on time, whether there are delays and what is happening across the network at that particular moment.<p>This is exactly where **PadoVia** comes in. The project aims to make **public transport information quicker and easier to access**. Instead of requiring users to plan an entire journey simply to check whether their regular bus is delayed, for example, an overview of line statuses can provide the information much faster.<p>The same principle applies to timetables: large tables or documents containing extensive information can be difficult to navigate. Filtering the information and displaying only what is relevant creates a more intuitive user experience.<p>To provide these features in South Tyrol, PadoVia needed access to **official, reliable and up-to-date local public transport data, both static and real-time.**"
   video: "https://player.vimeo.com/video/1194613192"
-  partial: title-cta.html
 
 paragraphs:
 
@@ -47,7 +43,8 @@ paragraphs:
     img_credit: 
     img_back_title: "PadoVia Team – Public Transport Data Use Case"
     img_back_alt: "PadoVia team with Open Data Hub staff, representing collaboration on real-time public transport data and mobility services."
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     buttons:
       - btn_link: "https://opendatahub.com/api/"
         btn_label: Discover the Open Data Hub APIs
@@ -60,7 +57,9 @@ paragraphs:
     img_credit: 
     img_back_title: "PadoVia Map – Live Bus Positions and Timetables"
     img_back_alt: "PadoVia mobile map displaying live vehicle positions, public transport stops and timetable information using Open Data Hub data."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "PadoVia demonstrates how standardised access to official public transport data can become the basis for practical, user-focused mobility services. Through Open Data Hub, developers and mobility providers can access GTFS and GTFS-RT data and integrate scheduled and real-time transport information into their own applications.<p>Explore the available public transport data and discover how the same approach can support your next mobility project.<p>**Find out how to get started with Data Access:**"
 
@@ -69,11 +68,8 @@ paragraphs:
     img_credit: "© Open Data Hub  / Tania Marcadella"
     img_back_title: "Open Data Hub – Data Access for Mobility Apps"
     img_back_alt: "Developer working with Open Data Hub, illustrating Data Access for GTFS and GTFS-RT public transport applications."
-    partial: imgs-text-enlargeable.html
-    buttons:
-      - btn_link: "https://opendatahub.com/services/data-access/"
-        btn_label: Open Data Hub - Data Access
-    
+    partial: media-text.html
+    enlargeable: true    
 
 
   - description: "We believe that allowing access to real-time mobility data is important and is a significant quality-of-life improvement for users."
@@ -81,7 +77,9 @@ paragraphs:
     title: "Grigory Vodyanov & Federico Franco"
     subtitle: "PadoVia"
     partial: quote.html
-
+    buttons:
+      - btn_link: "https://opendatahub.com/services/data-access/"
+        btn_label: Open Data Hub - Data Access
 ---
 
 

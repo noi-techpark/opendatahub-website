@@ -1,0 +1,118 @@
+# SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# APIs shown on the resources page and on /resources/apis (card-grid.html with `source: apis`).
+# `main` are the two Open Data Hub APIs, `standards` the standards-based ones. Each item is a card: see components/card.html.
+main:
+  - tag: Main API
+    title: Content API
+    description: Access swagger interface to browse data and learn ow to use the Open Data Hub Tourism API.
+    links:
+    - btn_label: Swagger
+      btn_link: https://tourism.api.opendatahub.com/swagger/index.html
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/odh-api-core
+      target_blank: true
+    - btn_label: Documentation
+      btn_link: https://docs.opendatahub.com/use-data/content-api/reference
+      target_blank: true
+    inverse: true
+  - tag: Main API
+    title: Time Series API
+    description: Access swagger interface to browse data and learn ow to use the Open Data Hub Mobility API.
+    links:
+    - btn_label: Swagger
+      btn_link: https://swagger.opendatahub.com/?url=https://mobility.api.opendatahub.com/v2/apispec#/
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/it.bz.opendatahub.api.mobility-ninja
+      target_blank: true
+    - btn_label: Documentation
+      btn_link: https://docs.opendatahub.com/use-data/time-series-api/reference
+      target_blank: true
+    inverse: true
+standards:
+  - tag: Standard
+    title: Transmodel API – NeTEx
+    description: Access planned mobility data in the European standard NeTEx format (including public transport).
+    links:
+    - btn_label: Swagger
+      btn_link: https://swagger.opendatahub.com/?url=https://transmodel.api.opendatahub.com/apispec#/netex
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/transmodel-api
+      target_blank: true
+    - btn_label: Documentation
+      btn_link: https://docs.opendatahub.com/use-data/transmodel-api/reference#1-netex-endpoints
+      target_blank: true
+  - tag: Standard
+    title: Transmodel API – SIRI-Lite
+    description: Retrive real-time data for parking and sharing services using the SIRI-Lite protocol.
+    links:
+    - btn_label: Swagger
+      btn_link: https://swagger.opendatahub.com/?url=https://transmodel.api.opendatahub.com/apispec#/siri-lite
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/transmodel-api
+      target_blank: true
+    - btn_label: Documentation
+      btn_link: https://docs.opendatahub.com/use-data/transmodel-api/reference#2-siri-lite-endpoints
+      target_blank: true
+  - tag: Standard
+    title: GEO API
+    description: Access Open Data Hub geospatial data through the GEO API.
+    links:
+    - btn_label: Swagger
+      btn_link: https://geo.api.opendatahub.com/swagger/index.html
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/opendatahub-geo-api
+      target_blank: true
+    - btn_label: Documentation
+      btn_link: https://docs.opendatahub.com/use-data/geo-api/reference/
+      target_blank: true
+  - tag: Standard
+    title: AlpineBits HotelData
+    description: Access accommodation inventory data via the Open Data Hub AlpineBits HotelData API.
+    links:
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/odh-alpinebits-server?tab=readme-ov-file#how-to-request-data
+      target_blank: true
+  - tag: Standard
+    title: GTFS
+    description: Access a GTFS end-point within the Open Data Hub in some datasets.
+    links:
+    - btn_label: Swagger
+      btn_link: https://swagger.opendatahub.com/?url=https://gtfs.api.opendatahub.com/v1/apispec
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/com.opendatahub.api.gtfs
+      target_blank: true
+  - tag: Standard
+    title: GBFS
+    description: Retrieve a single access point to Open Data Hub GBFS feeds and metadata.
+    links:
+    - btn_label: Swagger
+      btn_link: https://swagger.opendatahub.com/?url=https://gbfs.api.opendatahub.com/v1/apispec
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/com.opendatahub.api.gbfs
+      target_blank: true
+  - tag: Standard
+    title: OpenTripPlanner (OTP)
+    description: Explore OpenTripPlanner, its use cases, APIs and documentation.
+    links:
+    - btn_label: Learn more
+      btn_link: /quickstart/opentripplanner/
+  - tag: Standard
+    title: DATEX II API
+    description: Access traffic event data in the European standard DATEX II XML format.
+    links:
+    - btn_label: Swagger
+      btn_link: https://datex.api.opendatahub.com/
+      target_blank: true
+    - btn_label: Repository
+      btn_link: https://github.com/noi-techpark/opendatahub-datex2
+      target_blank: true

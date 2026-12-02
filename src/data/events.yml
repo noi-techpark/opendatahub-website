@@ -2,364 +2,577 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
+# Texts used by the event components.
+labels:
+  live: Happening now
+  upcoming: Upcoming
+  next: Next event
+  featured: Featured event
+  read_more: Read more
+  events: Events
+  previous_event: Previous event
+  next_event: Next event
+  date: Date
+  time: Time
+  where: Where
+  search: Search talk, speaker or organisation
+  all_tracks: All tracks
+  all_rooms: All rooms
+  # printf pattern: number of rooms, number of sessions
+  rooms_sessions: "%d rooms · %d sessions"
+  # printf pattern: number of the day, date
+  day: "Day %d — %s"
+  # printf pattern: length of a session in minutes
+  duration: "%d min"
+  slides: Slides
+  video: Video
+  repository: Repository
+
+# Event types: the key is used in `type` of each event and for the colour of its tag.
+types:
+  conference:
+    label: Conference
+  hackathon:
+    label: Hackathon
+  meetup:
+    label: Meetup
+  workshop:
+    label: Workshop
+
+# Recurring events shown on the events page. Each group: when, items ([{ type, accent, title, link }]).
+recurring:
+  title: Recurring events
+  groups:
+    - when: Monthly
+      items:
+        - type: meetup
+          title: Software Developers' Thursday
+          link: https://noi.bz.it/en/events?filtersb=Digital
+    - when: May
+      items:
+        - type: conference
+          title: Open Data Hub Day
+          link: /events/odhday
+    - when: August
+      items:
+        - type: hackathon
+          title: NOI Hackathon Summer Edition
+          link: https://hackathon.bz.it/
+    - when: November
+      items:
+        - type: conference
+          accent: sfscon
+          title: SFSCON
+          link: https://www.sfscon.it/
+        - type: hackathon
+          title: NOI Hackathon SFSCON Edition
+          link: https://hackathon.bz.it/
+
+# Events, any order. Fields: title, type, recurrence (optional tag, e.g. "Annual · May"), accent (optional colour override: sfscon), subtitle, img,
+# day (YYYY-MM-DD), end_day (optional), time, location, buttons (max 2: btn_label, btn_link, target_blank).
 events:
 
   - title: Open Data Hub Day 2027
+    type: conference
+    recurrence: "Annual · May"
     subtitle: A best practice event to help you understand and maximise the value of data.
     img: /img/events/20270513-OpenDataHubDay27.jpg
     day: "2027-05-13"
     time: "08:30 - 17:00"
     location: "NOI Techpark"
-    btn_link: /events/day27
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/day27
 
   - title: Open Data Hub Bootcamp 2027
+    type: workshop
+    recurrence: "Annual · April"
     subtitle: Explore the limitless possibilities of the Open Data Hub in a collaborative, fun environment where you can share knowledge, experiences - and inspiration!
     img: /img/events/bootcamp-generic-red.png
     day: "2027-04-13"
     time: "9:00 - 18:00"
     location: "NOI Techpark"
-    btn_link: /events/bootcamp27
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/bootcamp27
 
   - title: NOI Hackathon - SFSCON Edition 2026
+    type: hackathon
+    recurrence: "Annual · November"
     subtitle: 24 hours of hacking, collaborating, co-creating and developing.
     img: /img/events/2026-hackahon-sfscon.png
     day: "2026-11-13"
     time: "13:00"
     location: "NOI Techpark"
-    btn_link: https://hackathon.bz.it
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it
+        target_blank: true
   
   - title: SFSCON 2026
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: SFSCON is one of Europe's most established annual conferences on Free Software for Digital Infrastructures as a tool for fostering innovation and competitiveness.
     img: /img/events/2026-sfscon.png
     day: "2026-11-13"
     time: "8:30"
     location: "NOI Techpark"
-    btn_link: https://www.sfscon.it/
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.sfscon.it/
+        target_blank: true
 
   - title: NOI Hackathon - Summer Edition 2026
+    type: hackathon
+    recurrence: "Annual · August"
     subtitle: 24 hours of hacking, collaborating, co-creating and developing.
     img: /img/events/2026-Hackahon-summer.png
     day: "2026-07-31"
     time: "10:30"
     location: "Lido Schenna"
-    btn_link: https://hackathon.bz.it
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it
+        target_blank: true
   
   - title: Open Data Hub Day 2026
+    type: conference
+    recurrence: "Annual · May"
     subtitle: A best practice event to help you understand and maximise the value of data.
     img: /img/events/20260515-OpenDataHubDay26.jpg
     day: "2026-05-15"
     time: "08:30 - 17:00"
     location: "NOI Techpark"
-    btn_link: /events/day26
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/day26
 
   - title: Open Data Hub Bootcamp 2026
+    type: workshop
+    recurrence: "Annual · April"
     subtitle: Explore the limitless possibilities of the Open Data Hub in a collaborative, fun environment where you can share knowledge, experiences - and inspiration!
     img: /img/events/20260414-bootcamp.png
     day: "2026-04-14"
     time: "9:00 - 18:00"
     location: "NOI Techpark"
-    btn_link: /events/bootcamp26
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/bootcamp26
 
   - title: Software Developers' Thursday 2026 | February
+    type: meetup
+    recurrence: "Monthly"
     subtitle: "Open Data Hub Design Challenges: Patterns, Trade-offs and Student Solutions"
     img: /img/events/20260205-sdt-unibz.png
     day: "2026-02-05"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: https://pretix.eu/noi-digital/sdt26/4695249/
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://pretix.eu/noi-digital/sdt26/4695249/
+        target_blank: true
 
   - title: NOI Hackathon - SFSCON Edition 2025
+    type: hackathon
+    recurrence: "Annual · November"
     subtitle: 24 hours of hacking, collaborating, co-creating and developing.
     img: /img/events/20251107-Hackathon-SFSCON.jpg
     day: "2025-11-07"
     time: "13:00"
     location: "NOI Techpark"
-    btn_link: https://hackathon.bz.it
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it
+        target_blank: true
   
   - title: SFSCON 2025
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: SFSCON is one of Europe's most established annual conferences on Free Software for Digital Infrastructures as a tool for fostering innovation and competitiveness.
     img: /img/events/20251107-SFSCON2025.jpg
     day: "2025-11-07"
     time: "8:30"
     location: "NOI Techpark"
-    btn_link: https://www.sfscon.it/
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.sfscon.it/
+        target_blank: true
   
   - title: Software Developers' Thursday 2025 | August
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Using the Model Context Protocol to Bridge Local Language Models and Open Data APIs
     img: /img/events/SDT-Generci.png
     day: "2025-08-07"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: https://pretix.eu/noi-digital/sdt25/4196920/
-    btn_label: Registration
+    buttons:
+      - btn_label: Registration
+        btn_link: https://pretix.eu/noi-digital/sdt25/4196920/
+        target_blank: true
 
   - title: NOI Hackathon - Summer Edition 2025
+    type: hackathon
+    recurrence: "Annual · August"
     subtitle: 24 hours of hacking, collaborating, co-creating and developing.
     img: /img/events/20250801-Hackathon-Summer2025.jpg
     day: "2025-08-01"
     time: "10:30"
     location: "Lido Schenna"
-    btn_link: https://hackathon.bz.it
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it
+        target_blank: true
 
   - title: Open Data Hub Day 2025
+    type: conference
+    recurrence: "Annual · May"
     subtitle: A best practice event to help you understand and maximise the value of data. Now in its fifth edition.
     img: /img/events/20250530-OpenDataHubDay25.jpg
     day: "2025-05-30"
     time: "08:30 - 17:00"
     location: "NOI Techpark"
-    btn_link: /events/odhday25
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/odhday25
 
   - title: Open Data Hub Bootcamp 2025
+    type: workshop
+    recurrence: "Annual · April"
     subtitle: Explore the limitless possibilities of the Open Data Hub in a collaborative, fun environment where you can share knowledge, experiences - and inspiration!
     img: /img/events/20240419-bootcamp.png
     day: "2025-04-08"
     time: "9:00 - 18:00"
     location: "NOI Techpark"
-    btn_link: /events/bootcamp25
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/bootcamp25
 
   - title: Software Developers' Thursday 2025 | February
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Design Challenges in the context of the Open Data Hub
     img: /img/events/SDT-Generci.png
     day: "2025-02-06"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: https://pretix.eu/noi-digital/sdt25/4196914/
-    btn_label: Registration
+    buttons:
+      - btn_label: Registration
+        btn_link: https://pretix.eu/noi-digital/sdt25/4196914/
+        target_blank: true
 
   - title: South Tyrol Free Software Conference - 2024
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: The SFSCON is one of Europe’s most established annual conferences on Free Software in digital infrastructures as a tool to achieve greater innovation and competitiveness.
     img: /img/events/20241108-sfscon24.png
     day: "2024-11-08"
     time: "09:00 - 18:00"
     location: "NOI Techpark and online"
-    btn_link: https://www.sfscon.it
-    btn_label: More info & Call4Speakers
+    buttons:
+      - btn_label: More info & Call4Speakers
+        btn_link: https://www.sfscon.it
+        target_blank: true
 
   - title: Open Data Hub Day 2024
+    type: conference
+    recurrence: "Annual · May"
     subtitle: A best practice event to help you understand and make the most of the world of data, now in its third edition.
     img: /img/events/20240522-odhday24.png
     day: "2024-05-22"
     time: "08:30 - 17:00"
     location: "NOI Techpark"
-    btn_link: /events/odhday24
-    btn_label: Slides & Videos
+    buttons:
+      - btn_label: Slides & Videos
+        btn_link: /events/odhday24
 
   - title: Software Developers' Thursday 2024 | May
+    type: meetup
+    recurrence: "Monthly"
     subtitle: AI image generation, the experience of the Open Data Hub project
     img: /img/events/SDT-Generci.png
     day: "2024-05-09"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: https://pretix.eu/noi-digital/sdt24/3996198
-    btn_label: Registration
+    buttons:
+      - btn_label: Registration
+        btn_link: https://pretix.eu/noi-digital/sdt24/3996198
+        target_blank: true
 
   - title: Open Data Hub Bootcamp 2024
+    type: workshop
+    recurrence: "Annual · April"
     subtitle: Explore the unlimited possibilities of Open Data Hub in a cooperative, fun way, sharing knowledge, experience - and inspiration!
     img: /img/events/20240419-bootcamp.png
     day: "2024-04-19"
     time: "9:00 - 18:00"
     location: "NOI Techpark"
-    btn_link: /events/bootcamp24
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/bootcamp24
 
   - title: Software Developers' Thursday 2024 | February
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | Open Data Hub Customer Care Chatbot AI
     img: /img/events/SDT-Generci.png
     day: "2024-02-08"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: /events/sdt20240208
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/sdt20240208
 
   - title: Software Developers' Thursday 2024 | January
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | Design Challenges in the context of the Open Data Hub
     img: /img/events/20240111-SDT-DesignChallenges.png
     day: "2024-01-11"
     time: "18:30 - 20:00"
     location: "NOI Techpark"
-    btn_link: https://pretix.eu/noi-digital/sdt24/3996194/
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://pretix.eu/noi-digital/sdt24/3996194/
+        target_blank: true
 
   - title: South Tyrol Free Software Conference - 2023
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: The SFSCON is one of Europe’s most established annual conferences on Free Software in digital infrastructures as a tool to achieve greater innovation and competitiveness.
     img: /img/events/NOI_SFScon2023.png
     day: "2023-11-10"
     time: "09:00 - 18:00"
     location: "NOI Techpark and online"
-    btn_link: https://www.sfscon.it/programs/2023/
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.sfscon.it/programs/2023/
+        target_blank: true
 
   - title: Software Developers' Thursday | July
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | What technologies have been used to develop the new Architecture?
     img: /img/events/20230706-sdt-newArchitecture.png
     day: "2023-07-06"
     time: "18:30 - 20:00"
     location: "NOI Techpark and online"
-    btn_link: https://youtu.be/GH5_vazk2VM
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://youtu.be/GH5_vazk2VM
+        target_blank: true
 
   - title: Open Data Hub Day 2023
+    type: conference
+    recurrence: "Annual · May"
     subtitle: A best practice event to help you understand and make the most of the world of data, now in its third edition.
     img: /img/events/20230519-odhday23.jpg
     day: "2023-05-19"
     time: "09:00 - 13:00"
     location: "NOI Techpark"
-    btn_link: /events/odhday23
-    btn_label: Slides & Videos
+    buttons:
+      - btn_label: Slides & Videos
+        btn_link: /events/odhday23
 
   - title: Open Data Hub Bootcamp 2023
+    type: workshop
+    recurrence: "Annual · April"
     subtitle: Explore the unlimited possibilities of Open Data Hub in a cooperative, fun way, sharing knowledge, experience - and inspiration!
     img: /img/events/20230519-odhdaybootcamp23.png
     day: "2023-05-19"
     time: "13:00 - 18:30"
     location: "NOI Techpark"
-    btn_link: /events/bootcamp23
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: /events/bootcamp23
 
   - title: Software Developers' Thursday | May
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | What technologies has been used to develop the new Data Browser?
     img: /img/events/20230504-sdt-dataBrowser.png
     day: "2023-05-04"
     time: "18:30 - 20:00"
     location: "NOI Techpark and online"
-    btn_link: https://youtu.be/yOc874nOCZs
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://youtu.be/yOc874nOCZs
+        target_blank: true
 
   - title: South Tyrol Free Software Conference - 2022
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: The SFScon, is one the most established conferences about the use of Free Software in digital infrastructures as a tool to achieve greater innovation and competitiveness.
     img: /img/events/20221111-SFScon22.jpeg
     day: "2022-11-11"
     time: "09:00 - 18:00"
     location: "NOI Techpark and online"
-    btn_link: https://www.sfscon.it/programs/2022
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.sfscon.it/programs/2022
+        target_blank: true
 
   - title: Software Developers' Thursday | July
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | Accessing Web APIs as "Virtual" Relational Databases or Knowledge Graphs
     img: /img/events/20220707-sdt-webapiandsparql.png
     day: "2022-07-07"
     time: "18:30 - 20:00"
     location: "NOI Techpark and online"
-    btn_link: https://www.youtube.com/watch?v=_QOr7Wv-jZ4
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://www.youtube.com/watch?v=_QOr7Wv-jZ4
+        target_blank: true
 
   - title: NOI Hackathon - Open Data Hub Edition
+    type: hackathon
     subtitle: 2 days, 24 hours, different topics to work on, one jury and amazing prizes.
     img: /img/events/20220520-odhday22-hackathon.jpg
     day: "2022-05-20"
     time: "14:30"
     location: "Online"
-    btn_link: https://hackathon.bz.it
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it
+        target_blank: true
 
   - title: Cybersecurity roundtable
+    type: meetup
     subtitle: Roundtable about Cybersecurity organized by Automotive Excellence Südtirol.
     img: /img/events/20220520-OpenDataHubDay-CybersecurityRoundtable.png
     day: "2022-05-20"
     time: "14:00"
     location: "NOI Techpark"
-    btn_link: https://www.automotive-suedtirol.com/eventsandworkshops/event-five-t2hr2
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.automotive-suedtirol.com/eventsandworkshops/event-five-t2hr2
+        target_blank: true
 
   - title: 2nd Open Data Hub Day
+    type: conference
+    recurrence: "Annual · May"
     subtitle: 2nd Open Data Hub Day is a hybrid event about best practices to help you understand and get the most out of the world of data.
     img: /img/events/20220520-odhday22.jpg
     day: "2022-05-20"
     time: "09:00 - 13:00"
     location: "NOI Techpark and online"
-    btn_link: /events/odhday22
-    btn_label: Slides and Videos
+    buttons:
+      - btn_label: Slides and Videos
+        btn_link: /events/odhday22
 
   - title: Software Developers' Thursday | April
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | MQTT broker and real-time flight data
     img: /img/events/20220407-sdt-mqtt.png
     day: "2022-04-07"
     time: "18:30 - 20:00"
     location: "NOI Techpark and online"
-    btn_link: https://youtu.be/tfq7a3kHEJA
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://youtu.be/tfq7a3kHEJA
+        target_blank: true
 
   - title: Software Developers' Thursday | March
+    type: meetup
+    recurrence: "Monthly"
     subtitle: Open Data Hub | The new Data Browser
     img: /img/events/20220303-sdt-dataBrowser.png
     day: "2022-03-03"
     time: "18:30 - 20:00"
     location: "NOI Techpark and online"
-    btn_link: https://youtu.be/yng4Zvu_CvI
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://youtu.be/yng4Zvu_CvI
+        target_blank: true
 
   - title: Mentor Final Event
+    type: conference
     subtitle: Towards a Mobility-as-a-Service in rural alpine areas
     img: /img/events/20220126-MentorFinalEvent.jpeg
     day: "2022-01-26"
     time: "14:00 - 17:30"
     location: "Online"
-    btn_link: /events/mentorfinalevent
-    btn_label: Slides and videos
+    buttons:
+      - btn_label: Slides and videos
+        btn_link: /events/mentorfinalevent
 
   - title: South Tyrol Free Software Conference
+    type: conference
+    recurrence: "Annual · November"
+    accent: sfscon
     subtitle: The SFScon, is one the most established conferences and promotes the use of Free Software in digital infrastructures as a tool to achieve greater innovation and competitiveness.
     img: /img/events/sfscon_2019.jpg
     day: "2021-11-12"
     time: "09:00 - 18:00"
     location: "NOI Techpark and online"
-    btn_link: https://www.sfscon.it/programs/2021
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://www.sfscon.it/programs/2021
+        target_blank: true
 
   - title: Open Data Hub Day - 2021
+    type: conference
+    recurrence: "Annual · May"
     subtitle: Open Data Hub day is a hybrid event about best practices to help you understand and get the most out of the world of data.
     img: /img/events/odhday.jpg
     day: "2021-10-01"
     time: "09:00 - 13:30"
     location: "NOI Techpark and online"
-    btn_link: /events/odhday21
-    btn_label: Slides and Videos
+    buttons:
+      - btn_label: Slides and Videos
+        btn_link: /events/odhday21
 
   - title: NOI Hackathon - Open Data Hub Edition
+    type: hackathon
     subtitle: 2 days, 24 hours, different topics to work on, one jury and amazing prizes.
     img: /img/events/2021-hackathon-odh.jpeg
     day: "2021-10-01"
     time: "14:30"
     location: "Online"
-    btn_link: https://hackathon.bz.it/edition/october-2021
-    btn_label: More info
+    buttons:
+      - btn_label: More info
+        btn_link: https://hackathon.bz.it/edition/october-2021
+        target_blank: true
 
   - title: "Webinar: How to create web components with Open Data Hub"
+    type: workshop
     subtitle: Participate in this webinar, and learn how to create web component for your website by visualising data from Open Data Hub.
     img: /img/events/webinar3.jpg
     day: "2021-07-07"
     time: "17:00 - 18:00"
     location: "Online"
-    btn_link: https://www.youtube.com/watch?v=KlqWkS6tS54
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://www.youtube.com/watch?v=KlqWkS6tS54
+        target_blank: true
 
   - title: "Webinar: How to use Open Data Hub for data analysis"
+    type: workshop
     subtitle: In this webinar, we will show you how to query the semantically integrated data on tourism and mobility stored in Open Data Hub for data analysis with R.
     img: /img/events/webinar2.jpg
     day: "2021-06-10"
     time: "17:00 - 18:15"
     location: "Online"
-    btn_link: https://www.youtube.com/watch?v=sg40fVqaTqo
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://www.youtube.com/watch?v=sg40fVqaTqo
+        target_blank: true
 
   - title: "Webinar: Why companies like Alperia and ACS use Open Data Hub"
+    type: workshop
     subtitle: What is Open Data Hub? And how could your company benefit from it?
     img: /img/events/webinar1.jpg
     day: "2021-05-13"
     time: "17:00 - 18:30"
     location: "Online"
-    btn_link: https://youtu.be/i1ZjWzVxCMk
-    btn_label: Video
+    buttons:
+      - btn_label: Video
+        btn_link: https://youtu.be/i1ZjWzVxCMk
+        target_blank: true

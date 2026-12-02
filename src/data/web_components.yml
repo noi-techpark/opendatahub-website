@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Web components shown by the `catalog.html` section (source: web_components).
+# PLACEHOLDER DATA: replace every item with the real components of the store.
+# Each item is a card (see docs/components.md) plus `filters` (category and typology keys) and `featured`.
+items:
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Weather
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - weather
+  - maps
+  featured: true
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Mobility
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - mobility
+  - charts
+  featured: true
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Tourism
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - tourism
+  - lists
+  featured: true
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Events
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - events
+  - calendars
+  featured: true
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Environment
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - environment
+  - maps
+  featured: false
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true
+- image: /img/placeholder.png
+  image_alt: ''
+  tag: Weather
+  title: Web component name
+  facts:
+  - 'Rating: –'
+  - 'Users: –'
+  description: Short description of the web component.
+  filters:
+  - weather
+  - galleries
+  featured: false
+  links:
+  - btn_label: Open in store
+    btn_link: https://webcomponents.opendatahub.com
+    target_blank: true

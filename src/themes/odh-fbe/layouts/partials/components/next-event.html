@@ -1,0 +1,56 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  The next active event (upcoming or happening today), picked in the browser from data/events.yml
+  so that it stays correct between two builds. Renders nothing visible when no event is active.
+  Takes a dict with `variant`: card (hero box), teaser (compact text) or band (one coloured, linked strip: small screens and menu).
+*/}}
+{{ $labels := site.Data.events.labels }}
+{{ $types := site.Data.events.types }}
+{{ $yesterday := (now.AddDate 0 0 -1).Unix }}
+{{ $variant := .variant }}
+<div data-next-event hidden>
+  {{ range sort site.Data.events.events "day" "asc" }}
+    {{ $end := .end_day | default .day }}
+    {{ if ge (time $end).Unix $yesterday }}
+    <div data-event-start="{{ .day }}" data-event-end="{{ $end }}" hidden>
+      {{ if eq $variant "card" }}
+      <div class="odh-featured-event odh-light odh-type-{{ .accent | default .type }}">
+        <div class="odh-featured-event__head">
+          <span class="odh-tag odh-tag--solid" data-event-status data-label-live="{{ $labels.live }}" data-label-upcoming="{{ $labels.upcoming }}"></span>
+          <span class="odh-card__meta fw-bold">{{ $labels.featured }}</span>
+        </div>
+        <div class="odh-featured-event__date">
+          <span class="odh-featured-event__day">{{ dateFormat "2" .day }}</span>
+          <span>{{ dateFormat "Jan" .day }}<br />{{ dateFormat "2006" .day }}</span>
+        </div>
+        {{ with index $types .type }}<span class="odh-tag mt-2">{{ .label }}</span>{{ end }}
+        <h2 class="odh-title-xs fw-bold mt-4">{{ .title }}</h2>
+        <p class="odh-small mt-3">{{ .subtitle }}</p>
+        <div class="odh-featured-event__where"><span>{{ .location }}</span><span>{{ .time }}</span></div>
+        {{ partial "components/buttons.html" . }}
+      </div>
+      {{ else if eq $variant "band" }}
+      <a class="odh-event-band odh-type-{{ .accent | default .type }}" {{ with index .buttons 0 }}href="{{ .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}{{ end }}>
+        <span class="odh-eyebrow" data-event-status data-label-live="{{ $labels.live }}" data-label-upcoming="{{ $labels.next }}"></span>
+        <strong>{{ .title }}</strong>
+        <span>{{ .location }}{{ with .time }} &middot; {{ . }}{{ end }}</span>
+      </a>
+      {{ else }}
+      <div class="odh-hub__event-body">
+        <p>
+          <span class="odh-tag me-2" data-event-status data-label-live="{{ $labels.live }}" data-label-upcoming="{{ $labels.next }}"></span>
+          {{ dateFormat "02.01.2006" .day }}{{ with .time }} &middot; {{ . }}{{ end }}
+        </p>
+        <p><strong>{{ .title }}</strong></p>
+        <p>{{ .subtitle }}</p>
+        {{ with index .buttons 0 }}<a href="{{ .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ $labels.read_more }}</a>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  {{ end }}
+</div>

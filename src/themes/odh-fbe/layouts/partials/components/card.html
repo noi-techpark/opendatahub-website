@@ -1,0 +1,50 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  The generic card. Every field is optional:
+  image (+ image_alt), icon, logo, tag (+ tag_style: solid), status, eyebrow, badge, title, subtitle, description,
+  facts (short lines such as rating or users), chips, meta, link_list, links, links_style (ruled|buttons), inverse.
+*/}}
+<article class="odh-card{{ if .inverse }} odh-card--inverse{{ end }}">
+  {{ with .image }}<img class="odh-card__image" src="{{ . }}" alt="{{ $.image_alt }}" loading="lazy" />{{ end }}
+  {{ with .icon }}<img class="odh-card__icon" src="{{ . }}" alt="" />{{ end }}
+  {{ with .logo }}<img class="odh-card__logo align-self-start" src="{{ . }}" alt="" />{{ end }}
+  {{ if or .tag .status .eyebrow .badge }}
+  <div class="odh-card__top">
+    <div>
+      {{ with .tag }}<span class="odh-tag{{ with $.tag_style }} odh-tag--{{ . }}{{ end }}">{{ . }}</span>{{ end }}
+      {{ with .eyebrow }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+    </div>
+    {{ with .status }}<span class="odh-card__status">{{ . }}</span>{{ end }}
+    {{ with .badge }}<span class="odh-tag">{{ . }}</span>{{ end }}
+  </div>
+  {{ end }}
+  {{ with .title }}<h3 class="odh-card__title odh-title-xs">{{ . | markdownify }}</h3>{{ end }}
+  {{ with .subtitle }}<span class="odh-card__meta">{{ . }}</span>{{ end }}
+  {{ with .facts }}<ul class="odh-card__facts">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{ with .description }}<div class="odh-card__text odh-prose">{{ . | markdownify }}</div>{{ end }}
+  {{ partial "components/tags.html" (dict "tags" .chips) }}
+  {{ with .meta }}<span class="odh-card__meta">{{ . }}</span>{{ end }}
+  {{ with .link_list }}
+  <div class="odh-card__link-list">
+    {{ range . }}
+      <a href="{{ .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .btn_label }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ $links_style := .links_style }}
+  {{ with .links }}
+  <div class="odh-card__links{{ if eq $links_style "ruled" }} odh-card__links--ruled{{ end }}">
+    {{ range . }}
+      {{ if eq $links_style "buttons" }}
+        {{ partial "components/button.html" (merge . (dict "size" "sm" "arrow" true)) }}
+      {{ else }}
+        {{ partial "components/link.html" . }}
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ end }}
+</article>

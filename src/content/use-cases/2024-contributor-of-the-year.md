@@ -21,13 +21,10 @@ short:
   buttons:
     - btn_link: "/use-cases/contributor-of-the-year-2024"
       btn_label: Read more
-  img_link: "/use-cases/contributor-of-the-year-2024"
   img_back: "/img/use-cases/contributor_of_the_year_2024/opendatahub_contributor_of_the_year_award.jpg"
   img_credit: "© Open Data Hub"
   img_back_alt: "Photograph capturing the Contributor of the Year award ceremony at Open Data Hub, recognising outstanding community contributions."
   img_back_title: "Open Data Hub – Contributor of the Year Award Ceremony"
-  bg_darker: false
-  partial: imgs-text.html
   weight: 11
 
 start:
@@ -38,7 +35,6 @@ start:
   img_back_alt: "Henri Egger receiving the Contributor of the Year award from Patrick Ohnewein at the Open Data Hub ceremony."
   img_back_title: "Henri Egger and Patrick Ohnewein at Contributor of the Year Ceremony"
   img_credit: "© Open Data Hub"
-  partial: title-cta.html
 
 paragraphs:
   - description: "In his acceptance speech, Henri shared his motivation for contributing to the Open Data Hub project at NOI Techpark. “The biggest motivation for my contributions,” he stated, “is the project's ability to facilitate data sharing across various fields. This integration can lead to innovative new products and make these processes more accessible to individuals who might not have a technical background.” Henri emphasized how crucial this is for smaller and emerging companies, particularly start-ups at NOI Techpark. “These companies need immediate access to high-quality data to overcome initial hurdles and accelerate their innovation process. The Open Data Hub provides that barrier-free access, allowing them to start quickly and innovate faster.”"
@@ -46,7 +42,8 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_alt: "Henri Egger addressing the audience during his acceptance speech at the Open Data Hub Contributor of the Year ceremony."
     img_back_title: "Henri Egger Delivering Acceptance Speech at Contributor of the Year Ceremony"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "Patrick Ohnewein, in his laudatio speech, highlighted the significance of Henri’s contributions. “It is with great pride that we present the inaugural Open Data Hub Contributor of the Year Award,” Patrick announced. “This award honors an individual whose work has greatly advanced our goals and impact. It is not merely about technical skills but celebrates collaboration, excellence, and a commitment to building a supportive community.”
   <br><br>
@@ -55,7 +52,9 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_alt: "Henri Egger and Patrick Ohnewein shaking hands during the Contributor of the Year award ceremony at Open Data Hub."
     img_back_title: "Henri Egger and Patrick Ohnewein Shaking Hands at Award Ceremony"
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "In recognizing Henri, Patrick emphasized that the award not only celebrates his individual achievements but also the potential within the community. “Henri's story is a testament to the impact one can have regardless of age or background. His contributions exemplify how we can all shape the future of open data and digital innovation.”
   <br><br>
@@ -64,7 +63,8 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_alt: "Portrait of Henri Egger, recognized as the Contributor of the Year by Open Data Hub."
     img_back_title: "Henri Egger Honored as Open Data Hub Contributor of the Year"
-    partial: imgs-text-enlargeable.html 
+    partial: media-text.html
+    enlargeable: true
 
   - description: "Congratulations Henri! Your dedication and contributions are an inspiration to us all."
     title: "Patrick Ohnewein"
