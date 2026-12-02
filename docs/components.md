@@ -83,6 +83,7 @@ Page opener. One per page, always first (after `subnav.html` if present).
 | `stack` | exactly 3 images shown as an overlapping pile on the right (hidden on small screens); not together with `aside` or `visual` |
 | `stack_source` + `stack_titles` | the same pile made of 3 cards read from a data file: `stack_source: datasets` and the 3 `title`s to show (tag, status, title and chips of each) |
 | `theme` | `light` for a white hero |
+| `opener` | key of a web component in `params.web_components` that takes `background-image` (the catalog search, `search_box`); once its script address is known it opens the page with `image` as its background, and the hero follows it without the image. Without the address the hero is unchanged |
 
 ### card-grid.html
 Grid of cards. `columns`: 1–4 (default 3). `style`: `joined` (default, shared borders),
@@ -192,7 +193,7 @@ Rows of titled links. `items`: `title`, optional `note`, `btn_label`, `btn_link`
 
 ### Other sections
 `image.html` and `video.html` (full width), `web-component.html` (`component`: key of
-`params.web_components`), `video-list.html` (the video library from `src/data/videos.yml`),
+`params.web_components`; see "Add Web Components" in the README for the fields of an entry), `video-list.html` (the video library from `src/data/videos.yml`),
 `content.html` (the Markdown body of the page), `pager.html` (`previous`, `next`, each with
 `label`, `title`, `link`; or `source: events` to link the events before and after the current one).
 

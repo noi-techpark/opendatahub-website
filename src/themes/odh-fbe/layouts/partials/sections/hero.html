@@ -8,13 +8,22 @@
   subtitle_width (narrow: keeps a short subtitle on a 36rem column), buttons, video ({ btn_label, video }),
   image (background), visual (image on the right), stack (3 images shown as an overlapping pile on the right, large screens only),
   stack_source + stack_titles (the same pile made of 3 cards read from src/data/<stack_source>.yml, chosen by title),
-  aside (name of a partial in components, e.g. next-event or recurring-events; on small screens next-event becomes a strip under the hero), aside_wide (gives the aside more than half of the row).
+  aside (name of a partial in components, e.g. next-event or recurring-events; on small screens next-event becomes a strip under the hero), aside_wide (gives the aside more than half of the row),
+  opener (key of a web component in `params.web_components` taking `background-image`: once its script address is known,
+  it opens the page with the hero's image as its background, and the hero follows it without the image).
 */}}
 {{ $has_side := or .aside .visual .stack .stack_source }}
+{{ $image := .image }}
+{{ with .opener }}{{ with index site.Params.web_components . }}{{ if partial "functions/web-component-script.html" . }}
+  {{ $background := slice }}
+  {{ with $image }}{{ $background = slice (dict "key" "background-image" "value" (absURL .)) }}{{ end }}
+  {{ partial "components/web-component.html" (dict "component" . "attributes" $background) }}
+  {{ $image = "" }}
+{{ end }}{{ end }}{{ end }}
 <section
   {{ with .identifier }}id="{{ . }}"{{ end }}
-  class="odh-hero{{ if eq .theme "light" }} odh-hero--light{{ else }} odh-dark{{ end }}{{ if .image }} odh-hero--image{{ end }}"
-  {{ with .image }}style="{{ printf "background-image:url('%s')" . | safeCSS }}"{{ end }}
+  class="odh-hero{{ if eq .theme "light" }} odh-hero--light{{ else }} odh-dark{{ end }}{{ if $image }} odh-hero--image{{ end }}"
+  {{ with $image }}style="{{ printf "background-image:url('%s')" . | safeCSS }}"{{ end }}
 >
   <div class="container">
     <div class="row gy-5 align-items-center justify-content-between">
