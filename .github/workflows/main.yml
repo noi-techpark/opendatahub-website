@@ -29,13 +29,16 @@ jobs:
   # behind the AWS Caddy proxy-test. The key is opendatahub-test-ci.
   deploy-test:
     runs-on: ubuntu-22.04
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/search-element'
     needs: test
     concurrency: deploy-test
     env:
       SCW_S3_BUCKET_NAME: 'it.bz.opendatahub.test'
       MAIL_CLIENT: 'https://mailclient.opendatahub.bz.it/contact'
       HUGO_BASEURL: 'https://opendatahub.testingmachine.eu/'
+      # The search element in the test webcomponent store; unset, the home page opens with its hero.
+      HUGO_SEARCH_ELEMENT_URL: ${{ vars.SEARCH_ELEMENT_URL_TEST }}
+      HUGO_SEARCH_ELEMENT_INTEGRITY: ${{ vars.SEARCH_ELEMENT_INTEGRITY_TEST }}
     steps:
       - name: Checkout source code
         uses: actions/checkout@v2
