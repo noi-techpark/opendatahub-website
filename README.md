@@ -338,12 +338,6 @@ On local development and on testingmachine deploys this Web Component would rend
 
 On production deploys the url will point to the production script of the Web Component.
 
-The partial also takes `module: true`, which loads the script with `type="module"`, and `script_url`, the full address of the script, which replaces `<wcs_cdn_base>/dist/<uuid>/<script_name>`, and `integrity`, a subresource hash that also sets `crossorigin="anonymous"`.
-
-### Catalog search on the home page
-
-When `params.web_components.search_box` is set and its script address is known, the top of the home page is the catalog search element `<odh-search>` instead of the mission section. The address is `script_url` of the entry or, when that is missing, the environment variable `HUGO_SEARCH_ELEMENT_URL`; `HUGO_SEARCH_ELEMENT_INTEGRITY` gives its hash. The `local` and `testing` environments set the entry; production keeps the mission section until the element is in its store. The testing entry sends visitors to the new discovery, `https://discovery-v2.opendatahub.testingmachine.eu`, and counts the datasets of `https://catalog.opendatahub.testingmachine.eu`. Under the box it shows the buttons Datasets and Share data (secondary) and Sign up (primary), which opens the registration through discovery's `/register`. Its address and hash are the repository variables `SEARCH_ELEMENT_URL_TEST` and `SEARCH_ELEMENT_INTEGRITY_TEST`, which the `deploy-test` job passes as `HUGO_SEARCH_ELEMENT_URL` and `HUGO_SEARCH_ELEMENT_INTEGRITY`; they name the file the release workflow of [opendatahub-platform](https://github.com/noi-techpark/opendatahub-platform) (`search-element.yml`) pushed to the test webcomponent store, `https://cdn.webcomponents.opendatahub.testingmachine.eu/dist/<widget id>/<commit>/odh-search.js`, and its `sha384-…` hash. While `SEARCH_ELEMENT_URL_TEST` is unset the testing build keeps the mission section. The `local` environment is the one of the [local ecosystem](https://github.com/noi-techpark/opendatahub-platform/tree/main/deploy/local), which builds this site, publishes the element to its webcomponent store and serves the result at `http://website.localhost:8800`; to use it elsewhere, run `HUGO_SEARCH_ELEMENT_URL=<address> hugo server -s src --environment local`.
-
 ## Hiding Pages in Hugo
 
 To hide a page from being published, set the following in the page frontmatter:
