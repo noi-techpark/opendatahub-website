@@ -31,7 +31,7 @@
   {{ with .link_list }}
   <div class="odh-card__link-list">
     {{ range . }}
-      <a href="{{ .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .btn_label }}</a>
+      <a href="{{ or (partial "functions/host-url.html" .) .btn_link }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .btn_label }}</a>
     {{ end }}
   </div>
   {{ end }}

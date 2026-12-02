@@ -5,5 +5,5 @@
 */}}
 
 {{ range .Site.Params.plugins.js}}
-	<script src="{{ .URL | absURL }}"></script>
+	<script src="{{ or (partial "functions/host-url.html" .) .URL | absURL }}"></script>
 {{ end }}

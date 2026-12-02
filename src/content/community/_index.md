@@ -105,8 +105,8 @@ sections:
           - btn_label: Web Components
             btn_link: /web-components
           - btn_label: Data Browser
-            btn_link: https://databrowser.opendatahub.com/
-            target_blank: true
+            host: databrowser
+            path: /
           - btn_label: Data Access
             btn_link: /services/data-access
           - btn_label: Resources

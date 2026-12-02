@@ -42,3 +42,9 @@ web_components:
         value: '[{"label":"Datasets","href":"https://discovery-v2.opendatahub.testingmachine.eu/","variant":"secondary"},{"label":"Share data","href":"https://opendatahub.testingmachine.eu/services/data-sharing/","variant":"secondary"},{"label":"Sign up","href":"https://discovery-v2.opendatahub.testingmachine.eu/register","variant":"primary"}]'
 
 noindex: true
+
+hosts:
+  scripts: https://scripts.opendatahub.testingmachine.eu
+  databrowser: https://databrowser-v2.opendatahub.testingmachine.eu
+  analytics: https://analytics.opendatahub.testingmachine.eu
+  webcomponents: https://webcomponents.opendatahub.testingmachine.eu

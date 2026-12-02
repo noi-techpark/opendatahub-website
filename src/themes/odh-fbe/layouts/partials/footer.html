@@ -19,7 +19,7 @@
     <div class="odh-footer__links">
       <a class="odh-footer__title" {{ with .title_URL }}href="{{ . }}"{{ end }} data-footer-toggle>{{ .title }}</a>
       {{ range .rows }}
-        <a href="{{ .URL }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
+        <a href="{{ or (partial "functions/host-url.html" .) .URL }}" {{ if .target_blank }}target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
       {{ end }}
     </div>
     {{ end }}

@@ -1,0 +1,16 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Address of an entry that names a `host` of `params.hosts` and a `path` on it, so the environment's
+  configuration picks the origin; empty when the entry names no host. An unknown host fails the build.
+*/}}
+{{ $url := "" }}
+{{ with .host }}
+  {{ $origin := index site.Params.hosts . }}
+  {{ if not $origin }}{{ errorf "host %q is not in params.hosts" . }}{{ end }}
+  {{ $url = printf "%s%s" $origin $.path }}
+{{ end }}
+{{ return $url }}

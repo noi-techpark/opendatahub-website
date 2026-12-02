@@ -70,5 +70,5 @@
 <!-- <link rel="shortcut icon" href="favicon.ico"> -->
 
 {{ "<!-- plugins -->" | safeHTML }} {{ range .Site.Params.plugins.css }}
-<link rel="stylesheet" href="{{ .URL | absURL }} " />
+<link rel="stylesheet" href="{{ or (partial "functions/host-url.html" .) .URL | absURL }} " />
 {{ end }}
