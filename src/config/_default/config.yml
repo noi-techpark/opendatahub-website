@@ -48,22 +48,35 @@ params:
     providers can use Open Data Hub for all channels of digital communication.
     The data is updated on a regular basis and easily accessible.
   PrivacyUrl: "https://noi.bz.it/en/privacy-cookie-policy"
+
+  # Origins of the Open Data Hub services and apps the site links to or loads from, per environment: an
+  # entry with `host` and `path` instead of a URL is resolved against them (functions/host-url.html).
+  hosts:
+    scripts: https://scripts.opendatahub.com
+    databrowser: https://databrowser.opendatahub.com
+    analytics: https://analytics.opendatahub.com
+    webcomponents: https://webcomponents.opendatahub.com
   plugins:
     css:
       - URL: /css/bootstrap-v5.css
       - URL: /css/odh.css
       - URL: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css
-      - URL: https://scripts.opendatahub.com/cookieconsent/opendatahub/cookieconsent.css
+      - host: scripts
+        path: /cookieconsent/opendatahub/cookieconsent.css
       - URL: https://fonts.testingmachine.eu/source-sans-pro/style.css
 
     js:
       - URL: /js/bootstrap-v5.bundle.min.js
       - URL: /js/main.js
-      - URL: https://scripts.opendatahub.com/cookieconsent/cookieconsent.js
-      - URL: https://scripts.opendatahub.com/cookieconsent/cookieconsent-init.js
+      - host: scripts
+        path: /cookieconsent/cookieconsent.js
+      - host: scripts
+        path: /cookieconsent/cookieconsent-init.js
 
   # Embeds videos only after the visitor accepted cookies: the video URL is appended.
-  video_consent_iframe: "https://scripts.opendatahub.com/cookieconsent/blocked-iframe.html?onAcceptSrc="
+  video_consent_iframe:
+    host: scripts
+    path: /cookieconsent/blocked-iframe.html?onAcceptSrc=
 
   # Texts of the interface that do not belong to a single page.
   labels:
@@ -113,14 +126,14 @@ params:
           - text: Datasets
             URL: /datasets
           - text: Data Browser
-            URL: https://databrowser.opendatahub.com/
-            target_blank: true
+            host: databrowser
+            path: /
           - text: Analytics Tool
-            URL: https://analytics.opendatahub.com/
-            target_blank: true
+            host: analytics
+            path: /
           - text: Web Components
-            URL: https://webcomponents.opendatahub.com/
-            target_blank: true
+            host: webcomponents
+            path: /
           - text: Access Open Data Hub data from R
             URL: https://github.com/noi-techpark/it.bz.opendatahub.analytics.libs/tree/main/api/R
             target_blank: true
