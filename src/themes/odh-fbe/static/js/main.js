@@ -21,6 +21,8 @@ ready(() => {
   setupCopyLinks();
   setupSubnavs();
   setupFooterToggles();
+  setupVideoModals();
+  setupMenuLinks();
 });
 
 /* ---------- Dates ---------- */
@@ -311,6 +313,106 @@ function setupFooterToggles() {
       const open = title.parentNode.classList.toggle("is-open");
       title.setAttribute("aria-expanded", String(open));
     });
+  });
+}
+
+/* ---------- Side menu ----------
+   A link of the [data-menu] panel that points to a section of the current page does not reload
+   the page, so the panel is closed by hand. */
+
+function setupMenuLinks() {
+  const path = (value) => value.replace(/\/+$/, "");
+  document.querySelectorAll("[data-menu]").forEach((menu) => {
+    menu.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || link.dataset.bsToggle) return;
+      const samePage =
+        link.origin === window.location.origin &&
+        path(link.pathname) === path(window.location.pathname);
+      if (!samePage || !link.hash) return;
+      const panel = bootstrap.Offcanvas.getInstance(menu);
+      if (panel) panel.hide();
+    });
+  });
+}
+
+/* ---------- Video modals ----------
+   A [data-video-modal] talks to its player through the message API of Vimeo:
+   closing the modal pauses the video and rewinds it, so it starts from the beginning when the
+   modal is opened again; the [data-video-progress] slider follows the playback and moves it.
+   The slider stays disabled until the player has told the length of the video.
+   A YouTube video is paused and rewound only when its address has `enablejsapi=1`.
+   The iframe must stay in place: the cookie consent script keeps a reference to it and
+   only unlocks the iframes that were on the page when it loaded. */
+
+function setupVideoModals() {
+  const send = (iframe, message) => {
+    if (iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify(message), "*");
+  };
+  const follow = (iframe) => {
+    send(iframe, { method: "addEventListener", value: "timeupdate" });
+    send(iframe, { method: "getDuration" });
+  };
+  const players = [];
+
+  document.querySelectorAll("[data-video-modal]").forEach((modal) => {
+    const iframe = modal.querySelector("iframe");
+    const slider = modal.querySelector("[data-video-progress]");
+    if (!iframe) return;
+    const player = { iframe, slider, duration: 0, dragging: false };
+    players.push(player);
+
+    // Position between 0 and 1.
+    player.show = (position) => {
+      if (!slider) return;
+      slider.value = position;
+      slider.style.setProperty("--odh-progress", `${position * 100}%`);
+    };
+    player.setDuration = (seconds) => {
+      player.duration = Number(seconds) || 0;
+      if (slider) slider.disabled = !player.duration;
+    };
+
+    if (slider) {
+      slider.addEventListener("pointerdown", () => (player.dragging = true));
+      slider.addEventListener("input", () => {
+        player.show(Number(slider.value));
+        send(iframe, { method: "setCurrentTime", value: Number(slider.value) * player.duration });
+      });
+      slider.addEventListener("change", () => (player.dragging = false));
+    }
+
+    // The player announces itself with a "ready" message; these cover the case it was missed.
+    iframe.addEventListener("load", () => follow(iframe));
+    modal.addEventListener("shown.bs.modal", () => follow(iframe));
+    modal.addEventListener("hide.bs.modal", () => {
+      send(iframe, { method: "pause" });
+      send(iframe, { method: "setCurrentTime", value: 0 });
+      send(iframe, { event: "command", func: "pauseVideo", args: [] });
+      send(iframe, { event: "command", func: "seekTo", args: [0, true] });
+      player.dragging = false;
+      player.show(0);
+    });
+  });
+
+  window.addEventListener("message", (event) => {
+    const player = players.find(({ iframe }) => iframe.contentWindow === event.source);
+    if (!player) return;
+    let data = event.data;
+    if (typeof data === "string") {
+      try {
+        data = JSON.parse(data);
+      } catch (error) {
+        return;
+      }
+    }
+    if (!data) return;
+    if (data.event === "ready") follow(player.iframe);
+    if (data.method === "getDuration") player.setDuration(data.value);
+    if (data.event === "timeupdate" && data.data) {
+      if (data.data.duration) player.setDuration(data.data.duration);
+      if (!player.dragging) player.show(Number(data.data.percent) || 0);
+    }
   });
 }
 
