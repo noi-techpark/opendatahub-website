@@ -192,15 +192,41 @@ background (its `background-image`) and the hero follows it without the image, o
 `HUGO_SEARCH_ELEMENT_INTEGRITY`; production has none and opens with the hero. The testing entry sends
 visitors to the new discovery, `https://discovery-v2.opendatahub.testingmachine.eu`, counts the datasets of
 `https://catalog.opendatahub.testingmachine.eu` and shows the buttons Datasets and Share data (secondary)
-and Sign up (primary, discovery's `/register`). The `deploy-test` job, which also runs for the branch
-`feat/search-element`, passes the repository variables `SEARCH_ELEMENT_URL_TEST` and
-`SEARCH_ELEMENT_INTEGRITY_TEST` as those two variables; they name the file the release workflow of
-[opendatahub-platform](https://github.com/noi-techpark/opendatahub-platform) (`search-element.yml`) pushed
-to the test webcomponent store, `https://cdn.webcomponents.opendatahub.testingmachine.eu/dist/<widget id>/<commit>/odh-search.js`,
-and its hash, as the store's descriptor lists them. The `local` environment is the one of the
+and Sign up (primary, discovery's `/register`).
+
+The `local` environment is the one of the
 [local ecosystem](https://github.com/noi-techpark/opendatahub-platform/tree/main/deploy/local), which builds
 this site, publishes the element to its webcomponent store and serves the result at
 `http://website.localhost:8800`; elsewhere, run `HUGO_SEARCH_ELEMENT_URL=<address> hugo server -s src --environment local`.
+
+### Versions of the web components from the store
+
+The elements that are loaded at one version (today `search_box`) are declared in
+[`scripts/web-components.json`](scripts/web-components.json): per element its file name, the two variables
+that carry its address and integrity to Hugo, and per environment `null` (no such element there) or an
+object with the `cdn` base, the element's `uuid` and either `latest` (`store`: the store's API address) or
+`pinned` (`version`, `url`, `integrity`). `scripts/resolve-web-components.py <environment>` reads it, prints
+the variables as `NAME=value` and says on stderr which version it chose; the `deploy-test` and `deploy-prod`
+jobs append its output to `$GITHUB_ENV` before the Hugo build. No repository variable is involved. For
+`latest` and `pinned` alike the address must be exactly `<cdn>/dist/<uuid>/<version>/<file>`, so the store
+never chooses the host, and the resolver downloads the file and checks that it hashes to the integrity.
+Store and CDN addresses must be https.
+
+- **Testing follows the latest published build.** Each deploy asks the test store for
+  `GET <store>/webcomponent/<uuid>/descriptor`, the descriptor of the newest version, and takes the address
+  and the `sha384-…` integrity of the entry of `scripts` whose `file` is the element's. A store that does not
+  answer, a descriptor of another component, without that script or without an integrity, or a file that
+  does not hash to it fails the deploy: there is no fallback to
+  an older or to the production version. A release in the store therefore reaches the test site with the next
+  deploy of `main` or `feat/search-element`; to pick it up sooner, re-run the job.
+- **Production is pinned.** `latest` is refused for it. To move it, copy `versionTag`, `scripts[].url` and
+  `scripts[].integrity` of the version from the production store's descriptor
+  (`GET <store>/webcomponent/<uuid>/descriptor/<versionTag>`) into the element's `production` entry as
+  `"pinned": {"version": …, "url": …, "integrity": …}` (with the production `cdn` and `uuid` beside it), and, for a first pin, add the element to
+  `src/config/production/params.yml` with `script_url_env` and `integrity_env` as in the testing entry; the
+  change is a reviewed commit. Production has no pin yet, so its home page opens with the hero.
+- To see what test would use now: `python3 scripts/resolve-web-components.py testing`. The resolver's tests
+  run in CI: `python3 -m unittest scripts/test_resolve_web_components.py`.
 
 ## Information
 

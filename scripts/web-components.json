@@ -1,0 +1,21 @@
+{
+  "elements": {
+    "search_box": {
+      "file": "odh-search.js",
+      "env": {
+        "url": "HUGO_SEARCH_ELEMENT_URL",
+        "integrity": "HUGO_SEARCH_ELEMENT_INTEGRITY"
+      },
+      "environments": {
+        "testing": {
+          "cdn": "https://cdn.webcomponents.opendatahub.testingmachine.eu",
+          "uuid": "9355c9a2-0087-4153-9493-ddc516a4ad8b",
+          "latest": {
+            "store": "https://api.webcomponents.opendatahub.testingmachine.eu"
+          }
+        },
+        "production": null
+      }
+    }
+  }
+}
