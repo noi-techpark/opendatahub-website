@@ -42,13 +42,17 @@ start:
     Open Data Hub Web Components, the technology platform can also
     provide information about <b>weather conditions, ski lifts and slopes</b>
     directly on its pages.
-
-    
   img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-02.jpg"
   img_back_alt: "Screenshot of Dolomites on SKI showing Alta Badia ski area information, including ski lifts and slope details."
   img_back_title: "Dolomites on SKI – Alta Badia Ski Area Details"
 
 paragraphs:
+  - partial: image.html
+    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-03.jpg"
+    img_back_alt: "Interactive webcam map on Dolomites on SKI showing a location preview for mountain webcams in South Tyrol."
+    img_back_title: "Dolomites on SKI – Live Ski Area Webcams"
+    enlargeable: true
+
   - title: "Enriching the website without building everything from scratch"
     description: >-
       To provide users with a more complete overview, Dolomites on SKI
@@ -59,11 +63,13 @@ paragraphs:
       from scratch. With relatively little implementation effort, different
       components can be combined to create a <b>comprehensive page containing
       useful information for planning a day or holiday on the slopes</b>.
-    partial: media-text.html
-    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-03.jpg"
-    img_back_alt: "Interactive webcam map on Dolomites on SKI showing a location preview for mountain webcams in South Tyrol."
+    partial: text.html
+
+  - partial: image.html
+    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-04.jpg"
+    img_back_alt: "Screenshot of the Open Data Hub Tourism Skiinfo Web Component, showing ski area listings and configuration options"
+    img_back_title: "Open Data Hub – Tourism Skiinfo Web Component"
     enlargeable: true
-    img_back_title: "Dolomites on SKI – Live Ski Area Webcams"
 
   - title: "Ready-to-use components powered by Open Data Hub"
     description: >-
@@ -74,11 +80,13 @@ paragraphs:
       directly on the website. Instead of sending users to different sources,
       the platform can complement its own content with <b>relevant information
       on weather, snow, slopes and lifts in one place</b>.
-    partial: media-text.html
-    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-04.jpg"
-    img_back_alt: "Screenshot of the Open Data Hub Tourism Skiinfo Web Component, showing ski area listings and configuration options"
+    partial: text.html
+
+  - partial: image.html
+    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-05.jpg"
+    img_back_alt: "Weather forecast map on Dolomites on SKI showing conditions and temperatures across the Dolomites"
+    img_back_title: "Dolomites on SKI – Dolomites Weather Forecast"
     enlargeable: true
-    img_back_title: "Open Data Hub – Tourism Skiinfo Web Component"
 
   - title: "A richer information ecosystem for skiers"
     description: >-
@@ -96,19 +104,13 @@ paragraphs:
       information together also represents a strategic opportunity to
       <b>attract qualified traffic</b>, encourage <b>repeat visits</b> and strengthen
       the platform as a comprehensive <b>point of reference for skiers</b>.
-    partial: media-text.html
-    img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-05.jpg"
-    img_back_alt: "Weather forecast map on Dolomites on SKI showing conditions and temperatures across the Dolomites"
-    media_position: right
-    enlargeable: true
-    img_back_title: "Dolomites on SKI – Dolomites Weather Forecast"
 
-  - title: "Explore Open Data Hub Web Components"
-    description: >-
+      
       Explore the <b>Open Data Hub Web Component Store</b> and discover how
       ready-to-use components can help you enrich your own website
       with up-to-date data.
-    partial: media-text.html
+      
+    partial: text.html
     buttons:
       - btn_link: "https://opendatahub.com/web-components/"
         btn_label: "Explore Web Components"
