@@ -283,10 +283,6 @@ consumers:
     - name: Dolomiti Nordicski
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/DolomitiNosrdicski.png"
       link: https://www.dolomitinordicski.com/en/home.html
-      
-    - name: Dolomites on SKI
-      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/DolomitesOnSKI.png"
-      link: https://www.dolomitesonski.com/
 
     - name: EcoShade
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/ecoshade.png"

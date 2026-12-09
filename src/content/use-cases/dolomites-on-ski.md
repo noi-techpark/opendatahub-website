@@ -27,7 +27,7 @@ short:
       btn_label: "Read more"
   img_back: "/img/use-cases/dolomites-on-ski/Open-Data-Hub-Dolomites-on-SKI-01-web.jpg"
   img_back_alt: "Screenshot of the Dolomites on SKI website"
-  weight: 20
+  weight: 27
 
 start:
   description: "DOLOMITES ON SKI"
