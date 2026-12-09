@@ -26,8 +26,9 @@ web_components:
         value: Source Sans Pro
 
   # The catalog search, which opens the home page (`opener` of its hero) and sends visitors to the new
-  # discovery. The deploy-test job names its file in the test webcomponent store and its hash in these
-  # variables; while the address is empty the home page opens with its hero.
+  # discovery. Its file and hash are the newest version in the test webcomponent store, resolved into
+  # these variables by scripts/resolve-web-components.py; while the address is empty the home page opens
+  # with its hero.
   search_box:
     tag_name: odh-search
     module: true
