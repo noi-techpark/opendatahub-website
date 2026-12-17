@@ -15,6 +15,10 @@ Repository for the [Open Data Hub](https://opendatahub.com/) website created wit
 
 - [Gettings started](#getting-started)
 - [Deployment](#deployment)
+- [How the website is built](#how-the-website-is-built)
+- [Repository structure](#repository-structure)
+- [Where to make a change](#where-to-make-a-change)
+- [Rules](#rules)
 - [Add content](#add-content)
 - [Add Web Components](#add-web-components)
 - [Docker environment](#docker-environment)
@@ -86,6 +90,131 @@ docker-compose stop
 ## Deployment
 
 To deploy the website, simply run the command `hugo -s src -d ../target` from the root folder of the project. The final version of the website will then be generated inside the `target` folder.
+
+## How the website is built
+
+The website has three layers, and a change belongs to exactly one of them:
+
+| Layer | What it is | Where |
+| --- | --- | --- |
+| **Content** | Every text, link, label and list, written in YAML | `src/content`, `src/data`, `src/config` |
+| **Sections** | The blocks a page is made of (hero, card grid, programme, …) | `src/themes/odh-fbe/layouts/partials/sections` |
+| **Components** | The pieces sections are built from (button, card, image, …) | `src/themes/odh-fbe/layouts/partials/components` |
+
+A page is a list of sections. Each entry names the partial that renders it and gives its content:
+
+```yml
+sections:
+  - partial: hero.html
+    title: "Grow your business with data."
+  - partial: card-grid.html
+    theme: dark
+    items: [...]
+```
+
+Every page goes through the same path:
+
+```text
+src/content/<page>/_index.md         front matter: `sections`, or `data: <name>` to read
+        │                            them from src/data/<name>.yml
+        ▼
+layouts/_default/list.html, single.html  →  partials/page.html  →  partials/sections.html
+        │                            wraps each section (id, dark theme, divider, header)
+        ▼
+partials/sections/<name>.html        the section, built from partials/components/*.html
+```
+
+There is one layout for all pages, so a page never needs its own template. The exceptions are:
+
+- **Use cases** (`src/content/use-cases/*.md`) have their own layout, `layouts/use-cases/single.html`.
+  Their front matter has `short` (teaser shown in lists), `start` (opener of the page) and
+  `paragraphs` (the sections of the page).
+- **Pages written in plain Markdown** (no `sections`) are rendered as a title followed by their content.
+
+Sections, their fields and their limits are documented in [docs/components.md](docs/components.md).
+
+## Repository structure
+
+```text
+.
+├── AGENTS.md                  rules for AI coding agents (same rules as below)
+├── docs/components.md         reference of every section: fields and limits
+├── REUSE.toml                 licences of the files that cannot carry an SPDX header
+├── docker/, docker-compose.yml
+├── .github/workflows/         CI: REUSE check, build, deployment
+└── src/                       the Hugo project
+    ├── config/
+    │   ├── _default/config.yml    menus, footer, interface labels, web components, scripts
+    │   ├── testing/params.yml     values that differ on the testing environment
+    │   └── production/params.yml  values that differ in production
+    ├── content/               one folder per page, `_index.md` holds its front matter
+    │   ├── events/<name>/     pages of the single events
+    │   └── use-cases/*.md     one file per use case
+    ├── data/                  content shared between pages or too long for the front matter
+    │   ├── events.yml         all the events
+    │   ├── community.yml      organisations, logos, team
+    │   ├── videos.yml         video library
+    │   └── home.yml, about_us.yml, …   sections of the pages that set `data:`
+    ├── static/                images (`img/`) and icons (`icon/`) used by the content
+    └── themes/odh-fbe/
+        ├── layouts/
+        │   ├── _default/      baseof.html (page skeleton), list.html, single.html
+        │   ├── use-cases/     single.html, layout of a use case
+        │   ├── partials/
+        │   │   ├── sections/      one file per section
+        │   │   ├── components/    building blocks of the sections
+        │   │   ├── functions/     helpers that return a value instead of markup
+        │   │   ├── sections.html  renders a list of sections
+        │   │   ├── page.html      finds the sections of a page
+        │   │   └── header.html, nav.html, footer.html, …
+        │   └── shortcodes/
+        └── static/
+            ├── css/odh.css    all the styles of the website
+            ├── js/main.js     all the scripts of the website
+            └── css/bootstrap-v5.css, js/bootstrap-v5.bundle.min.js, fonts/   vendored, do not edit
+```
+
+## Where to make a change
+
+| I want to… | Edit |
+| --- | --- |
+| Change a text, link, image or button of a page | `src/content/<page>/_index.md`, or `src/data/<name>.yml` when the page sets `data: <name>` |
+| Add, remove or reorder the blocks of a page | the `sections` list of that page |
+| Add or edit an event | `src/data/events.yml` (see [Events](#events)) |
+| Add an organisation or a logo | `src/data/community.yml` |
+| Add a use case | a new file in `src/content/use-cases` (see [Use cases](#use-cases)) |
+| Add a video to the library | `src/data/videos.yml` |
+| Change the menu, the footer or an interface label | `src/config/_default/config.yml` (`menu`, `params.footer`, `params.labels`) |
+| Add an image | `src/static/img/<area>/`, then reference it as `/img/<area>/<file>` |
+| Change how a section looks | `src/themes/odh-fbe/static/css/odh.css` |
+| Change the markup or the fields of a section | `partials/sections/<name>.html`, and update `docs/components.md` |
+| Change a behaviour (filters, carousels, modals) | `src/themes/odh-fbe/static/js/main.js` |
+| Create a new page | `src/content/<page>/_index.md` with a `sections` list; no template is needed |
+
+## Rules
+
+These keep the website editable without knowing Hugo, and consistent across pages.
+
+1. **Content lives in YAML, never in templates.** A template must not contain a visible word:
+   texts, links and labels come from the front matter, `src/data` or `config.yml`. This way an
+   editor changes one YAML value and never has to read a template.
+2. **Pages are lists of sections.** To change a page, edit its `sections`. Do not write markup
+   for a single page.
+3. **Respect the limits in [docs/components.md](docs/components.md)** (number of buttons, cards,
+   text length). They are what the layout was designed for: beyond them the build still passes,
+   but the page loses its alignment on some screen sizes.
+4. **Reuse before creating.** Use an existing section and existing components. Add a new partial
+   only when no combination of the existing ones fits; keep it generic (no page-specific names or
+   texts) and document it in `docs/components.md`.
+5. **Repeated elements are lists.** To add an item, add an entry to the YAML list the partial
+   ranges over. Never copy markup.
+6. **Styles** go in `odh.css`, using the `--odh-*` variables (colours, spacing, font) and the
+   `odh-` class prefix. No inline styles and no `<style>` blocks in templates.
+7. **Scripts** go in `main.js` and attach to the markup through `data-*` attributes.
+8. **Hugo 0.92.** CI builds with the Hugo packaged for Ubuntu 22.04: do not use template
+   functions introduced in later versions, even if they work on a newer local Hugo.
+9. **REUSE.** Every new file needs an SPDX header (copy it from a neighbouring file) or an entry
+   in `REUSE.toml`; CI fails otherwise.
 
 ## Add content
 
