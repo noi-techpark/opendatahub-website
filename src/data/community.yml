@@ -356,6 +356,10 @@ consumers:
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/ReactiveSoftware.png"
       link: https://snowmaps3d.com/snow/index_en.html
 
+    - name: Safeparks
+      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/safeparks.png"
+      link: https://www.safeparks.de/
+
     - name: STA
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/sta.png"
       link: https://sta.bz.it
