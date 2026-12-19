@@ -36,7 +36,7 @@ providers:
       link: https://www.bolzano-bozen.it/
 
     - name: Berger Hotel
-      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/BergerHotel.png"
+      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/HotelBerger.png"
       link: https://www.hotel-post-gries.com/
 
     - name: Car Sharing Südtirol Alto Adige
@@ -355,6 +355,10 @@ consumers:
     - name: Reactive Software
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/ReactiveSoftware.png"
       link: https://snowmaps3d.com/snow/index_en.html
+
+    - name: Safeparks
+      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/safeparks.png"
+      link: https://www.safeparks.de/
 
     - name: STA
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/sta.png"

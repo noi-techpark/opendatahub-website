@@ -1,0 +1,203 @@
+# SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Datasets shown by the `catalog.html` section (source: datasets).
+# Each item is a card (see docs/components.md) plus `filters` (keys used by the filter buttons) and `featured`.
+items:
+- tag: Mobility
+  status: Open
+  title: Parking real-time availability
+  description: Live occupancy of public parking facilities across Bolzano and South Tyrol.
+  chips:
+  - Real-time
+  - REST
+  - JSON
+  filters:
+  - mobility
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+  featured: true
+- tag: Mobility
+  status: Open
+  title: Bike sharing stations
+  description: Stations, docks and available bikes of the South Tyrolean bike sharing network.
+  chips:
+  - Real-time
+  - REST
+  - JSON
+  filters:
+  - mobility
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+  featured: true
+- tag: Mobility
+  status: Upon request
+  title: Traffic counters
+  description: Vehicle counts and average speed from permanent counting stations on main roads.
+  chips:
+  - Historical
+  - REST
+  - CSV
+  filters:
+  - mobility
+  - historical
+  - upon-request
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+  featured: true
+- tag: Mobility
+  status: Open
+  title: E-charging stations
+  description: Location, plug type and live status of electric vehicle charging points.
+  chips:
+  - Real-time
+  - MQTT
+  - JSON
+  filters:
+  - mobility
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+  featured: true
+- tag: Tourism
+  status: Open
+  title: South Tyrol POIs
+  description: Points of interest, attractions and gastronomy locations with descriptions and media.
+  chips:
+  - Historical
+  - REST
+  - JSON
+  filters:
+  - tourism
+  - historical
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Tourism
+  status: Open
+  title: Accommodation
+  description: Hotels, B&Bs, guesthouses and farm stays with classification and board options.
+  chips:
+  - Historical
+  - REST
+  - JSON
+  filters:
+  - tourism
+  - historical
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Tourism
+  status: Open
+  title: Activities and trails
+  description: Hiking, biking and winter activities with difficulty, length and elevation profile.
+  chips:
+  - Historical
+  - GraphQL
+  - JSON
+  filters:
+  - tourism
+  - historical
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Tourism
+  status: Open
+  title: Events calendar
+  description: Public events across the region with venue, schedule and organiser details.
+  chips:
+  - Real-time
+  - REST
+  - JSON
+  filters:
+  - tourism
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Environment
+  status: Upon request
+  title: Air quality stations
+  description: Hourly measurements of PM10, NO2 and ozone from provincial monitoring stations.
+  chips:
+  - Real-time
+  - MQTT
+  - JSON
+  filters:
+  - environment
+  - real-time
+  - upon-request
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Environment
+  status: Open
+  title: Weather forecast
+  description: District-level forecast and current conditions from the provincial weather service.
+  chips:
+  - Real-time
+  - REST
+  - JSON
+  filters:
+  - environment
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Environment
+  status: Open
+  title: River water levels
+  description: Water level and flow rate from hydrometric stations on the main river basins.
+  chips:
+  - Real-time
+  - REST
+  - CSV
+  filters:
+  - environment
+  - real-time
+  - open
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true
+- tag: Agriculture
+  status: Upon request
+  title: Apple orchard sensors
+  description: Soil moisture, temperature and irrigation data from pilot orchards in the valley.
+  chips:
+  - Historical
+  - REST
+  - CSV
+  filters:
+  - agriculture
+  - historical
+  - upon-request
+  links:
+  - btn_label: Explore dataset
+    btn_link: https://databrowser.opendatahub.com/
+    target_blank: true

@@ -24,11 +24,8 @@ short:
     - btn_link: "/use-cases/websystems-io/"
       btn_label: Read more
   img_back: "/img/use-cases/websystems.io/Open-data-hub-websystem-01.jpg"
-  img_link: "/use-cases/websystems-io/"
   img_credit: 
   img_back_alt: 
-  bg_darker: false
-  partial: imgs-text.html
   weight: 26
 
 start:
@@ -39,7 +36,6 @@ start:
   img_credit:
   img_back_title: 
   img_back_alt: 
-  partial: title-cta.html
 
 paragraphs:
 
@@ -52,7 +48,8 @@ paragraphs:
     img_credit: 
     img_back_title: "Fahrplan.it – Live Park-and-Ride Availability"
     img_back_alt: "Fahrplan.it park-and-ride page showing live parking occupancy in Bressanone and connecting bus and train lines."
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
 
   - description: <p>The Websystems.io projects demonstrate how Open Data Hub mobility datasets can support practical applications for both tourism and everyday mobility. Real-time parking information can improve the user experience by making current availability easier to access and can support solutions designed to <b>reduce traffic congestion and encourage cycling and public transport</b>.<br><br>Most importantly, the two applications illustrate the potential of <b>reusable open data:</b> the same dataset can serve different platforms, target groups and mobility scenarios.<br><br><b>Explore the Open Data Hub mobility datasets and discover how real-time mobility data can be integrated into your own applications</b>.</p>
@@ -64,7 +61,9 @@ paragraphs:
     img_credit: 
     img_back_title: "BikeMeran.it – Parking in Merano"
     img_back_alt: "BikeMeran.it parking page with a photo of the St. Josef car park in Merano."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: Open Data Hub gives us reliable access to standardised mobility data through a single platform, making it easier to integrate up-to-date information into our digital solutions.”
     title: "David Gstrein"

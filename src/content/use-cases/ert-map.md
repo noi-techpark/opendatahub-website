@@ -18,13 +18,10 @@ short:
   buttons:
     - btn_link: "/use-cases/ert-map"
       btn_label: Read more
-  img_link: "/use-cases/ert-map"
   img_back: "/img/use-cases/ert/OpenDataHub-usecase-ert-moritz-brunner-01.jpg"
   img_credit: "© ËRT / Moritz Brunner"
   img_back_alt: "Visualisation of ËRT, an interactive landscape model developed by Moritz Brunner using Open Data Hub resources."
   img_back_title: "ËRT – Interactive Landscape Model by Moritz Brunner"
-  bg_darker: true
-  partial:  imgs-text.html
   weight: 13
 
 start:
@@ -32,7 +29,6 @@ start:
   title: "**Bringing Ideas to Life with Open Data**"
   subtitle: "The ËRT project demonstrates how **open data** can transform creative concepts into effective solutions. By leveraging datasets from the Open Data Hub, the project transitioned from labour-intensive manual data entry to streamlined, scalable workflows. This innovation has resulted in the creation of interactive landscape models that combine CNC-milled terrain reliefs with dynamic digital projections. These models offer new and engaging ways to explore geographical information using real-world data and data visualisation tools."
   video: "https://player.vimeo.com/video/951204749"
-  partial:  title-cta.html
 
 paragraphs:
   - title: ""
@@ -45,7 +41,8 @@ paragraphs:
       - btn_link: "https://vimeo.com/manage/videos/954323720"
         btn_label: More info
         target_blank: true
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
 
   - title: ""
@@ -57,7 +54,9 @@ paragraphs:
     buttons:
       - btn_link: "https://opendatahub.com/datasets/"
         btn_label: Discover Datasets
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
 
   - title: "**Do you have a creative project that needs open data?**"
@@ -68,14 +67,15 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "ËRT's interactive landscape model utilising Open Data Hub's datasets to provide dynamic geographical visualisations"
     img_back_title: "ËRT – Enhancing Geographical Understanding through Open Data"
-    buttons:
-      - btn_link: "https://opendatahub.com/services/data-access/"
-        btn_label: Data Access Service
-    partial:  imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
 
   - description: "In the beginning, I had to enter the data manually, which was very time-consuming. I wanted to learn how to integrate open data sets to improve scalability and production time. ËRT was later enriched with data from the Open Data Hub."
     title: "Moritz Brunner"
     subtitle: "Founder, ËRT"
     partial: quote.html
+    buttons:
+      - btn_link: "https://opendatahub.com/services/data-access/"
+        btn_label: Data Access Service
 ---

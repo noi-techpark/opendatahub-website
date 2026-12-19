@@ -1,0 +1,30 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Teaser of one entry of data/events.yml: title, type, accent, recurrence, img, day, end_day, time, location, buttons (max 2). */}}
+{{ $labels := site.Data.events.labels }}
+{{ $type := index site.Data.events.types .type }}
+<article
+  class="odh-event-card odh-type-{{ .accent | default .type }}"
+  data-filter-item
+  data-tags="{{ .type }}"
+  data-date="{{ .end_day | default .day }}"
+>
+  <div class="odh-event-card__image"><img src="{{ .img }}" alt="" loading="lazy" /></div>
+  <div class="odh-tags">
+    {{ with $type }}<span class="odh-tag odh-tag--type">{{ .label }}</span>{{ end }}
+    {{ with .recurrence }}<span class="odh-tag odh-tag--recurring">{{ . }}</span>{{ end }}
+  </div>
+  <h3 class="odh-event-card__title odh-title-sm">{{ .title }}</h3>
+  <dl class="odh-details">
+    <div class="odh-details__row">
+      <dt>{{ $labels.date }}</dt>
+      <dd>{{ dateFormat "02/01/2006" .day }}{{ with .end_day }} - {{ dateFormat "02/01/2006" . }}{{ end }}</dd>
+    </div>
+    {{ with .time }}<div class="odh-details__row"><dt>{{ $labels.time }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with .location }}<div class="odh-details__row"><dt>{{ $labels.where }}</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
+  {{ partial "components/buttons.html" . }}
+</article>

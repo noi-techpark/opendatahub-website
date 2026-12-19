@@ -1,17 +1,15 @@
 ---
-type: community/single
-position: "Community"
 aliases: /contributor-of-2024
-title: "Open Data Hub Contributor of the Year 2024"
-subtitle: "Winner: Henri Egger"
-# show_table: true
 
-rows:
+sections:
+  - partial: hero.html
+    eyebrow: Community
+    title: "Open Data Hub Contributor of the Year 2024"
+    subtitle: "Winner: Henri Egger"
   - img_back: "/img/events/contributor-of-2024.jpg"
     img_back_alt: "Recognition of outstanding contributions in the Open Data Hub community for 2024."
     img_back_title: "Open Data Hub – Recognizing Top Contributors in 2024"
-    bg_darker: false
-    partial: img-full.html
+    partial: image.html
 
   - title: "Laudatio for the Open Data Hub Contributor of the Year 2024"
     description: "It is with great pride that we gather here today to present the first “Open Data Hub Contributor of the Year” Award. <br>
@@ -28,11 +26,9 @@ Congratulations Henri! Your dedication and contributions are an inspiration to u
     btn_link: "/datasets"
     btn_label: "Browse the datasets list"
     img_back: "/img/ODH-data-acess-datasets.jpg"
-    img_front: "/img/services/data_access/access-data-4.jpg"
-    bg_darker: false
     partial: text.html
 
   - video: "https://player.vimeo.com/video/954317562"
-    partial: video-full.html
+    partial: video.html
 
 ---

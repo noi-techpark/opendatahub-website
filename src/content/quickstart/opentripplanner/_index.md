@@ -1,10 +1,10 @@
 ---
-type: quickstart/single
-position: "Resources"
-title: "**OpenTripPlanner (OTP)**"
-subtitle: "Help your customer to plan their journey effortlessly with integrating the data offered by the Open Data Hub multi-modal transit planner API in your application. The Open Data Hub OpenTripPlanner API combines data from different sources such as public transport, cycling and walking routes, to elaborate the best path."
 
-rows:
+sections:
+  - partial: hero.html
+    eyebrow: Resources
+    title: "**OpenTripPlanner (OTP)**"
+    subtitle: "Help your customer to plan their journey effortlessly with integrating the data offered by the Open Data Hub multi-modal transit planner API in your application. The Open Data Hub OpenTripPlanner API combines data from different sources such as public transport, cycling and walking routes, to elaborate the best path."
 
   - title: "What is OpenTripPlanner (OTP)?"
     description: >
@@ -46,7 +46,7 @@ rows:
       - btn_label: API Endpoint
         btn_link: https://v2.otp.opendatahub.com/
         target_blank: true
-    partial: text-cta.html
+    partial: text.html
 
   - title: "OpenTripPlanner Documentation"
     description: "The following documentation provides an overview of the available APIs and their usage."
@@ -57,6 +57,6 @@ rows:
       - btn_label: GTFS GraphQL API Documentation
         btn_link: https://docs.opentripplanner.org/en/latest/apis/GTFS-GraphQL-API/
         target_blank: true
-    partial: text-cta.html
+    partial: text.html
     
 ---

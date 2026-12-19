@@ -25,12 +25,9 @@ short:
     - btn_link: "/use-cases/bolzano-parking-dashboard"
       btn_label: "Read more"
   img_back: "/img/use-cases/bolzano-parking-dashboard/Open-Data-Hub-parking-dashboard-car-park-availability-screen.jpg"
-  img_link: "/use-cases/bolzano-parking-dashboard"
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_title: "Parking Dashboard"
   img_back_alt: "Real-time parking dashboard showing occupancy levels of city car parks."
-  bg_darker: true
-  partial: imgs-text.html
   weight: 23
 
 start:
@@ -41,7 +38,6 @@ start:
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_title: "Traffic Management Dashboard"
   img_back_alt: "Real-time parking and traffic management dashboard used by the Municipality of Bolzano."
-  partial: title-cta.html
 
 paragraphs:
   - title: "A smart dashboard for traffic management"
@@ -58,7 +54,8 @@ paragraphs:
       - btn_link: "https://webcomponents.opendatahub.com/webcomponent/parking-dashboard"
         btn_label: "Discover the Parking Dashboard"
         target_blank: true
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - title: "Tangible results: efficiency and responsiveness"
     description: "The Open Data Hub turns parking data into a practical operational tool. Thanks to real-time visualisation, the Bolzano Mobility Office can immediately **monitor the parking situation** and **swiftly implement traffic management measures** when the city reaches maximum capacity. 
@@ -74,7 +71,9 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_title: "Bolzano Mobility Office"
     img_back_alt: "Bolzano Mobility Office monitoring urban traffic conditions."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - title: "Replicable model for smart cities"
     description: "This project shows how public authorities can collaborate with Open Data Hub to create practical, easily implementable solutions.<br>
@@ -84,13 +83,14 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_title: "Parking Availability Dashboard"
     img_back_alt: "Real-time parking availability dashboard supporting urban mobility management."
-    buttons: 
-      - btn_link: "mailto:help@opendatahub.com?subject=[Use case - Parking Dashboard]"
-        btn_label: "Contact us"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "Thanks to the NOI Techpark we could receive and introduce a very useful tool to manage traffic in the city center when lot of tourists come to the city."
     title: "Ivan Moroder"
     subtitle: "Director of the Mobility Office at the Municipality of Bolzano."
     partial: quote.html
+    buttons:
+      - btn_link: "mailto:help@opendatahub.com?subject=[Use case - Parking Dashboard]"
+        btn_label: "Contact us"
 ---

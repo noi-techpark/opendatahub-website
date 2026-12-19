@@ -1,0 +1,42 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Opener of a use case page, built from its `start` front matter:
+  description (organisation), title, subtitle (introduction), video or img_back (+ alt, title, credit).
+  Takes a dict with `page` and `labels` ({ back, eyebrow, share, share_facebook, share_linkedin, copy_link }).
+*/}}
+{{ $start := .page.Params.start }}
+{{ $labels := .labels }}
+{{ $parent := .page.Parent }}
+<section class="odh-hero odh-hero--light">
+  <div class="container">
+    {{ partial "components/link.html" (dict "btn_label" $labels.back "btn_link" $parent.RelPermalink "style" "back") }}
+    <span class="odh-eyebrow mt-5 mb-4">
+      {{ $labels.eyebrow }}{{ range first 1 .page.Params.use_case_tags }} &middot; {{ . }}{{ end }}
+    </span>
+    <h1 class="odh-title-xl">{{ $start.title | markdownify }}</h1>
+    <div class="odh-article__meta">
+      <div class="odh-article__facts">
+        {{ with $start.description }}<span class="odh-tag">{{ . }}</span>{{ end }}
+        {{ range .page.Params.use_case_tags }}<span>{{ . | humanize }}</span>{{ end }}
+      </div>
+      <div class="odh-share">
+        <span class="odh-card__meta fw-bold">{{ $labels.share }}</span>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ .page.Permalink }}" target="_blank" rel="noopener" aria-label="{{ $labels.share_facebook }}"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .page.Permalink }}" target="_blank" rel="noopener" aria-label="{{ $labels.share_linkedin }}"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+        <button type="button" data-copy-link aria-label="{{ $labels.copy_link }}"><i class="fa fa-clone" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="mt-5">
+      {{ if $start.video }}
+        {{ partial "components/video.html" $start }}
+      {{ else if $start.img_back }}
+        {{ partial "components/image.html" (merge $start (dict "caption" $start.img_credit)) }}
+      {{ end }}
+    </div>
+    {{ with $start.subtitle }}<div class="odh-narrow odh-lead odh-prose mt-5">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</section>

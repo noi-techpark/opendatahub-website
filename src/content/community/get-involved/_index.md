@@ -1,16 +1,16 @@
 ---
-type: community/single
-position: "Community"
 aliases: /get-involved
-title: "Get Involved and How to Collaborate​"
-subtitle: "The Open Data Hub team warmly invites new partners and users to become part of our journey. We offer a variety of pathways to engage with the project. Depending on your interest on the Open Data Hub, we welcome your participation to the project in one of the roles that we have envisioned:​"
 
 seo:
   title: "Get Involved | Join the Open Data Hub Community"
   description: "Become a part of the Open Data Hub community. Explore roles as a user, data provider, app developer, or core hacker to collaborate and innovate in open data."
   keywords:
 
-rows:
+sections:
+  - partial: hero.html
+    eyebrow: Community
+    title: "Get Involved and How to Collaborate​"
+    subtitle: "The Open Data Hub team warmly invites new partners and users to become part of our journey. We offer a variety of pathways to engage with the project. Depending on your interest on the Open Data Hub, we welcome your participation to the project in one of the roles that we have envisioned:​"
   - title: "As a User I can…​"
     description: " 
     **​…explore the data in the datasets​**
@@ -21,7 +21,6 @@ rows:
     **​…browse our collection of pre-built Web Components​**
     <br>
     Enhance your website or app with ease: browse the list of [**available Web Components**](https://opendatahub.com/web-components/), choose one that you are interested in, try it out, then send feedback to their developers if you feel something is wrong or missing.​"
-    bg_darker: false
     partial: text.html
 
   - title: "​As a Data Provider I can…"
@@ -29,7 +28,6 @@ rows:
     <br>
     <br>
     Note: A [**Data Provider**](https://opendatahub.readthedocs.io/en/latest/datasets.html#data-providers) is an entity (be it a private company, a public institution, or a citizen) that gathers data on a regular basis from various sensors or devices and stores them in some kind of machine-readable format."
-    bg_darker: false
     partial: text.html
     
   - title: "As an App Developer I can…​"
@@ -55,7 +53,6 @@ rows:
     <br>
     <br>
     ​No software installation is needed. Develop in a language of your choice an application that uses our data."
-    bg_darker: false
     partial: text.html
 
   - title: "As an Open Data Hub Core Hacker I can…​"
@@ -83,8 +80,6 @@ rows:
     <br>
     <br>
     6. Coding. That’s the funniest part, enjoy!​"
-    bg_darker: false
     partial: text.html
-
 
 ---

@@ -19,13 +19,10 @@ short:
   buttons:
     - btn_link: "/use-cases/meranoapp"
       btn_label: Read more
-  img_link: "/use-cases/meranoapp"
   img_back: "/img/use-cases/meranoapp/ODH-usecase-meranoapp-image-01.jpg"
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_alt: "Screenshot of the Merano App integrating real-time data from Open Data Hub to improve tourist experiences."
   img_back_title: "Merano App – Enhancing Tourist Experiences with Real-Time Data"
-  bg_darker: true
-  partial: text-imgs.html
   weight: 10
 
 start:
@@ -36,7 +33,6 @@ start:
   img_credit: "Traffic in the city on rainy days © Pixabay"
   img_back_alt: "Cityscape illustrating the Merano App's integration of real-time data to improve tourist experiences."
   img_back_title: "Merano App – Enhancing Tourist Experiences with Real-Time Data"
-  partial: title-cta-enlargeable.html
 
 paragraphs:
   - title: "**The Merano App**"
@@ -45,7 +41,8 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "Screenshot of the Merano App displaying upcoming local events for tourists and residents."
     img_back_title: "Merano App Interface Showcasing Event Listings"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - title: "**Real-time parking information provided by the Open Data Hub**"
     description: "The Open Data Hub plays a crucial role in improving the functionality of the Merano App and adding value for tourists and locals. One of the key features is the real-time parking information included in the app, which is made possible through the Open Data Hub. This feature enables users to access real-time information about available parking spaces in Merano. This real-time data is valuable for both tourists and locals, as it simplifies the often challenging task of finding parking in a busy city and improves the overall experience by making it more convenient and stress-free."
@@ -57,7 +54,9 @@ paragraphs:
       - btn_link: "https://databrowser.opendatahub.com/dataset-overview/178ea911-cc54-418e-b42e-52cad18f1ec1"
         btn_label: Discover the parking dataset
         target_blank: true
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "Using data from the **Open Data Hub** in productive applications such as the Merano App has several advantages. It enables apps to provide users with **real-time**, **accurate** and **valuable information**, thereby enhancing their overall experience. Using real-time datasets from the Open Data Hub ensures that applications stay current and relevant, providing users with access to the most recent and pertinent data. This data-driven approach improves user satisfaction, helps utilise resources efficiently, and contributes to a more **seamless and user-friendly experience**."
     img_back: "/img/use-cases/meranoapp/ODH-usecase-meranoapp-image-05.jpg"
@@ -67,5 +66,6 @@ paragraphs:
     buttons:
       - btn_link: "https://opendatahub.com/datasets/"
         btn_label: Discover our datasets
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 ---

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Testimonials shown by the `quote.html` section through `source: <key>`.
+# Fields of each quote: description (the quote), title (who said it), subtitle (role).
+general:
+  - description: "The main issue we try to address is that people who develop advanced apps, with advanced algorithms, also need data — if possible simple and of high quality. Otherwise the algorithms and the related innovative business models do not work."
+    title: "Patrick Ohnewein"
+    subtitle: "Head of Tech Transfer Digital · NOI Techpark"

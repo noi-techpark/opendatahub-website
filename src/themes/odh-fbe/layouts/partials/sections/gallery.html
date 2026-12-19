@@ -1,0 +1,9 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A grid of square photos, four per row. Fields: items ([{ img, alt }]), ideally a multiple of 4, max 12. */}}
+<div class="odh-gallery">
+  {{ range .items }}<img src="{{ .img }}" alt="{{ .alt }}" loading="lazy" />{{ end }}
+</div>

@@ -18,13 +18,10 @@ short:
   buttons:
     - btn_link: "/use-cases/today@eurac"
       btn_label: Read more
-  img_link: "/use-cases/today@eurac"
   img_back: "/img/use-cases/today_eurac/01-OpenDataHub-Eurac-Tania-Marcadella-2023-3199.jpg"
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_alt: "Photograph illustrating the collaboration between Open Data Hub and Eurac Research on data-driven projects."
   img_back_title: "Open Data Hub Collaboration with Eurac Research"
-  bg_darker: true
-  partial: text-imgs.html
   weight: 8
 
 start:
@@ -35,7 +32,6 @@ start:
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_alt: "Digital display at Eurac Research Center showing upcoming events, powered by Open Data Hub's data visualization."
   img_back_title: "Eurac Research Center's Event Display Using Open Data Hub"
-  partial: text-imgs-enlargeable.html
 
 paragraphs:
   - title: "**The need of Eurac and the solution through Open Data Hub**"
@@ -44,7 +40,8 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "Team at Eurac Research collaborating on data visualization projects using Open Data Hub services."
     img_back_title: "Collaborative Data Visualization Project at Eurac Research"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - title: "**Efficient Configuration**"
     description: "The effortless reconfiguration of a web component using standard APIs was facilitated by harnessing the capabilities of the Open Data Hub and sharing relevant datasets. This straightforward tweak to the setup enabled events to be displayed either on-site or remotely. This custom data visualisation solution for businesses saved time and resources while showcasing the flexibility of the Open Data Hub’s visualisation services in meeting specific organisational requirements efficiently."
@@ -52,7 +49,9 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "Eurac Research staff managing events with data visualization tools from Open Data Hub."
     img_back_title: "Eurac Research Utilizing Open Data Hub for Event Management"
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - title: "**Let us visualize your data**"
     description: "If you need to present your events in a simple and effective way, or if you are generally interested in our data visualisation services, please do not hesitate to contact us. We provide scalable, interactive solutions that can be tailored to your requirements."
@@ -60,7 +59,8 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_alt: "Screens at Eurac Research displaying events, enhanced by Open Data Hub's data visualization services."
     img_back_title: "Data Visualization Enhancing Event Accessibility at Eurac"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     buttons:
       - btn_link: "https://opendatahub.com/services/data-visualization/"
         btn_label: Data visualization

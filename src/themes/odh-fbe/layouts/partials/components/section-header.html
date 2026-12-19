@@ -1,0 +1,23 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Heading of a section. Fields: eyebrow, title, description, description_width (narrow), count, link.
+  Above a filterable list, count_pattern (e.g. "%d components") shows the number of matching items instead of a fixed count.
+*/}}
+<div class="odh-section-header">
+  <div class="odh-section-header__text">
+    {{ with .eyebrow }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+    {{ with .title }}<h2 class="odh-title-md">{{ . | markdownify }}</h2>{{ end }}
+    {{ with .description }}<p class="odh-section-header__description{{ with $.description_width }} odh-section-header__description--{{ . }}{{ end }}">{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{ if or .count .count_pattern .link }}
+  <div class="odh-section-header__aside">
+    {{ with .count }}<span class="odh-card__meta">{{ . }}</span>{{ end }}
+    {{ with .count_pattern }}<span class="odh-card__meta" data-filter-count data-pattern="{{ . }}"></span>{{ end }}
+    {{ with .link }}{{ partial "components/link.html" . }}{{ end }}
+  </div>
+  {{ end }}
+</div>

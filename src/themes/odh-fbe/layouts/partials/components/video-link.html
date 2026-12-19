@@ -1,0 +1,15 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A "watch the video" link that opens the video in a modal. Fields: btn_label, video. */}}
+{{ $id := printf "video-%s" (.video | sha1) }}
+<a class="odh-link odh-link--play" href="#{{ $id }}" data-bs-toggle="modal" role="button">{{ .btn_label }}</a>
+<div class="modal modal-xl fade odh-modal" id="{{ $id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      {{ partial "components/video.html" (dict "video" .video "title" .btn_label) }}
+    </div>
+  </div>
+</div>

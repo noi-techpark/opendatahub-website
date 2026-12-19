@@ -1,0 +1,20 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Renders a page from its list of sections. The sections come from the `sections` front matter
+  of the page or, when the front matter sets `data: <name>`, from src/data/<name>.yml.
+  Pages written in plain Markdown get a title and their content.
+*/}}
+{{ $sections := .Params.sections }}
+{{ with .Params.data }}{{ $sections = (index site.Data .).sections }}{{ end }}
+{{ if and (not $sections) .Content }}
+  {{ $sections = slice (dict "partial" "hero.html" "title" .Title "subtitle" .Params.subtitle) (dict "partial" "content.html") }}
+{{ end }}
+{{ if $sections }}
+  {{ partial "sections.html" (dict "sections" $sections "page" .) }}
+{{ else }}
+  {{ partial "page-not-found.html" . }}
+{{ end }}

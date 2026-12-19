@@ -1,0 +1,43 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Links to the previous and next page. Fields: previous and next ({ label, title, link }); either may be missing.
+  With `source: events` they are the events before and after this page's event in data/events.yml.
+*/}}
+{{ $previous := .previous }}
+{{ $next := .next }}
+{{ if eq .source "events" }}
+  {{ $current := partial "functions/event-for-page.html" .page }}
+  {{ $labels := site.Data.events.labels }}
+  {{ if $current.day }}
+    {{ range sort site.Data.events.events "day" "asc" }}
+      {{ if lt .day $current.day }}{{ $previous = dict "label" $labels.previous_event "title" .title "link" (index .buttons 0).btn_link }}{{ end }}
+    {{ end }}
+    {{ range sort site.Data.events.events "day" "desc" }}
+      {{ if gt .day $current.day }}{{ $next = dict "label" $labels.next_event "title" .title "link" (index .buttons 0).btn_link }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<nav class="odh-section--divider">
+  <div class="container odh-pager">
+    <div>
+      {{ with $previous }}
+      <a class="odh-pager__item" href="{{ .link }}">
+        <span class="odh-link odh-link--back">{{ .label }}</span>
+        <span class="odh-pager__title">{{ .title | markdownify }}</span>
+      </a>
+      {{ end }}
+    </div>
+    <div>
+      {{ with $next }}
+      <a class="odh-pager__item odh-pager__item--next" href="{{ .link }}">
+        <span class="odh-link">{{ .label }}</span>
+        <span class="odh-pager__title">{{ .title | markdownify }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</nav>

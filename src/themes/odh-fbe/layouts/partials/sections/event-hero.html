@@ -1,0 +1,45 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Opener of an event page. Date, time, place, type and image come from the entry of data/events.yml
+  that links to this page. Fields: title, subtitle (defaults to the one in events.yml), details (extra rows: [{ label, value }]),
+  buttons (max 2: the first is solid, or `style: accent` for the event colour; the second is outlined).
+*/}}
+{{ $event := partial "functions/event-for-page.html" .page }}
+{{ $labels := site.Data.events.labels }}
+<section class="odh-hero odh-dark odh-type-{{ $event.accent | default $event.type }}">
+  <div class="container">
+    <div class="odh-event-hero">
+      <div>
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <a class="odh-eyebrow mb-0" href="{{ "/events" | relURL }}">{{ $labels.events }}</a>
+          {{ with index site.Data.events.types ($event.type | default "") }}<span class="odh-tag odh-tag--type">{{ .label }}</span>{{ end }}
+        </div>
+        <h1 class="odh-title-lg">{{ .title | markdownify }}</h1>
+        {{ with .subtitle | default $event.subtitle }}<p class="odh-lead mt-4">{{ . | markdownify }}</p>{{ end }}
+        {{ if $event.day }}
+        <dl class="odh-details mt-5">
+          <div class="odh-details__row">
+            <dt>{{ $labels.date }}</dt>
+            <dd>{{ dateFormat "2 January 2006" $event.day }}{{ with $event.end_day }} – {{ dateFormat "2 January 2006" . }}{{ end }}</dd>
+          </div>
+          {{ with $event.time }}<div class="odh-details__row"><dt>{{ $labels.time }}</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with $event.location }}<div class="odh-details__row"><dt>{{ $labels.where }}</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ range .details }}<div class="odh-details__row"><dt>{{ .label }}</dt><dd>{{ .value | markdownify }}</dd></div>{{ end }}
+        </dl>
+        {{ end }}
+      </div>
+      <div>
+        {{ with $event.img }}<div class="odh-event-card__image odh-light"><img src="{{ . }}" alt="" /></div>{{ end }}
+        <div class="odh-event-hero__actions">
+          {{ range $index, $button := .buttons }}
+            {{ partial "components/button.html" (merge $button (dict "block" true "style" (cond (eq $index 0) ($button.style | default "") "outline"))) }}
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

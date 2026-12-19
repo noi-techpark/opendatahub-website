@@ -1,0 +1,14 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A list of titled links, one per row. Fields: items ([{ title, note, btn_label, btn_link, target_blank }]). */}}
+<div class="odh-link-list">
+  {{ range .items }}
+  <div class="odh-link-list__row">
+    <span>{{ .title | markdownify }}{{ with .note }} <span class="odh-tag ms-2">{{ . }}</span>{{ end }}</span>
+    {{ partial "components/link.html" . }}
+  </div>
+  {{ end }}
+</div>

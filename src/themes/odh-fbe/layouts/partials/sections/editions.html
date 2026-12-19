@@ -1,0 +1,13 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Links to every edition of the same event series (pages sharing the `event_series` front matter, ordered by `edition`). Fields: eyebrow. */}}
+{{ $page := .page }}
+{{ with .eyebrow }}<span class="odh-eyebrow">{{ . }}</span>{{ end }}
+<nav class="odh-editions">
+  {{ range sort (where $page.Parent.Sections "Params.event_series" $page.Params.event_series) "Params.edition" }}
+    <a href="{{ .RelPermalink }}" {{ if eq . $page }}aria-current="page"{{ end }}>{{ .Params.edition }}</a>
+  {{ end }}
+</nav>

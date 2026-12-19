@@ -1,88 +1,83 @@
 ---
-type: events/single
-content_partial: table-program
-position: "Events"
-url: "/events/bootcamp25"
+url: /events/bootcamp25
 aliases:
-  - "/bootcamp25"
+- /bootcamp25
+event_series: bootcamp
+edition: 2025
+footer_divider: true
+sections:
+- partial: event-hero.html
+  title: Open Data Hub Bootcamp 2025
+  buttons:
+  - btn_label: Challenge Description
+    btn_link: https://cloud.opendatahub.com/index.php/s/rifxJJ9NCxSicyb
+    target_blank: true
+    on_click: _paq.push(['trackEvent', 'Register here', 'Click', 'Open Data Hub Bootcamp']);
+- partial: text.html
+  eyebrow: About the event
+  description: 'Welcome to the third edition of the Open Data Hub Bootcamp! This event is an initiative of the Open Data Hub team in collaboration with the Faculty of Engineering of the Free University of Bozen‑Bolzano. It offers the Open Data Hub community, students and anyone interested the opportunity to develop or improve the Open Data Hub together with the core team, following the latest trends in learning by doing.
 
-title: "Open Data Hub Bootcamp 2025"
-subtitle: |
-  Welcome to the third edition of the Open Data Hub Bootcamp! This event is an initiative of the Open Data Hub team in collaboration with the Faculty of Engineering of the Free University of Bozen‑Bolzano. It offers the Open Data Hub community, students and anyone interested the opportunity to develop or improve the Open Data Hub together with the core team, following the latest trends in learning by doing.
 
-  Whether you are a developer, creator, designer, data expert, entrepreneur, tech enthusiast or just someone who loves coding, we encourage you to get involved in the next edition of the event!
-
-program:
-  title: "Open Data Hub Bootcamp 2025 - Schedule"
-  subtitle: |
-    The event will take place on **8th April** at NOI Techpark in Bolzano/Bozen, Italy. Participants will work in teams to collaborate, communicate, learn from each other and share best practices. The focus will be on solving real business challenges through teamwork.
-
-    The event will be held in **English**. Participation is **free of charge**.
-
-content:
-  title: Register here
-  btn_top_link: "https://cloud.opendatahub.com/index.php/s/rifxJJ9NCxSicyb"
-  btn_top_label: "Challenge Description"
-  btn_top_on_click: "_paq.push(['trackEvent', 'Register here', 'Click', 'Open Data Hub Bootcamp']);"
-
+    Whether you are a developer, creator, designer, data expert, entrepreneur, tech enthusiast or just someone who loves coding, we encourage you to get involved in the next edition of the event!'
+  wide: true
+- partial: program.html
+  identifier: programme
+  divider: true
   header:
-    - title: Time
-      width: 20%
-    - title: Title
-      width: 70%
-    - title: Slides
-      width: 10%
-
-  row:
-    - cols:
-        - content: "8.30"
-        - content: "Registration/check-in"
-    - cols:
-        - content: "9.00"
-        - content: "Welcome"
-        - slidesLink: "https://cloud.opendatahub.com/index.php/s/Z4HSeFfsi4dM4j9"
-    - cols:
-        - content: "9.15"
-        - content: "Open Data Hub introduction, topic presentation"
-        - slidesLink: "https://cloud.opendatahub.com/index.php/s/JWi9fSW6bmdaQEE"
-    - cols:
-        - content: "9.45"
-        - content: "Presentation round & team building"
-    - cols:
-        - content: "10.00"
-        - content: "Development Tips for your Bootcamp Project"
-        - slidesLink: "https://cloud.opendatahub.com/index.php/s/bJDPPXDfJwy2Ncf"
-    - cols:
-        - content: "10.15"
-        - content: "Warm-up development"
-    - cols:
-        - content: "12.00"
-        - content: "Pitch"
-    - cols:
-        - content: "12.30"
-        - content: "Lunch break"
-    - cols:
-        - content: "13.30"
-        - content: "Development time"
-    - cols:
-        - content: "17.30"
-        - content: "Final pitch"
-    - cols:
-        - content: "18.00"
-        - content: "Aperitivo"
-
-  btn_down_link: "https://cloud.opendatahub.com/index.php/s/rifxJJ9NCxSicyb"
-  btn_down_label: "Challenge Description"
-  btn_down_on_click: "_paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);"
+    eyebrow: Programme
+    title: Open Data Hub Bootcamp 2025 - Schedule
+    description: 'The event will take place on **8th April** at NOI Techpark in Bolzano/Bozen, Italy. Participants will work in teams to collaborate, communicate, learn from each other and share best practices. The focus will be on solving real business challenges through teamwork.
 
 
-  headerPR:
-    - title: Open Data Hub Bootcamp additional information
-      width: 85%
-    - title: ""
-      width: 15% 
-  rowPR:
-    - colsPR:
-        - content: "Photo gallery of the event"
-        - photoLink: "https://www.flickr.com/photos/free-software-center/albums/72177720324968532/"
+      The event will be held in **English**. Participation is **free of charge**.'
+  rooms:
+  - sessions:
+    - time: 08:30
+      title: Registration/check-in
+    - time: 09:00
+      title: Welcome
+      slides: https://cloud.opendatahub.com/index.php/s/Z4HSeFfsi4dM4j9
+    - time: 09:15
+      title: Open Data Hub introduction, topic presentation
+      slides: https://cloud.opendatahub.com/index.php/s/JWi9fSW6bmdaQEE
+    - time: 09:45
+      title: Presentation round & team building
+    - time: '10:00'
+      title: Development Tips for your Bootcamp Project
+      slides: https://cloud.opendatahub.com/index.php/s/bJDPPXDfJwy2Ncf
+    - time: '10:15'
+      title: Warm-up development
+    - time: '12:00'
+      title: Pitch
+    - time: '12:30'
+      title: Lunch break
+    - time: '13:30'
+      title: Development time
+    - time: '17:30'
+      title: Final pitch
+    - time: '18:00'
+      title: Aperitivo
+- partial: link-list.html
+  identifier: press
+  divider: true
+  header:
+    eyebrow: Press & media
+    title: Press
+  items:
+  - title: Photo gallery of the event
+    btn_label: Photo gallery
+    btn_link: https://www.flickr.com/photos/free-software-center/albums/72177720324968532/
+    target_blank: true
+- partial: editions.html
+  divider: true
+  spacing: tight
+  eyebrow: Other editions
+- partial: cta.html
+  theme: dark
+  title: Open Data Hub Bootcamp 2025
+  buttons:
+  - btn_label: Challenge Description
+    btn_link: https://cloud.opendatahub.com/index.php/s/rifxJJ9NCxSicyb
+    target_blank: true
+    on_click: _paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);
 ---

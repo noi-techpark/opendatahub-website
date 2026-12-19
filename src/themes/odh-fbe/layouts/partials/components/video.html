@@ -1,0 +1,15 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A video embedded behind the cookie consent. Fields: video, title. */}}
+<div class="ratio ratio-16x9">
+  <iframe
+    src="{{ site.Params.video_consent_iframe }}{{ .video }}"
+    title="{{ .title | markdownify | plainify }}"
+    allow="autoplay; fullscreen"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+</div>

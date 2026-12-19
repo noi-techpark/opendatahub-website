@@ -18,13 +18,10 @@ short:
   buttons:
     - btn_link: "/use-cases/skyalps"
       btn_label: Read more
-  img_link: "/use-cases/skyalps"
   img_back: "/img/use-cases/skyalps/ODH-usecase-skyalps-1.jpg"
   img_back_alt: "Image of SkyAlps aircraft, highlighting the airline's use of Open Data Hub for real-time flight data integration."
   img_back_title: "SkyAlps – Leveraging Open Data for Real-Time Flight Information"
-  bg_darker: true
   img_credit: "© SkyAlps"
-  partial: text-imgs.html
   weight: 6
 
 start:
@@ -32,7 +29,6 @@ start:
   title: "**Real-time flight data**"
   subtitle: "**Open**, **real-time flight data** offers distinct advantages to passengers, airlines, travel industry stakeholders and regulatory authorities. It **enhances efficiency** and **improves planning** and **decision-making**, promoting a more seamless and transparent travel experience for everyone. Taxi and shuttle services, as well as hotels offering transfers, also benefit from the **Open Data Hub's real-time data access**."
   video: "https://player.vimeo.com/video/829084460"
-  partial: title-cta.html
 
 paragraphs:
   - description: "SkyAlps is a small, regional airline of Bolzano
@@ -44,7 +40,8 @@ paragraphs:
     buttons:
       - btn_link: "https://www.skyalps.com/de/flight-offers/destinations/"
         btn_label: DISCOVER DESTINATIONS
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - title: "**Open real-time flight data for stakeholders**"
     description: "Real-time datasets offer major benefits for applications in the travel sector. Travel agencies, online booking platforms and airlines can use them to provide their customers with reliable, up-to-date information. These public datasets support data analysis and enable data-driven services, resulting in a smoother booking process and more accurate travel coordination."
@@ -52,7 +49,9 @@ paragraphs:
     img_credit: "Slide from the Open Data Hub Day 2023 presentation"
     img_back_alt: "Interactive flight map showcasing SkyAlps' destinations, integrated with Open Data Hub's real-time data."
     img_back_title: "SkyAlps Flight Map Display"
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - title: "**Open real-time flight data for developers**"
     description: "Using open data, developers and tech innovators can design modern web services, travel apps, and mobility solutions by leveraging real-time data APIs. These APIs include tools that can be used to improve airport information systems, support custom data visualisations and increase the efficiency of business processes in aviation and beyond."
@@ -60,7 +59,8 @@ paragraphs:
     img_credit: "© SkyAlps"
     img_back_alt: "Dashboard displaying SkyAlps' real-time flight information, enhancing passenger experience."
     img_back_title: "Real-Time Flight Information for SkyAlps"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "The flight data dataset includes information on both real-time and scheduled flights. Through a public data access API, users can gain an overview of the SkyAlps timetable with live information such as prices, times, destinations, and more."
     buttons:
@@ -71,7 +71,9 @@ paragraphs:
     img_credit: "Photo by Ross Parmly on Unsplash"
     img_back_alt: "Representatives from SkyAlps and Open Data Hub discussing data integration strategies."
     img_back_title: "SkyAlps Collaborates with Open Data Hub"
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "Are you looking for a seamless way to integrate live, interactive data visualisation into your website? The Open Data Hub web component is ready to use and includes an interactive map designed to work perfectly with real-time datasets such as SkyAlps' flight data."
     img_back: "/img/use-cases/skyalps/ODH-usecase-skyalps-6.jpg"
@@ -82,5 +84,6 @@ paragraphs:
       - btn_link: "https://webcomponents.opendatahub.com/webcomponent/flightmap"
         btn_label: DISCOVER THE WEBCOMPONENT
         target_blank: true
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 ---

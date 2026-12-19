@@ -1,0 +1,17 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/*
+  Two sections side by side, separated by a line. Fields: columns (exactly two entries, each one a section:
+  partial, optional header and the fields of that partial).
+*/}}
+<div class="odh-split">
+  {{ range .columns }}
+  <div {{ with .identifier }}id="{{ . }}"{{ end }}>
+    {{ with .header }}{{ partial "components/section-header.html" . }}{{ end }}
+    {{ partial (printf "sections/%s" .partial) . }}
+  </div>
+  {{ end }}
+</div>

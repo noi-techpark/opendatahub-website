@@ -51,8 +51,7 @@ params:
   plugins:
     css:
       - URL: /css/bootstrap-v5.css
-      - URL: /css/table-comparison.css
-      - URL: /css/custom.css
+      - URL: /css/odh.css
       - URL: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css
       - URL: https://scripts.opendatahub.com/cookieconsent/opendatahub/cookieconsent.css
       - URL: https://fonts.testingmachine.eu/source-sans-pro/style.css
@@ -63,15 +62,36 @@ params:
       - URL: https://scripts.opendatahub.com/cookieconsent/cookieconsent.js
       - URL: https://scripts.opendatahub.com/cookieconsent/cookieconsent-init.js
 
+  # Embeds videos only after the visitor accepted cookies: the video URL is appended.
+  video_consent_iframe: "https://scripts.opendatahub.com/cookieconsent/blocked-iframe.html?onAcceptSrc="
+
+  # Texts of the interface that do not belong to a single page.
+  labels:
+    menu: Open menu
+    explore: Explore
+    partner: NOI Techpark
+    close: Close
+    loading: Loading...
+    previous: Previous
+    next: Next
+    top: Back to top
+
+  not_found:
+    title: "404 - PAGE NOT FOUND"
+    text: "For help or support contact us at"
+    email: help@opendatahub.com
+    btn_link: /
+    btn_label: To the homepage
+
   footer:
     cards:
       - icon: /icon/footer/open-data-hub.svg
         alttext: Open Data Hub
-        text: Place where data and<br />tech are shared
+        text: Place where data and tech are shared.
         URL: /
       - icon: /icon/footer/noi.svg
         alttext: NOI Techpark
-        text: Innovation hub in<br />Südtirol / Alto Adige
+        text: Innovation hub in Südtirol / Alto Adige.
         URL: https://noi.bz.it
         target_blank: true
 
@@ -88,11 +108,10 @@ params:
           - text: Certification
             URL: /services/certification
       - title: Quickstart
-        title_URL: /quickstart
+        title_URL: /resources
         rows:
-          - text: Discovery Tool
-            URL: https://discovery.opendatahub.com/
-            target_blank: true
+          - text: Datasets
+            URL: /datasets
           - text: Data Browser
             URL: https://databrowser.opendatahub.com/
             target_blank: true
@@ -132,8 +151,14 @@ params:
           text: Facebook
           URL: https://www.facebook.com/opendatahub/
 
-    # add to copyright once exists: <a class="text-decoration-underline">Imprint</a>
-    copyright: '&copy; Open Data Hub&trade; | <a class="text-decoration-underline" href="https://noi.bz.it/en/privacy-cookie-policy" target="_blank">Privacy</a> | <a class="text-decoration-underline" onclick="javascript:window.cc.showSettings()">Cookies</a>'
+    # add an Imprint entry to `legal` once the page exists
+    copyright: "&copy; Open Data Hub&trade;"
+    legal:
+      - text: Privacy
+        URL: https://noi.bz.it/en/privacy-cookie-policy
+        target_blank: true
+      - text: Cookies
+        on_click: "window.cc.showSettings()"
 
 taxonomies:
   use_case_tag: use_case_tags
@@ -147,24 +172,29 @@ menu:
       weight: 1
 
     - parent: services
+      name: All Services
+      URL: /services
+      weight: 1
+
+    - parent: services
       name: Data Access
       URL: /services/data-access
-      weight: 1
+      weight: 2
 
     - parent: services
       name: Data Sharing
       URL: /services/data-sharing
-      weight: 2
+      weight: 3
 
     - parent: services
       name: Data Visualization
       URL: /services/data-visualization
-      weight: 3
+      weight: 4
 
     - parent: services
       name: Certification
       URL: /services/certification
-      weight: 4
+      weight: 5
 
     # --- Datasets ---
     - identifier: datasets
@@ -172,94 +202,99 @@ menu:
       name: Datasets
       weight: 2
 
+    # --- Web Components ---
+    - identifier: web-components
+      name: Web Components
+      URL: /web-components
+      weight: 3
+
     # --- Use Cases ---
     - identifier: use-cases
       name: Use Cases
       URL: /use-cases
-      weight: 3
-
-    # --- Web Components ---
-    - identifier: web-components
-      name: Web Components
-      URL: "/web-components"
       weight: 4
 
     # --- Resources ---
     - identifier: resources
-      URL: /quickstart
+      URL: /resources
       name: Resources
       weight: 5
 
     - parent: resources
       name: Tools
-      URL: /tools
-      weight: 1  
+      URL: /resources/
+      weight: 1
 
     - parent: resources
       name: APIs
-      URL: /API
+      URL: /resources/#apis
       weight: 2
-    
+
     - parent: resources
       name: Documentation
-      URL: /documentation
+      URL: /resources/#documentation
       weight: 3
 
     - parent: resources
-      name: Source code
-      URL: /code
+      name: Source Code
+      URL: /resources/#source-code
       weight: 4
+
+    - parent: resources
+      name: Design Guidelines
+      URL: /resources/#design-guidelines
+      weight: 5
 
     - parent: resources
       name: Lifecycle Management
       URL: /lifecycle-management
-      weight: 5
-
-    - parent: resources
-      name: Design Guidelines
-      URL: /community/design-guidelines
-      weight: 7
+      weight: 6
 
     # --- Community ---
     - identifier: community
       URL: /community
       name: Community
-      weight: 7
+      weight: 6
 
     - parent: community
-      name: Data Providers
-      URL: /community/#sm-tag-data-providers
+      name: Community
+      URL: /community
       weight: 1
 
     - parent: community
-      name: Data Consumers
-      URL: /community/#sm-tag-data-consumers
+      name: Data Providers
+      URL: /community/#data-providers
       weight: 2
 
     - parent: community
-      name: Certified Technology Providers
-      URL: /community/#sm-tag-certified-technology-providers
+      name: Data Consumers
+      URL: /community/#data-consumers
       weight: 3
-    
+
+    - parent: community
+      name: Certified Technology Providers
+      URL: /community/#certified-technology-providers
+      weight: 4
+
     - parent: community
       name: Partnerships
-      URL: /community/#sm-tag-partnerships
-      weight: 4
+      URL: /community/#partnerships
+      weight: 5
 
     - parent: community
       name: Contributor of the Year
       URL: /community/contributor-of-the-year
-      weight: 5
+      weight: 6
 
     - parent: community
       name: Get Involved
       URL: /community/get-involved
-      weight: 6
+      weight: 7
 
     - parent: community
       name: Project Ideas
       URL: /project-ideas/
-      weight: 7
+      weight: 8
 
     # --- Events ---
     - identifier: events
@@ -268,21 +303,33 @@ menu:
       weight: 7
 
     - parent: events
-      name: Upcoming Events
-      URL: /events/#sm-tag-upcoming-events
+      name: All Events
+      URL: /events
       weight: 1
-
-    - parent: events
-      name: Past Events
-      URL: /events/#sm-tag-past-events
-      weight: 2
-
-    - parent: events
-      name: Recurring Events
-      URL: /events/#sm-tag-recurring-events
-      weight: 3
 
     - parent: events
       name: Video Library
       URL: /events/video-library
-      weight: 4
+      weight: 2
+
+  # Shown at the right end of the navigation.
+  secondary:
+    - identifier: about
+      URL: /about-us
+      name: About
+      weight: 1
+
+    - parent: about
+      name: About
+      URL: /about-us
+      weight: 1
+
+    - parent: about
+      name: Contact
+      URL: /contact
+      weight: 2
+
+    - parent: about
+      name: Register
+      URL: /register
+      weight: 3

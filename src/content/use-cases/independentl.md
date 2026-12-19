@@ -23,12 +23,9 @@ short:
     - btn_link: "/use-cases/independentl"
       btn_label: Read more
   img_back: "/img/use-cases/independentl/IndependentL-parking.jpg"
-  img_link: "/use-cases/independentl"
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_title: "Accessible EV Charging Spaces in South Tyrol"
   img_back_alt: "Accessible EV charging spaces in South Tyrol, used in the Independent L survey on charging station accessibility."
-  bg_darker: true
-  partial: text-imgs.html
   weight: 20
 
 
@@ -40,7 +37,6 @@ start:
   img_credit: "© Open Data Hub / Tania Marcadella"
   img_back_title: "Surveying EV Charging Station Accessibility"
   img_back_alt: "Independent L staff measuring an EV charging parking bay to assess accessibility for people with disabilities in South Tyrol."
-  partial:   title-cta.html
 
 paragraphs:
   - description: "The guiding questions for Independent L.’s work are simple yet essential:
@@ -54,7 +50,8 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_title: "Checking Accessibility of EV Charging Station"
     img_back_alt: "Independent L staff inspecting an EV charging station to evaluate accessibility for people with disabilities in South Tyrol."
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "A team from Independent L. examined the electric vehicle charging stations in the field, assessing each facility on the basis of 15 technical criteria. These included parking space dimensions, surface type, slopes, signage, cable length and the height of controls.
   <p>
@@ -72,7 +69,9 @@ paragraphs:
     img_credit: "© Open Data Hub / Tania Marcadella"
     img_back_title: "Measuring EV Charging Station Control Heigh"
     img_back_alt: "Close up of Independent L staff measuring height of EV charging station controls to evaluate accessibility in South Tyrol."
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "All the collected data have been entered directly into the Open Data Hub platform and is publicly available to all thanks to the Data Browser interface tool.<br>
   Anyone — citizens, developers or public authorities — can view the complete list of evaluated charging station, filter by accessibility, location or type, and use the data to develop more inclusive services or inform planning decisions.<br>
@@ -91,5 +90,6 @@ paragraphs:
         target_blank: true
       - btn_link2: "mailto: help@opendatahub.com?subject=[Use case - IndependentL]"
         btn_label2: "Contact us"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 ---

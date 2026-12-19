@@ -1,0 +1,16 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* Sticky in-page navigation under the main menu. Fields: items ([{ btn_label, btn_link }]), action (one button, see components/button.html). */}}
+<nav class="odh-subnav">
+  <div class="container odh-subnav__inner">
+    {{ range $index, $item := .items }}
+      <a class="odh-subnav__link{{ if eq $index 0 }} is-active{{ end }}" href="{{ .btn_link }}">{{ .btn_label }}</a>
+    {{ end }}
+    {{ with .action }}
+      <div class="odh-subnav__action">{{ partial "components/button.html" (merge . (dict "arrow" true)) }}</div>
+    {{ end }}
+  </div>
+</nav>

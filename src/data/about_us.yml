@@ -2,67 +2,160 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-################################# ABOUT_US #########################
+# About page. Each entry of `sections` is rendered by the partial it names (see docs/components.md).
+sections:
+  - partial: hero.html
+    eyebrow: About Open Data Hub
+    title: "The European <br>platform for <br>territorial data."
+    subtitle: "Open source, community-driven, built on real data."
 
-start:
-  description: "ABOUT US"
-  title: "**About Open Data Hub**"
+  - partial: media-text.html
+    eyebrow: What is it
+    title: "A platform built for data sharing and innovation."
+    description: "Open Data Hub is a European free and open source platform that opens access to a wide variety of public and private data through a single point of entry. Built on European values, secure high-quality data and global collaboration, it supports an open community of start-ups, companies and researchers building digital solutions on real data."
+    buttons:
+      - btn_label: Explore services
+        btn_link: /services
+    img_back: "/img/placeholder.png"
+    crop: true
+    img_back_alt: ""
 
-paragraphs:
-  - description: "Open Data Hub is a platform that provides access to a wide variety of public and private data, developed as an international **Free Open Source Software project**, it makes data from multiple sources available through a single platform. Built on European values, secure high-quality data and global collaborations, it fosters an open community of start-ups, companies and researchers, enabling them to develop digital solutions based on real data."
-    partial: text-imgs-long.html
-  - description: "
-    NOI Techpark plays a dual role in the Open Data Hub project, balancing governance with operational support to maintain the platform as a reliable, high-quality international Open Source resource.<br>
-    As the **official maintainer**, NOI Techpark provides stable governance, strategic direction and resources for the ongoing maintenance of Open Data Hub, securing its long-term quality, reliability and performance. <br>
-    As the **service provider**, NOI Techpark delivers the platform as a core service, offering an accessible and robust data infrastructure to an international community of start-ups, companies and researchers.<br>
-    This combination of stewardship and service fosters a cooperative ecosystem with external collaborators and ensures continuous evolution of the project."
-    title: "**Open Data Hub and the role of NOI Techpark**"
-    partial: text-imgs-long.html
-  - description: "
-    Since 2010, Open Data Hub has stood for innovative solutions in the field of Open Data and is now an important partner of companies, research institutes and developers at an international level.
-    <br>
-    The Open Data Hub project began in 2010 with the aim of grouping data collected from a series of European projects in the field of mobility research and development.
-    <br>
-    In 2016, tourism data was added, significantly expanding the resources available on the platform.
-    <br>
-    These datasets have come from multiple sources, often via complex APIs and Open Data Hub has translated them into well-documented Open Specification APIs, supporting the work of developers creating apps, websites and other systems.
-    <br>
-    Today, the main objective is to turn bold ideas into impactful realities by expanding data collection and exchange at an international level, within the **Data Spaces**: Mobility, Tourism, Agriculture and more."
-    title: "**The evolution of the Open Data Hub Project**"
-    partial: text-imgs-long.html
-  - description: 
-    img_back: "/img/Timeline-history-OpenDataHub.png"
-    img_back_alt: "Open Data Hub Timeline – Project Evolution 2010–Today"
-    img_back_title: "Timeline showing the evolution of the Open Data Hub from 2010 to today, illustrating its growth as an international data platform."
-    background_dark: false
-    partial: img-big.html
-  - description: "“The main issue we try to address is that people who develop advanced apps, with advanced algorithms, also need data (if possible, simple and of high quality.) Otherwise the algorithms and the related innovative business models do not work. Thanks to the Open Data Hub, we try to provide a large amount of high quality data, reducing the so-called „cold start problem.“"
-    title: "Patrick Ohnewein"
-    subtitle: "Head of Tech Transfer Digital at NOI Techpark"
-    partial: quote.html
-    background_dark: true
-  - description: "
-    The following certifications have been obtained by Open Data Hub and confirm the platform’s compliance with recognised standards and best practices in data interoperability, quality and technological reliability.
-    
-    <p>
-      <a target=_blank href='https://www.alpinebits.org/certification/' >
-        <img src='https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png' alt='The picture reports the AlpineBits Certified logo' title='AlpineBits Certified logo' style='border: 2px solid white; height: 45px'></img>
-      </a>
-      AlpineBits HotelData 2024-10 - See the 
-      <u><a target=_blank href='https://www.alpinebits.org/wp-content/uploads/ALPINEBITS_2024-10_AUDITREPORT_NOI_SERVER.pdf' >Audit</a></u>
-      <br>
-      <a target=_blank href='https://www.alpinebits.org/certification/' >
-        <img src='https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png' alt='The picture reports the AlpineBits Certified logo' title='AlpineBits Certified logo' style='border: 2px solid white; height: 45px'></img>
-      </a>
-      AlpineBits HotelData 2022-10 - See the
-      <u><a target=_blank href='https://www.alpinebits.org/wp-content/uploads/ALPINEBITS_2022-10_AUDITREPORT_NOI_SERVER.pdf' >Audit</a></u>
-      <br>
-      <a target=_blank href='https://www.alpinebits.org/certification/' >
-        <img src='https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png' alt='The picture reports the AlpineBits Certified logo' title='AlpineBits Certified logo' style='border: 2px solid white; height: 45px'></img>
-      </a>
-      AlpineBits HotelData 2020-10
-    </p>
-    "
-    title: "**Open Data Hub certifications**"
-    partial: text-imgs-long.html
-    identifier: "certifications"
+  - partial: media-text.html
+    theme: dark
+    media_position: right
+    eyebrow: NOI Techpark
+    title: "Governance and operations, <br>by the same team."
+    description: "NOI Techpark plays a dual role in the project, balancing governance with operational support to keep the platform a reliable, high-quality international open source resource."
+    cards:
+      - eyebrow: Official maintainer
+        description: "Stable governance, strategic direction and resources for long-term quality, reliability and performance."
+      - eyebrow: Service provider
+        description: "An accessible, robust data infrastructure delivered as a core service to an international community."
+    buttons:
+      - btn_label: Visit NOI Techpark
+        btn_link: https://noi.bz.it
+        target_blank: true
+    img_back: "/img/placeholder.png"
+    crop: true
+    img_back_alt: ""
+
+  - partial: timeline.html
+    header:
+      eyebrow: The journey
+      title: "From 2010 to today."
+      description: "The project began in 2010 by grouping data collected from European research projects in the field of mobility. Today it expands data collection and exchange at an international level, within the Data Spaces."
+    jump_label: Jump to
+    milestone_label: milestone
+    milestones_label: milestones
+    periods:
+      - year: 2010
+        label: Mobility
+        description: "Open Data Hub starts out collecting data from European research projects in the field of mobility."
+        items:
+          - title: FreeGis
+            badge: 2008 – 2010
+            subtitle: European project
+          - title: Dataspace — Mobility Data
+            badge: "2010"
+            subtitle: Dataspace
+          - title: Integreen
+            badge: 2011 – 2015
+            subtitle: European project
+          - title: Clean Roads
+            badge: 2012 – 2016
+            subtitle: European project
+            inverse: true
+      - year: 2016
+        label: Tourism
+        description: "Tourism data joins the platform and the first Data Browser makes the available datasets discoverable."
+        items:
+          - title: Dataspace — Tourism Data
+            badge: "2016"
+            subtitle: Dataspace
+          - title: Data Browser
+            badge: "2016"
+            subtitle: Service
+            description: "First Data Browser to discover all available Open Data and understand how to access and use it."
+          - title: Analytics
+            badge: "2016"
+            subtitle: Service
+            description: "Open Data Hub Analytics tool."
+          - title: BrennerLEC
+            badge: 2016 – 2021
+            subtitle: European project
+          - title: Mentor
+            badge: 2018 – 2021
+            subtitle: European project
+      - year: 2019
+        label: Ecosystem
+        description: "Services and community grow around the platform."
+        items:
+          - title: Web Component Store
+            badge: "2019"
+            subtitle: Service
+            description: "Activation of the web component store as data visualization service."
+          - title: Customer Care
+            badge: "2019"
+            subtitle: Service
+            description: "help@opendatahub.com"
+          - title: Knowledge Graph // SPARQL endpoint
+            badge: "2019"
+            subtitle: Service
+            description: "First PoC of a Virtual Knowledge Graph."
+          - title: Open Data Hub Day
+            badge: "2020"
+            subtitle: Community
+            description: "First Open Data Hub Day."
+            inverse: true
+      - year: 2023
+        label: Data Spaces
+        description: "International expansion into Mobility, Tourism and Agriculture Data Spaces."
+        items:
+          - title: Data Browser 2.0
+            badge: "2023"
+            subtitle: Service
+            description: "First beta version of the Data Browser 2.0."
+
+  - partial: quote.html
+    spacing: flush
+    source: general
+
+  - partial: card-grid.html
+    spacing: flush
+    identifier: certifications
+    header:
+      eyebrow: Certifications
+      title: "Recognized standards and best practices."
+      description: "Certifications obtained by Open Data Hub confirm compliance with recognised standards in data interoperability, quality and technological reliability."
+    columns: 3
+    style: boxed
+    items:
+      - logo: "https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png"
+        title: AlpineBits HotelData
+        description: "Version 2024-10"
+        links:
+          - btn_label: View audit
+            btn_link: https://www.alpinebits.org/wp-content/uploads/ALPINEBITS_2024-10_AUDITREPORT_NOI_SERVER.pdf
+            target_blank: true
+      - logo: "https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png"
+        title: AlpineBits HotelData
+        description: "Version 2022-10"
+        links:
+          - btn_label: View audit
+            btn_link: https://www.alpinebits.org/wp-content/uploads/ALPINEBITS_2022-10_AUDITREPORT_NOI_SERVER.pdf
+            target_blank: true
+      - logo: "https://third-party.opendatahub.com/opendatahub-website/img/AlpineBits_Certified.png"
+        title: AlpineBits HotelData
+        description: "Version 2020-10"
+        links:
+          - btn_label: About the certification
+            btn_link: https://www.alpinebits.org/certification/
+            target_blank: true
+
+  - partial: cta.html
+    theme: dark
+    title: "Ready to build on Open Data Hub?"
+    title_width: narrow
+    buttons:
+      - btn_label: Contact us
+        btn_link: /contact

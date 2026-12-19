@@ -1,0 +1,31 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* An image. Fields: img_back, img_back_alt, img_back_title, img_link, img_credit, caption, enlargeable. */}}
+{{ $id := printf "modal-%s" (.img_back | sha1) }}
+<figure class="odh-figure">
+  {{ if .enlargeable }}
+    <button type="button" class="odh-enlarge" data-bs-toggle="modal" data-bs-target="#{{ $id }}">
+      <img src="{{ .img_back }}" alt="{{ .img_back_alt }}" title="{{ .img_back_title }}" loading="lazy" />
+    </button>
+  {{ else if .img_link }}
+    <a href="{{ .img_link }}">
+      <img src="{{ .img_back }}" alt="{{ .img_back_alt }}" title="{{ .img_back_title }}" loading="lazy" />
+    </a>
+  {{ else }}
+    <img src="{{ .img_back }}" alt="{{ .img_back_alt }}" title="{{ .img_back_title }}" loading="lazy" />
+  {{ end }}
+  {{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{ if .enlargeable }}
+<div class="modal modal-xl fade odh-modal" id="{{ $id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" data-bs-dismiss="modal">
+      <img src="{{ .img_back }}" alt="{{ .img_back_alt }}" title="{{ .img_back_title }}" loading="lazy" />
+      {{ with .img_credit }}<span class="odh-modal__credit">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

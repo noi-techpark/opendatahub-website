@@ -1,71 +1,64 @@
 ---
-type: events/single
-content_partial: table-program
-position: "Events"
-url: "/events/bootcamp24"
+url: /events/bootcamp24
 aliases:
-  - "/bootcamp24"
-
-title: "Open Data Hub Bootcamp 2024"
-subtitle: "Welcome to the second edition of the **Open Data Hub Bootcamp**! This event is an initiative of the Open Data Hub team, in collaboration with the Faculty of Engineering of the Free University of Bozen-Bolzano, to give the Open Data Hub **community**, the students and anyone who wants to join,the opportunity to develop or improve the Open Data Hub together with the Open Data Hub core team following the latest trend of learning by doing. Whether you are a developer, creator, designer, data expert, entrepreneur, tech geek or just someone who loves coding, we encourage you to get involved in the next editions of the event!"
-
-program:
-  title: "Open Data Hub Bootcamp 2024 - Schedule"
-  subtitle: "The event will take place on **April 19th** at NOI Techpark in Bolzano/Bozen, Italy. Participants will work in teams collaborating, communicating, learning from each other and sharing best practices. The focus will be on solving real business challenges by working together throughout the programme. The event will be held in English. Participation is free of charge."
-
-content:
-  title: More info
-  btn_top_link: "https://cloud.opendatahub.com/index.php/s/mSrMF5DAmmNeZy9"
-  btn_top_label: "Challenge Descritption"
-  btn_top_on_click: "_paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);"
-
+- /bootcamp24
+event_series: bootcamp
+edition: 2024
+footer_divider: true
+sections:
+- partial: event-hero.html
+  title: Open Data Hub Bootcamp 2024
+  buttons:
+  - btn_label: Challenge Descritption
+    btn_link: https://cloud.opendatahub.com/index.php/s/mSrMF5DAmmNeZy9
+    target_blank: true
+    on_click: _paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);
+- partial: text.html
+  eyebrow: About the event
+  description: Welcome to the second edition of the **Open Data Hub Bootcamp**! This event is an initiative of the Open Data Hub team, in collaboration with the Faculty of Engineering of the Free University of Bozen-Bolzano, to give the Open Data Hub **community**, the students and anyone who wants to join,the opportunity to develop or improve the Open Data Hub together with the Open Data Hub core team following the latest trend of learning by doing. Whether you are a developer, creator, designer, data expert, entrepreneur, tech geek or just someone who loves coding, we encourage you to get involved in the next editions of the event!
+  wide: true
+- partial: program.html
+  identifier: programme
+  divider: true
   header:
-    - title: Time
-      width: 20%
-    - title: Title
-      width: 70%
-    - title: "Slides"
-      width: 10%
-
-  row:
-    - cols:
-        - content: "8.30"
-        - content: "Registration/check-in"
-    - cols:
-        - content: "9.00"
-        - content: Welcome
-    - cols:
-        - content: "9.15"
-        - content: Development Tips for your Bootcamp Project (unibz)
-    - cols:
-        - content: "9.30"
-        - content: Open Data Hub introduction, challenge presentation (NOI)
-        - slidesLink: "https://cloud.opendatahub.com/index.php/s/yj6TKjkDgs2fmz8"    
-    - cols:
-        - content: "10.00"
-        - content: Presentation round & team building
-    - cols:
-        - content: "10.30"
-        - content: "Development"
-    - cols:
-        - content: "12.00"
-        - content: "First presentation round"
-    - cols:
-        - content: "12.30"
-        - content: "Lunch break"
-    - cols:
-        - content: "13.30"
-        - content: "Development"
-    - cols:
-        - content: "17.30"
-        - content: "Final presentation"
-    - cols:
-        - content: "18.00"
-        - content: "Aperitivo"
-
-  btn_down_link: "https://cloud.opendatahub.com/index.php/s/mSrMF5DAmmNeZy9"
-  btn_down_label: "Challenge Description"
-  btn_down_on_click: "_paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);"
-
-
+    eyebrow: Programme
+    title: Open Data Hub Bootcamp 2024 - Schedule
+    description: The event will take place on **April 19th** at NOI Techpark in Bolzano/Bozen, Italy. Participants will work in teams collaborating, communicating, learning from each other and sharing best practices. The focus will be on solving real business challenges by working together throughout the programme. The event will be held in English. Participation is free of charge.
+  rooms:
+  - sessions:
+    - time: 08:30
+      title: Registration/check-in
+    - time: 09:00
+      title: Welcome
+    - time: 09:15
+      title: Development Tips for your Bootcamp Project (unibz)
+    - time: 09:30
+      title: Open Data Hub introduction, challenge presentation (NOI)
+      slides: https://cloud.opendatahub.com/index.php/s/yj6TKjkDgs2fmz8
+    - time: '10:00'
+      title: Presentation round & team building
+    - time: '10:30'
+      title: Development
+    - time: '12:00'
+      title: First presentation round
+    - time: '12:30'
+      title: Lunch break
+    - time: '13:30'
+      title: Development
+    - time: '17:30'
+      title: Final presentation
+    - time: '18:00'
+      title: Aperitivo
+- partial: editions.html
+  divider: true
+  spacing: tight
+  eyebrow: Other editions
+- partial: cta.html
+  theme: dark
+  title: Open Data Hub Bootcamp 2024
+  buttons:
+  - btn_label: Challenge Description
+    btn_link: https://cloud.opendatahub.com/index.php/s/mSrMF5DAmmNeZy9
+    target_blank: true
+    on_click: _paq.push(['trackEvent', 'Challenge Description', 'Click', 'Open Data Hub Bootcamp']);
 ---

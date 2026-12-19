@@ -1,91 +1,121 @@
 ---
-type: services/single
-position: "Services"
 aliases: /data-sharing
-title: "Data Sharing: share your data online."
-subtitle: "Open Data Hub, through its Data Sharing platform and service, helps organisations make data visible and accessible in a secure and structured way - by identifying the right formats, licences and processing methods, and using technologies known and trusted by developers. Share your datasets securely and in real time through our standardised data sharing API and connect with a broader digital innovation ecosystem."
-
 seo:
   title: "Data Sharing | Open Data Hub for secure data sharing"
   description: "Share your data with Open Data Hub. We manage and securely distribute your datasets, ensuring seamless access for collaboration and innovative applications."
   keywords:
+footer_divider: true
 
-rows:
-  - title: "By sharing your data, you will get"
-    description: |-
-      - Visibility of your data
-      - Visibility as a data provider in the Open Data Hub community
-      - Advanced infrastructure for standardised data sharing
-      - Documentation
-      - Web Component store for demo apps
-      - Regular communication towards data consumers
-      - Statistical overview on data consumption
-      - Ticket queue for handling requests and problems
-      - Error monitoring and escalation
+sections:
+  - partial: hero.html
+    eyebrow: Services · Data Sharing
+    title: "Data Sharing: share your <br>data online."
+    subtitle: "Data that stays inside one organisation creates no value beyond it. Share your datasets securely and in real time through our standardised data sharing API, and connect with a broader digital innovation ecosystem."
+    tags: [Data provider]
+
+  - partial: card-grid.html
+    header:
+      eyebrow: What you get
+      title: "By sharing your data, you will get"
+    columns: 2
+    style: columns
+    items:
+      - description: |-
+          - Visibility of your data
+          - Visibility as a data provider in the Open Data Hub community
+          - Advanced infrastructure for standardised data sharing
+          - Documentation
+          - Web Component store for demo apps
+          - Regular communication towards data consumers
+          - Statistical overview on data consumption
+          - Ticket queue for handling requests and problems
+          - Error monitoring and escalation
+      - eyebrow: Invest now on your valuable data
+        description: "One-off cost for the development of a data collector that automatically queries the source API and returns the data according to the data structure of the Open Data Hub."
+        links:
+          - btn_label: Get started
+            btn_link: "/contact?contact-reason=data-sharing"
+            style: underline
+
+  - partial: use-cases.html
+    divider: true
+    layout: carousel
+    link_label: Read case study
+
+  - partial: banner.html
+    spacing: flush
+    eyebrow: How to start
+    title: "Requires a short intro call with our team."
+    link:
+      btn_label: Contact us
+      btn_link: "/contact?contact-reason=data-sharing"
+
+  - partial: card-grid.html
+    spacing: flush
+    header:
+      eyebrow: Timeline
+      title: "Up and running in just two months"
+      description: "The development time for a data collector depends on the complexity of the shared data. Typically, the development time is around 2 months, which we usually break down into 4 sprints:"
+      link:
+        btn_label: Quickstart guide
+        btn_link: /resources
+    columns: 4
+    items:
+      - eyebrow: Sprint 1 · Weeks 1–2
+        description: "Basic configuration of the data collector."
+      - eyebrow: Sprint 2 · Weeks 3–4
+        description: "Development of the adapter part with respect to the customer's API."
+      - eyebrow: Sprint 3 · Weeks 5–6
+        description: "Development of the adapter part of the Open Data Hub API."
+      - eyebrow: Sprint 4 · Weeks 7–8
+        description: "Testing and production start of the application."
+
+  - partial: card-grid.html
+    spacing: flush
+    header:
+      eyebrow: Tools
+      title: "Build with Open Data Hub."
+      link:
+        btn_label: Quickstart guide
+        btn_link: /resources
+    columns: 4
+    items:
+      - eyebrow: Explore
+        title: Data Browser
+        description: "Search, filter and explore regularly updated Open Data in machine-readable formats."
+        links:
+          - btn_label: Open
+            btn_link: https://databrowser.opendatahub.com/
+            target_blank: true
+      - eyebrow: Analyse
+        title: Analytics Tool
+        description: "Near-real time and historical data from sensors and stations, in context."
+        links:
+          - btn_label: Open
+            btn_link: https://analytics.opendatahub.com/
+            target_blank: true
+      - eyebrow: Integrate
+        title: Web Components Store
+        description: "Ready-to-use components built on Open Data Hub data, for your site or app."
+        links:
+          - btn_label: Browse
+            btn_link: https://webcomponents.opendatahub.com/
+            target_blank: true
+      - eyebrow: Datasets
+        title: Datasets list
+        description: "Hundreds of datasets to power your next digital service, with documentation."
+        links:
+          - btn_label: Browse
+            btn_link: /datasets
+
+  - partial: quote.html
+    spacing: flush
+    source: general
+
+  - partial: cta.html
+    theme: dark
+    title: "Ready to get started?"
     buttons:
-      - btn_link: "/community"
-        btn_label: "Join the community"
-    img_back: "/img/services/data_sharing/OpenDataHub-Data-Sharing-Luisa-by-Tania-Marcadella-3779.jpg"
-    img_front: "/icon/download.svg"
-    img_back_alt: "Open Data Hub's data sharing services enable organizations to securely share and access datasets, fostering collaborative innovation."
-    img_back_title: "Open Data Hub – Empowering Data Sharing for Collaborative Innovation"
-    bg_darker: true
-    partial: imgs-icon-text.html
-  
-  
-  - title: "**Let your business grow** by sharing your data."
-    description: "Do you have data in the Tourism, Mobility or Weather domains - or any other data you believe could benefit the Open Data Hub community? Share it securely through our Data Sharing platform and connect with developers and partners to create new value."
-    buttons:
-      - btn_link: "/contact?contact-reason=data-sharing"
-        btn_label: "Contact us now!"
-    img_back: "/img/services/data_sharing/ODH-data-sharing-bolzano.jpg"
-    img_front: "/img/services/data_sharing/share-data-4.jpg"
-    img_back_alt: "Aerial view of Bolzano showcasing tourism, mobility, traffic and weather, highlighting the power of data sharing for a smarter city."
-    img_back_title: "Open Data Hub – Tourism, Mobility & Data Sharing"
-    bg_darker: false
-    partial: text-imgs.html
-  
-  
-  - title: "**Invest now on your valuable data**"
-    description: "One-off cost for the development of a data collector that automatically queries the source API and returns the data according to the data structure of the Open Data Hub"
-    buttons:
-      - btn_link: "/contact?contact-reason=data-sharing"
-        btn_label: "Get started"
-    img_back: "/img/services/data_sharing/ODH-data-sharing-valuable-data.jpg"
-    img_back_alt: "Visualisation of how Open Data Hub enhances the value of shared datasets for community benefit."
-    img_back_title: "Open Data Hub – Maximizing the Value of Shared Data"
-    img_front: "/img/services/data_sharing/share-data-4.jpg"
-    bg_darker: true
-    partial: imgs-text.html
-  
-  
-  - title: "Up and running in **just two months**"
-    description: |-
-      "The development time for a data collector depends on the complexity of the shared data. Typically, the development time is around 2 months,   which we usually break down into 4 sprints:
-      - Sprint 1 (weeks 1-2): basic configuration of the data collector
-      - Sprint 2 (weeks 3-4): development of the adapter part with respect to the customer’s API
-      - Sprint 3 (weeks 5-6): development of the adapter part of the Open Data Hub API
-      - Sprint 4 (weeks 7-8): testing and production start of the application"
-    buttons:
-      - btn_link: "/contact?contact-reason=data-sharing"
-        btn_label: "Start now"
-    img_back: "/img/services/data_sharing/ODH-data-sharing-sprint-meeting.jpg"
-    img_front: "/img/services/data_sharing/share-data-6.jpg"
-    img_back_alt: "Team engaged in a sprint meeting to plan and implement data sharing strategies within Open Data Hub."
-    img_back_title: "Open Data Hub – Collaborative Sprint Planning for Data Sharing"
-    bg_darker: false
-    partial: text-imgs.html
-  
-  
-  - title: "Still in doubt? We help you to see **data come alive!**"
-    description: "Do you need to test the potential of your data? Our experts will help you explore your idea and turn it into a prototype using our Data Visualization service - with modular, Open Source tools that make raw data easier to understand and present."
-    buttons:
-      - btn_link: "/services/data-visualization"
-        btn_label: "Learn more about Data Visualization"
-    img_back: "/img/services/data_sharing/ODH-data-sharing-data-visualization.jpg"
-    img_front: "/img/services/data_sharing/share-data-6.jpg"
-    img_back_alt: "Graphical representation of data visualization techniques applied to shared datasets in Open Data Hub."
-    img_back_title: "Open Data Hub – Visualizing Shared Data for Insights"
-    bg_darker: true
-    partial: imgs-text.html
+      - btn_label: Contact us
+        btn_link: "/contact?contact-reason=data-sharing"
 ---

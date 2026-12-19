@@ -19,13 +19,10 @@ short:
   buttons:
     - btn_link: "/use-cases/yanovis"
       btn_label: Read more
-  img_link: "/use-cases/yanovis"
   img_back: "/img/use-cases/yanovis/Open-data-hub-yanovis-data-visualization-01.jpg"
   img_back_alt: ""
   img_back_title: ""
   img_credit: "Elmar Premstaller at Open Data Hub Day 2024  © Open Data Hub"
-  bg_darker: true
-  partial:  text-imgs.html
   weight: 14
 
 start:
@@ -33,7 +30,6 @@ start:
   title: "**Enhancing Tourism Services through Open Data Visualization**"
   subtitle: "Yanovis, a leading provider of tourism-focused software solutions, has expanded its range of products by leveraging the advanced data visualisation tools of the Open Data Hub. Recognising the significant value of the Open Data Hub’s web component, which features real-time flight data from Sky Alps, Yanovis has integrated this functionality into its Yanovis Travel Suite to deliver an enhanced experience for its clients."
   video: "https://player.vimeo.com/video/954322505"
-  partial:   title-cta.html
 
 paragraphs:
   - description: "The Open Data Hub’s flight web component provides real-time updates on flight schedules, including departure and arrival details. Yanovis has incorporated these directly into its Travel Suite. This integration allows hotel guests to view flight options, such as direct flights to Bolzano, when making a booking. The result is a smoother, more informative travel experience, as guests can now factor air travel into their holiday plans."
@@ -41,7 +37,8 @@ paragraphs:
     img_back_alt: "Screenshot of Yanovis dashboard displaying real-time flight data integrated through Open Data Hub."
     img_back_title: "Yanovis Dashboard - Real-Time Flight Data Visualization"
     img_credit: "©  Slide from the Open Data Hub Day 2024 presentation"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     buttons:
       - btn_link: "https://webcomponents.opendatahub.com/webcomponent/flightdata-realtime"
         btn_label: Discover the Flight Data Web Component  
@@ -51,7 +48,9 @@ paragraphs:
     img_back_alt: "Yanovis interface showcasing data visualization of hotel booking trends processed via Open Data Hub."
     img_back_title: "Yanovis Interface - Hotel Booking Data Insights"
     img_credit: "©  Slide from the Open Data Hub Day 2024 presentation"
-    partial:   text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
     buttons:
       - btn_link: "https://databrowser.opendatahub.com/dataset/table/tourism/v1/Trip"
         btn_label: Discover the Flight Data Dataset 
@@ -66,7 +65,8 @@ paragraphs:
     img_back_alt: "Comprehensive analytics view of tourism data within Yanovis platform, utilizing Open Data Hub's visualization tools."
     img_back_title: "Yanovis Analytics - Tourism Data Overview"
     img_credit: "© Open Data Hub"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
     buttons:
       - btn_link: "mailto:help@opendatahub.com?subject=[Use Case: Yanovis]"
         btn_label: Contact us  

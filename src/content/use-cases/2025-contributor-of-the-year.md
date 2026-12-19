@@ -20,13 +20,10 @@ short:
   buttons:
     - btn_link: "/use-cases/contributor-of-the-year-2025"
       btn_label: Read more
-  img_link: "/use-cases/contributor-of-the-year-2025"
   img_back: "/img/use-cases/contributor_of_the_year_2025/opendatahub-contributor-of-the-year-2025-01.jpg"
   img_credit: "© Open Data Hub"
   img_back_alt: "Photograph capturing the Contributor of the Year award ceremony at Open Data Hub Day 2025, recognising outstanding community contributions."
   img_back_title: "Open Data Hub – Contributor of the Year 2025 Award Ceremony"
-  bg_darker: false
-  partial: text-imgs.html
   weight: 16
 
 start:
@@ -39,7 +36,6 @@ start:
   img_back_alt: "Award plaque of the Open Data Hub Contributor of the Year 2025 presented to Matthias Dieter Wallnöfer for his open source contributions."
   img_back_title: "Open Data Hub – Contributor of the Year 2025 Award"
   img_credit: "© Open Data Hub"
-  partial: title-cta-enlargeable.html
 
 paragraphs:
   - description: "Matthias’s journey began fifteen years ago, when he joined the project as a young student intern during its earliest stages. Under the mentorship of Roberto Cavaliere, Tech Transfer Digital's Subject Matter Expert in AI and Mobility Solutions, Matthias developed his thesis within the European project *Integreen*, with a particular focus on API design. 
@@ -49,7 +45,8 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_alt: "Participants in conversation during the Open Data Hub Day 2025, highlighting networking, collaboration and community exchange."
     img_back_title: "Open Data Hub Day 2025 – Networking and Exchange"
-    partial: imgs-text-enlargeable.html
+    partial: media-text.html
+    enlargeable: true
 
   - description: "Thanks to his initiative, students at the “Max Valier” regularly develop Open Source applications using real-world data from the Open Data Hub. At the Open Data Hub Day 2025, two of his students, David Spitaler and Elias Klotz, presented their innovative school project, “Open Quiz Hub,” showcasing how Open Data can fuel creativity and learning. 
   <br><br>
@@ -58,7 +55,9 @@ paragraphs:
     img_credit: "© Open Data Hub"
     img_back_alt: "Award ceremony at Open Data Hub Day 2025 showing the presentation of the Contributor of the Year award, highlighting recognition and community spirit."
     img_back_title: "Open Data Hub – Contributor of the Year 2025 Award Ceremony"
-    partial: text-imgs-enlargeable.html
+    partial: media-text.html
+    media_position: right
+    enlargeable: true
 
   - description: "Congratulations, Matthias! Your enthusiasm and dedication are lighting the path forward for all who believe in the power of open data."
     title: "Patrick Ohnewein"

@@ -1,0 +1,16 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A list of label/value rows. Takes the `details` list: [{ label, value }]. */}}
+{{ with .details }}
+<dl class="odh-details">
+  {{ range . }}
+  <div class="odh-details__row">
+    <dt>{{ .label }}</dt>
+    <dd>{{ .value | markdownify }}</dd>
+  </div>
+  {{ end }}
+</dl>
+{{ end }}

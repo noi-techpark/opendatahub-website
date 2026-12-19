@@ -1,0 +1,12 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* A text block in a readable column. Fields: eyebrow, title, description, buttons, wide (use the full width). */}}
+<div class="{{ if not .wide }}odh-narrow{{ end }}">
+  {{ with .eyebrow }}<span class="odh-eyebrow">{{ . | markdownify }}</span>{{ end }}
+  {{ with .title }}<h2 class="odh-text__title odh-title-sm fw-bold">{{ . | markdownify }}</h2>{{ end }}
+  {{ with .description }}<div class="odh-prose">{{ . | markdownify }}</div>{{ end }}
+  {{ partial "components/buttons.html" . }}
+</div>

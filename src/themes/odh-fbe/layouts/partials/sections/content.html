@@ -1,0 +1,19 @@
+{{/*
+	SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
+
+	SPDX-License-Identifier: AGPL-3.0-or-later
+*/}}
+{{/* The Markdown body of the page, followed by links to its child pages when it has any. */}}
+<div class="odh-narrow odh-content">
+  {{ .page.Content }}
+  {{ with .page.Pages }}
+  <div class="odh-content__children">
+    {{ range .ByWeight }}
+      <a href="{{ .RelPermalink }}">
+        <strong>{{ .Title }}</strong>
+        {{ with .Params.short.description }}<span class="d-block odh-small">{{ . }}</span>{{ end }}
+      </a>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
