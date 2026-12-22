@@ -75,6 +75,7 @@ params:
     previous: Previous
     next: Next
     top: Back to top
+    video_position: Video position
 
   not_found:
     title: "404 - PAGE NOT FOUND"
