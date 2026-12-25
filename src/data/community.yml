@@ -320,6 +320,10 @@ consumers:
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/konverto.png"
       link: https://konverto.eu/
 
+    - name: Florian Lanthaler
+      img: "https://third-party.opendatahub.com/opendatahub-website/img/community/lanthaler.png"
+      link: https://lanthaler.com/
+
     - name: Merano Tourist Office
       img: "https://third-party.opendatahub.com/opendatahub-website/img/community/merano.png"
       link: https://www.merano-suedtirol.it/
